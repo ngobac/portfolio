@@ -10,10 +10,28 @@
   <style>
     body { font-family: 'Inter', sans-serif; background: #f0f7f0; }
 
-    .tree-part { cursor: pointer; transition: filter 0.25s ease, opacity 0.25s ease; }
-    .tree-part:hover { filter: brightness(1.2) saturate(1.3); }
-    .tree-part.active { filter: brightness(1.25) saturate(1.35) drop-shadow(0 0 12px rgba(255,200,50,0.8)); }
-    .tree-part.dimmed { opacity: 0.28; filter: saturate(0.35); }
+    #stage { height: clamp(420px, 64vh, 760px); background: linear-gradient(180deg, #cfe6f3 0%, #e4f1ea 58%, #f1efe6 100%); }
+    @media (min-width: 1024px) { #stage { height: auto; min-height: 560px; } }
+    #tree-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #tree-canvas:active { cursor: grabbing; }
+    #stage-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 9999px;
+           background: rgba(255,255,255,.94); color: #065f46; border: 1px solid #a7f3d0; box-shadow: 0 2px 8px rgba(0,0,0,.08); will-change: transform; }
+    .lbl-marker { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    #stage-tip { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+                 background: rgba(17,24,39,.86); color: #fff; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+    .stage-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+                 font-size: 13px; color: #4b5563; text-align: center; padding: 24px; background: rgba(240,247,240,.75); }
+    .stage-msg[hidden] { display: none; }
+    .spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #a7f3d0; border-top-color: #059669; animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .stage-note { position: absolute; left: 10px; bottom: 8px; font-size: 10.5px; color: #4b5563; background: rgba(255,255,255,.72);
+                  padding: 2px 8px; border-radius: 9999px; pointer-events: none; }
+    .stage-btn { font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 9999px; border: 1px solid #d1fae5; color: #065f46; background: #fff; transition: all .15s; }
+    .stage-btn:hover { border-color: #10b981; background: #f0fdf4; }
+    .stage-btn[aria-pressed="true"] { background: #059669; border-color: #059669; color: #fff; }
+    .legend-btn.on { box-shadow: 0 0 0 2px #059669; }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 
     .subpart-chip {
       padding: 5px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 500;
@@ -67,253 +85,46 @@
 
   <!-- Main -->
   <div class="max-w-7xl mx-auto px-3 py-4">
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-4" style="min-height: calc(100vh - 120px);">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4" style="min-height: calc(100vh - 120px);">
 
-      <!-- Left: SVG + Legend -->
-      <div class="lg:col-span-2 flex flex-col gap-3">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex-1">
-          <p class="text-xs text-gray-400 text-center mb-2 font-medium tracking-wide uppercase">Nhấp vào bộ phận để khám phá</p>
+      <!-- Left: 3D model + legend -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 flex-1 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <p class="text-xs text-gray-400 font-medium tracking-wide uppercase">Mô hình 3D · kéo để xoay · cuộn để phóng to</p>
+            <div class="flex gap-1.5 flex-shrink-0">
+              <button id="btn-rotate" class="stage-btn" type="button" aria-pressed="false">Tự xoay</button>
+              <button id="btn-reset" class="stage-btn" type="button">Toàn cảnh</button>
+            </div>
+          </div>
 
-          <svg id="tree-svg" viewBox="0 0 520 680" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-height:480px;display:block;margin:0 auto;">
-            <defs>
-              <linearGradient id="skyG" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#87CEEB"/>
-                <stop offset="100%" style="stop-color:#E8F4FD"/>
-              </linearGradient>
-              <linearGradient id="groundG" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#8B7355"/>
-                <stop offset="50%" style="stop-color:#6B5530"/>
-                <stop offset="100%" style="stop-color:#4A3820"/>
-              </linearGradient>
-              <linearGradient id="trunkG" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color:#7B3A0D"/>
-                <stop offset="45%" style="stop-color:#9C4E20"/>
-                <stop offset="100%" style="stop-color:#6B3210"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Sky & background -->
-            <rect width="520" height="680" fill="url(#skyG)"/>
-            <circle cx="448" cy="58" r="34" fill="#FFE87C" opacity="0.85"/>
-            <ellipse cx="82" cy="428" rx="125" ry="42" fill="#5a8a5a" opacity="0.55"/>
-            <ellipse cx="422" cy="432" rx="135" ry="38" fill="#6a9a6a" opacity="0.48"/>
-            <rect x="0" y="420" width="520" height="260" fill="url(#groundG)"/>
-            <path d="M0,420 Q130,412 260,420 Q390,428 520,420" fill="#9aaa7a"/>
-
-            <!-- ===== ROOTS ===== -->
-            <g id="part-roots" class="tree-part" onclick="selectGroup('roots')">
-              <line x1="260" y1="420" x2="260" y2="602" stroke="#8B6914" stroke-width="10" stroke-linecap="round"/>
-              <line x1="260" y1="582" x2="228" y2="622" stroke="#8B6914" stroke-width="6" stroke-linecap="round"/>
-              <line x1="260" y1="582" x2="292" y2="626" stroke="#8B6914" stroke-width="5" stroke-linecap="round"/>
-              <line x1="260" y1="444" x2="155" y2="490" stroke="#9B7A2A" stroke-width="7" stroke-linecap="round"/>
-              <line x1="260" y1="444" x2="365" y2="488" stroke="#9B7A2A" stroke-width="7" stroke-linecap="round"/>
-              <line x1="260" y1="472" x2="138" y2="534" stroke="#9B7A2A" stroke-width="5" stroke-linecap="round"/>
-              <line x1="260" y1="472" x2="383" y2="530" stroke="#9B7A2A" stroke-width="5" stroke-linecap="round"/>
-              <line x1="200" y1="468" x2="152" y2="502" stroke="#AB8A3A" stroke-width="3" stroke-linecap="round"/>
-              <line x1="200" y1="468" x2="168" y2="514" stroke="#AB8A3A" stroke-width="3" stroke-linecap="round"/>
-              <line x1="320" y1="466" x2="360" y2="500" stroke="#AB8A3A" stroke-width="3" stroke-linecap="round"/>
-              <line x1="320" y1="466" x2="347" y2="514" stroke="#AB8A3A" stroke-width="3" stroke-linecap="round"/>
-              <line x1="152" y1="502" x2="127" y2="520" stroke="#C8A96A" stroke-width="1.8"/>
-              <line x1="152" y1="502" x2="145" y2="526" stroke="#C8A96A" stroke-width="1.8"/>
-              <line x1="360" y1="500" x2="390" y2="517" stroke="#C8A96A" stroke-width="1.8"/>
-              <line x1="360" y1="500" x2="374" y2="527" stroke="#C8A96A" stroke-width="1.8"/>
-              <circle cx="127" cy="520" r="4" fill="#D4A96A" opacity="0.75"/>
-              <circle cx="145" cy="526" r="3.5" fill="#D4A96A" opacity="0.75"/>
-              <circle cx="390" cy="517" r="4" fill="#D4A96A" opacity="0.75"/>
-              <circle cx="374" cy="527" r="3.5" fill="#D4A96A" opacity="0.75"/>
-              <text x="408" y="548" font-size="11" fill="#B8940A" font-family="Inter" font-weight="500" opacity="0.9">Hệ rễ</text>
-            </g>
-
-            <!-- ===== TRUNK ===== -->
-            <g id="part-trunk" class="tree-part" onclick="selectGroup('trunk')">
-              <rect x="238" y="198" width="44" height="222" rx="4" fill="url(#trunkG)"/>
-              <line x1="243" y1="238" x2="278" y2="244" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <line x1="241" y1="268" x2="277" y2="264" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <line x1="244" y1="298" x2="279" y2="304" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <line x1="241" y1="328" x2="276" y2="324" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <line x1="243" y1="358" x2="280" y2="362" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <line x1="241" y1="390" x2="278" y2="387" stroke="#5B2A08" stroke-width="1.5" opacity="0.45"/>
-              <text x="292" y="318" font-size="11" fill="#9C4E20" font-family="Inter" font-weight="500" opacity="0.9">Thân</text>
-            </g>
-
-            <!-- ===== BRANCHES ===== -->
-            <g id="part-branches" class="tree-part" onclick="selectGroup('branches')">
-              <!-- Whorl 1 (bottom) -->
-              <line x1="260" y1="382" x2="96" y2="350" stroke="#5C3212" stroke-width="7" stroke-linecap="round"/>
-              <line x1="260" y1="382" x2="424" y2="350" stroke="#5C3212" stroke-width="7" stroke-linecap="round"/>
-              <line x1="96" y1="350" x2="56" y2="338" stroke="#6B3A18" stroke-width="4" stroke-linecap="round"/>
-              <line x1="424" y1="350" x2="464" y2="338" stroke="#6B3A18" stroke-width="4" stroke-linecap="round"/>
-              <line x1="96" y1="350" x2="75" y2="372" stroke="#6B3A18" stroke-width="3" stroke-linecap="round"/>
-              <line x1="424" y1="350" x2="445" y2="370" stroke="#6B3A18" stroke-width="3" stroke-linecap="round"/>
-              <!-- Whorl 2 -->
-              <line x1="260" y1="332" x2="116" y2="307" stroke="#5C3212" stroke-width="6" stroke-linecap="round"/>
-              <line x1="260" y1="332" x2="404" y2="307" stroke="#5C3212" stroke-width="6" stroke-linecap="round"/>
-              <line x1="116" y1="307" x2="78" y2="296" stroke="#6B3A18" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="404" y1="307" x2="442" y2="294" stroke="#6B3A18" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Whorl 3 -->
-              <line x1="260" y1="287" x2="138" y2="266" stroke="#5C3212" stroke-width="5" stroke-linecap="round"/>
-              <line x1="260" y1="287" x2="382" y2="265" stroke="#5C3212" stroke-width="5" stroke-linecap="round"/>
-              <line x1="138" y1="266" x2="102" y2="255" stroke="#6B3A18" stroke-width="3" stroke-linecap="round"/>
-              <line x1="382" y1="265" x2="418" y2="253" stroke="#6B3A18" stroke-width="3" stroke-linecap="round"/>
-              <!-- Whorl 4 -->
-              <line x1="260" y1="250" x2="163" y2="234" stroke="#5C3212" stroke-width="4" stroke-linecap="round"/>
-              <line x1="260" y1="250" x2="357" y2="232" stroke="#5C3212" stroke-width="4" stroke-linecap="round"/>
-              <!-- Whorl 5 -->
-              <line x1="260" y1="220" x2="193" y2="210" stroke="#5C3212" stroke-width="3" stroke-linecap="round"/>
-              <line x1="260" y1="220" x2="327" y2="208" stroke="#5C3212" stroke-width="3" stroke-linecap="round"/>
-              <!-- Whorl 6 top -->
-              <line x1="260" y1="200" x2="232" y2="193" stroke="#5C3212" stroke-width="2" stroke-linecap="round"/>
-              <line x1="260" y1="200" x2="288" y2="191" stroke="#5C3212" stroke-width="2" stroke-linecap="round"/>
-            </g>
-
-            <!-- ===== NEEDLES ===== -->
-            <g id="part-needles" class="tree-part" onclick="selectGroup('needles')">
-              <!-- Whorl 1 tips -->
-              <g transform="translate(57,337)">
-                <line x1="0" y1="0" x2="-13" y2="-19" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-5" y2="-21" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="4" y2="-20" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-16" y2="-11" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="9" y2="-15" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-9" y2="-23" stroke="#1E5E1E" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(75,372)">
-                <line x1="0" y1="0" x2="-11" y2="-17" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-3" y2="-19" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="6" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-14" y2="-8" stroke="#1E5E1E" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="10" y2="-13" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(463,337)">
-                <line x1="0" y1="0" x2="13" y2="-19" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="5" y2="-21" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-4" y2="-20" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="16" y2="-11" stroke="#1E5E1E" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-9" y2="-15" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="9" y2="-23" stroke="#236B23" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(445,370)">
-                <line x1="0" y1="0" x2="11" y2="-17" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="3" y2="-19" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-6" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="14" y2="-8" stroke="#1E5E1E" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-10" y2="-13" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <!-- Whorl 2 tips -->
-              <g transform="translate(79,296)">
-                <line x1="0" y1="0" x2="-11" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-4" y2="-20" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="5" y2="-19" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-14" y2="-9" stroke="#1E5E1E" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="9" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(440,294)">
-                <line x1="0" y1="0" x2="11" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="4" y2="-20" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-5" y2="-19" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="14" y2="-9" stroke="#1E5E1E" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-9" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <!-- Whorl 3 -->
-              <g transform="translate(103,255)">
-                <line x1="0" y1="0" x2="-9" y2="-16" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-3" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="5" y2="-17" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-12" y2="-7" stroke="#1E5E1E" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(416,253)">
-                <line x1="0" y1="0" x2="9" y2="-16" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="3" y2="-18" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-5" y2="-17" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="12" y2="-7" stroke="#1E5E1E" stroke-width="1.6"/>
-              </g>
-              <!-- Whorl 4 -->
-              <g transform="translate(165,234)">
-                <line x1="0" y1="0" x2="-7" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-2" y2="-16" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="6" y2="-15" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(355,232)">
-                <line x1="0" y1="0" x2="7" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="2" y2="-16" stroke="#236B23" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-6" y2="-15" stroke="#2B7E2B" stroke-width="1.6"/>
-              </g>
-              <!-- Upper whorls -->
-              <g transform="translate(195,210)">
-                <line x1="0" y1="0" x2="-6" y2="-12" stroke="#3A8A3A" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-1" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="5" y2="-13" stroke="#3A8A3A" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(325,208)">
-                <line x1="0" y1="0" x2="6" y2="-12" stroke="#3A8A3A" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="1" y2="-14" stroke="#2B7E2B" stroke-width="1.6"/>
-                <line x1="0" y1="0" x2="-5" y2="-13" stroke="#3A8A3A" stroke-width="1.6"/>
-              </g>
-              <!-- Crown top -->
-              <g transform="translate(260,184)">
-                <line x1="0" y1="0" x2="-9" y2="-19" stroke="#3A8A3A" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="-3" y2="-21" stroke="#2B7E2B" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="3" y2="-21" stroke="#2B7E2B" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="9" y2="-19" stroke="#3A8A3A" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="-13" y2="-13" stroke="#236B23" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="13" y2="-13" stroke="#236B23" stroke-width="1.8"/>
-                <line x1="0" y1="0" x2="0" y2="-24" stroke="#1E5E1E" stroke-width="2"/>
-              </g>
-              <text x="28" y="268" font-size="11" fill="#236B23" font-family="Inter" font-weight="500" opacity="0.9">Lá kim</text>
-            </g>
-
-            <!-- ===== CONES ===== -->
-            <g id="part-cones" class="tree-part" onclick="selectGroup('cones')">
-              <!-- Cone 1 – whorl 2 left -->
-              <g transform="translate(150,318)">
-                <ellipse cx="0" cy="0" rx="7" ry="11" fill="#8B6510"/>
-                <line x1="-6" y1="-4" x2="6" y2="-4" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-7" y1="-1" x2="7" y2="-1" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-7" y1="2" x2="7" y2="2" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-6" y1="5" x2="6" y2="5" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-4" y1="8" x2="4" y2="8" stroke="#6A4D0C" stroke-width="1.5"/>
-              </g>
-              <!-- Cone 2 – whorl 2 right -->
-              <g transform="translate(377,316)">
-                <ellipse cx="0" cy="0" rx="7" ry="11" fill="#8B6510"/>
-                <line x1="-6" y1="-4" x2="6" y2="-4" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-7" y1="-1" x2="7" y2="-1" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-7" y1="2" x2="7" y2="2" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-6" y1="5" x2="6" y2="5" stroke="#6A4D0C" stroke-width="1.5"/>
-                <line x1="-4" y1="8" x2="4" y2="8" stroke="#6A4D0C" stroke-width="1.5"/>
-              </g>
-              <!-- Cone 3 – whorl 3 left (smaller, younger) -->
-              <g transform="translate(178,274)">
-                <ellipse cx="0" cy="0" rx="5" ry="8" fill="#9B7A25"/>
-                <line x1="-4" y1="-3" x2="4" y2="-3" stroke="#7A5E1A" stroke-width="1.2"/>
-                <line x1="-5" y1="0" x2="5" y2="0" stroke="#7A5E1A" stroke-width="1.2"/>
-                <line x1="-4" y1="3" x2="4" y2="3" stroke="#7A5E1A" stroke-width="1.2"/>
-                <line x1="-3" y1="6" x2="3" y2="6" stroke="#7A5E1A" stroke-width="1.2"/>
-              </g>
-              <!-- Male cone cluster – whorl 1 base -->
-              <ellipse cx="260" cy="386" rx="6" ry="4" fill="#CDA828" opacity="0.9"/>
-              <ellipse cx="250" cy="388" rx="5" ry="3.5" fill="#CDA828" opacity="0.8"/>
-              <ellipse cx="270" cy="385" rx="5" ry="3.5" fill="#BFA020" opacity="0.8"/>
-              <text x="393" y="292" font-size="11" fill="#8B6510" font-family="Inter" font-weight="500" opacity="0.9">Nón thông</text>
-            </g>
-
-          </svg>
+          <div id="stage" class="relative rounded-xl overflow-hidden flex-1">
+            <canvas id="tree-canvas" role="img" aria-label="Mô hình 3D cây thông ba lá Pinus kesiya. Kéo để xoay, nhấp vào một bộ phận để xem chi tiết."></canvas>
+            <div id="stage-overlay" aria-hidden="true"></div>
+            <div id="stage-tip" aria-hidden="true"></div>
+            <div id="stage-loading" class="stage-msg"><span class="spinner"></span>Đang dựng mô hình 3D…</div>
+            <div id="stage-fallback" class="stage-msg" hidden>
+              <strong class="text-gray-700">Không hiển thị được mô hình 3D</strong>
+              <span>Trình duyệt hoặc mạng hiện tại chưa hỗ trợ WebGL. Các nút bên dưới vẫn mở đầy đủ thông tin từng bộ phận.</span>
+            </div>
+            <p class="stage-note">Lá kim, nón và hạt được phóng to so với thực tế để dễ quan sát</p>
+          </div>
 
           <!-- Legend -->
-          <div class="flex flex-wrap gap-2 justify-center mt-3">
-            <button onclick="selectGroup('roots')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400 transition-all">
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button data-group="roots" onclick="selectGroup('roots')" class="legend-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:border-amber-400 transition-all">
               <span class="w-2 h-2 rounded-full bg-amber-600 inline-block"></span>Hệ Rễ
             </button>
-            <button onclick="selectGroup('trunk')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-50 text-orange-800 border border-orange-200 hover:border-orange-400 transition-all">
+            <button data-group="trunk" onclick="selectGroup('trunk')" class="legend-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-50 text-orange-800 border border-orange-200 hover:border-orange-400 transition-all">
               <span class="w-2 h-2 rounded-full bg-orange-700 inline-block"></span>Thân Cây
             </button>
-            <button onclick="selectGroup('branches')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:border-stone-400 transition-all">
+            <button data-group="branches" onclick="selectGroup('branches')" class="legend-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:border-stone-400 transition-all">
               <span class="w-2 h-2 rounded-full bg-stone-600 inline-block"></span>Hệ Cành
             </button>
-            <button onclick="selectGroup('needles')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-50 text-green-800 border border-green-200 hover:border-green-400 transition-all">
+            <button data-group="needles" onclick="selectGroup('needles')" class="legend-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-50 text-green-800 border border-green-200 hover:border-green-400 transition-all">
               <span class="w-2 h-2 rounded-full bg-green-700 inline-block"></span>Lá Kim
             </button>
-            <button onclick="selectGroup('cones')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-yellow-50 text-yellow-800 border border-yellow-200 hover:border-yellow-400 transition-all">
+            <button data-group="cones" onclick="selectGroup('cones')" class="legend-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-yellow-50 text-yellow-800 border border-yellow-200 hover:border-yellow-400 transition-all">
               <span class="w-2 h-2 rounded-full bg-yellow-700 inline-block"></span>Nón Thông
             </button>
           </div>
@@ -321,7 +132,7 @@
       </div>
 
       <!-- Right: Detail panel -->
-      <div class="lg:col-span-3 flex flex-col gap-3">
+      <div class="lg:col-span-5 flex flex-col gap-3">
 
         <!-- Dynamic card -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex-1 flex flex-col" style="min-height:420px;">
@@ -334,7 +145,7 @@
               </svg>
             </div>
             <h3 class="text-base font-semibold text-gray-700 mb-1.5">Chọn bộ phận để khám phá</h3>
-            <p class="text-sm text-gray-400 max-w-xs leading-relaxed">Nhấp vào hình SVG hoặc các nút legend để xem cấu trúc, đặc điểm và lý do tiến hóa của từng bộ phận cây thông.</p>
+            <p class="text-sm text-gray-400 max-w-xs leading-relaxed">Nhấp vào mô hình 3D hoặc các nút chú giải để xem cấu trúc, đặc điểm và lý do tiến hóa của từng bộ phận cây thông.</p>
             <div class="mt-5 flex flex-wrap gap-2 justify-center">
               <span class="px-3 py-1 bg-gray-50 text-gray-400 text-xs rounded-full border border-gray-100">5 nhóm bộ phận</span>
               <span class="px-3 py-1 bg-gray-50 text-gray-400 text-xs rounded-full border border-gray-100">22 thành phần chi tiết</span>
@@ -732,38 +543,40 @@
   // ─── STATE ──────────────────────────────────────────────────────────────────
   let currentGroup = null;
   let currentSubpart = null;
+  window.currentGroupForTree3d = () => currentGroup;
+
+  // ─── 3D BRIDGE ──────────────────────────────────────────────────────────────
+  window.tree3dFailed = function () {
+    document.getElementById('stage-loading').hidden = true;
+    document.getElementById('stage-fallback').hidden = false;
+  };
+  setTimeout(function () { if (!window.tree3d) window.tree3dFailed(); }, 15000);
+
+  function syncLegend() {
+    document.querySelectorAll('.legend-btn').forEach(b => b.classList.toggle('on', b.dataset.group === currentGroup));
+  }
 
   // ─── FUNCTIONS ──────────────────────────────────────────────────────────────
   function selectGroup(groupId) {
-    const parts = document.querySelectorAll('.tree-part');
+    const activeEl = document.getElementById('active-state');
 
     if (currentGroup === groupId) {
       currentGroup = null;
       currentSubpart = null;
-      parts.forEach(p => p.classList.remove('active', 'dimmed'));
       document.getElementById('default-state').classList.remove('hidden');
-      document.getElementById('active-state').classList.add('hidden');
+      activeEl.classList.add('hidden');
+      activeEl.classList.remove('flex');
+      syncLegend();
+      if (window.tree3d) window.tree3d.setGroup(null);
       return;
     }
 
     currentGroup = groupId;
     currentSubpart = null;
 
-    parts.forEach(p => {
-      const pid = p.id.replace('part-', '');
-      if (pid === groupId) {
-        p.classList.add('active');
-        p.classList.remove('dimmed');
-      } else {
-        p.classList.remove('active');
-        p.classList.add('dimmed');
-      }
-    });
-
     document.getElementById('default-state').classList.add('hidden');
-    const activeEl = document.getElementById('active-state');
     activeEl.classList.remove('hidden');
-    activeEl.style.display = 'flex';
+    activeEl.classList.add('flex');
 
     const data = treeData[groupId];
 
@@ -787,6 +600,9 @@
 
     document.getElementById('subpart-default').classList.remove('hidden');
     document.getElementById('subpart-content').classList.add('hidden');
+
+    syncLegend();
+    if (window.tree3d) window.tree3d.setGroup(groupId);
   }
 
   function selectSubpart(groupId, subpartId) {
@@ -817,6 +633,7 @@
     document.getElementById('sp-reason-text').textContent = sp.reason;
 
     switchSubTab('desc');
+    if (window.tree3d) window.tree3d.focusSubpart(groupId, subpartId, sp.label);
   }
 
   function switchSubTab(tab) {
@@ -834,6 +651,934 @@
     document.querySelectorAll('.info-tab').forEach(t => t.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
   }
+  </script>
+  <!-- ─── 3D MODEL (three.js) ─────────────────────────────────────────────── -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('tree-canvas');
+  const overlayEl = document.getElementById('stage-overlay');
+  const tipEl = document.getElementById('stage-tip');
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    window.tree3dFailed && window.tree3dFailed('webgl');
+  }
+  if (renderer) {
+    try { build(); } catch (e) { console.error(e); window.tree3dFailed && window.tree3dFailed('build'); }
+  }
+
+  function build() {
+  // ═════════════════════════════════════════════════════════════════════════
+  //  SETUP
+  // ═════════════════════════════════════════════════════════════════════════
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NAMES = { roots: 'Hệ Rễ', trunk: 'Thân Cây', branches: 'Hệ Cành', needles: 'Lá Kim', cones: 'Nón Thông' };
+  const GLOW  = { roots: 0xff9933, trunk: 0xff8a3d, branches: 0xffad55, needles: 0x9dff5c, cones: 0xc9782e };
+  const UP = new THREE.Vector3(0, 1, 0), XA = new THREE.Vector3(1, 0, 0);
+  const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const { clamp, lerp } = THREE.MathUtils;
+  const rad = THREE.MathUtils.degToRad;
+  const SRGB = THREE.SRGBColorSpace;
+
+  // deterministic RNG so the tree is identical on every visit
+  let seed = 20251130;
+  const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rr = (a, b) => a + (b - a) * rand();
+
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), _d = new THREE.Vector3(), _v = new THREE.Vector3();
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;          // tree is static: re-render shadows only when state changes
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.autoClear = false;
+
+  const scene = new THREE.Scene();       // the tree
+  const over  = new THREE.Scene();       // magnified insets, markers: drawn on top
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 400);
+
+  scene.add(new THREE.HemisphereLight(0xe4f1ff, 0x5b4a30, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.4);
+  sun.position.set(16, 34, 20); sun.target.position.set(0, 8, 0);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 20, bottom: -14, near: 2, far: 90 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  scene.add(sun, sun.target);
+
+  over.add(new THREE.HemisphereLight(0xffffff, 0x66553a, 1.5));
+  const headLight = new THREE.DirectionalLight(0xffffff, 1.7);
+  over.add(headLight, headLight.target);
+
+  // ─── helpers ────────────────────────────────────────────────────────────
+  function cnv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+  function tex(c, srgb = true) {
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    if (srgb) t.colorSpace = SRGB;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return t;
+  }
+
+  // Tapered tube along a curve. Outward-facing winding, optional vertex colour and radial noise.
+  function tube(curve, rFn, seg, radSeg, opt = {}) {
+    const frames = curve.computeFrenetFrames(seg, false);
+    const L = curve.getLength();
+    const n = (seg + 1) * (radSeg + 1);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    const col = opt.colorFn ? new Float32Array(n * 3) : null;
+    const uRep = opt.uRep || 1, vRep = opt.vRep || 0.5;
+    const P = new THREE.Vector3(), c = new THREE.Color();
+    let k = 0;
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg;
+      curve.getPointAt(t, P);
+      const N = frames.normals[i], B = frames.binormals[i];
+      const r = rFn(t, P);
+      if (col) opt.colorFn(t, P, c);
+      for (let j = 0; j <= radSeg; j++) {
+        const a = j / radSeg * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        const nx = ca * N.x + sa * B.x, ny = ca * N.y + sa * B.y, nz = ca * N.z + sa * B.z;
+        const rr2 = opt.noise ? r * (1 + opt.noise(t, a, P)) : r;
+        pos[k * 3] = P.x + rr2 * nx; pos[k * 3 + 1] = P.y + rr2 * ny; pos[k * 3 + 2] = P.z + rr2 * nz;
+        nor[k * 3] = nx; nor[k * 3 + 1] = ny; nor[k * 3 + 2] = nz;
+        uv[k * 2] = j / radSeg * uRep; uv[k * 2 + 1] = t * L * vRep;
+        if (col) { col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b; }
+        k++;
+      }
+    }
+    const idx = [];
+    for (let i = 0; i < seg; i++) for (let j = 0; j < radSeg; j++) {
+      const a = i * (radSeg + 1) + j, b = a + radSeg + 1;
+      idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.setIndex(idx);
+    if (opt.noise) g.computeVertexNormals();
+    return g;
+  }
+  const curve = pts => new THREE.CatmullRomCurve3(pts);
+
+  // ─── group registry: every mesh belongs to one of the 5 data groups ───────
+  const groups = {};
+  Object.keys(NAMES).forEach(k => { groups[k] = { mats: new Set(), objects: [] }; });
+  const pickables = [];
+  function reg(obj, g, { pick = true, cast = true, receive = false } = {}) {
+    obj.userData.group = g; obj.userData.cast = cast;
+    obj.castShadow = cast; obj.receiveShadow = receive;
+    (Array.isArray(obj.material) ? obj.material : [obj.material]).forEach(m => {
+      if (m.userData.baseOpacity === undefined) m.userData.baseOpacity = m.opacity;
+      groups[g].mats.add(m);
+    });
+    groups[g].objects.push(obj);
+    if (pick) pickables.push(obj);
+    scene.add(obj);
+    return obj;
+  }
+  // invisible instanced spheres: cheap, generous hit targets for small parts
+  function proxy(centers, radius, g) {
+    const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(radius, 1), new THREE.MeshBasicMaterial(), centers.length);
+    centers.forEach((c, i) => { M.makeTranslation(c.x, c.y, c.z); m.setMatrixAt(i, M); });
+    m.visible = false; m.userData.group = g; m.userData.centers = centers;
+    m.computeBoundingSphere();
+    scene.add(m); pickables.push(m);
+    return m;
+  }
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  TEXTURES
+  // ═════════════════════════════════════════════════════════════════════════
+  // Pinus kesiya bark: thick, deeply fissured into long plates at the base.
+  function barkCanvas() {
+    const [c, g] = cnv(256, 512);
+    g.fillStyle = '#c9bdb2'; g.fillRect(0, 0, 256, 512);
+    for (let i = 0; i < 320; i++) {
+      const x = rand() * 256, y = rand() * 512, w = rr(10, 36), h = rr(26, 80), l = rr(165, 232) | 0;
+      g.fillStyle = `rgb(${l},${l - 10},${l - 18})`;
+      g.fillRect(x, y, w, h); g.fillRect(x - 256, y, w, h); g.fillRect(x, y - 512, w, h);
+    }
+    g.strokeStyle = '#2a201b'; g.lineCap = 'round';
+    for (let i = 0; i < 16; i++) {
+      let x = rand() * 256; g.lineWidth = rr(2, 5); g.beginPath(); g.moveTo(x, -10);
+      for (let y = 0; y <= 532; y += 14) { x += rr(-5, 5); g.lineTo(x, y); }
+      g.stroke();
+    }
+    for (let i = 0; i < 70; i++) {
+      const x = rand() * 256, y = rand() * 512; g.lineWidth = rr(1.2, 2.6);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + rr(8, 26), y + rr(-3, 3)); g.stroke();
+    }
+    for (let i = 0; i < 4000; i++) { const l = rr(90, 250) | 0; g.fillStyle = `rgba(${l},${l},${l},0.25)`; g.fillRect(rand() * 256, rand() * 512, 1.5, 1.5); }
+    return c;
+  }
+  // forest floor: grass at the edge, a carpet of fallen needles near the trunk
+  function groundCanvas() {
+    const S2 = 512, [c, g] = cnv(S2, S2), m = S2 / 2;
+    g.fillStyle = '#87a45c'; g.fillRect(0, 0, S2, S2);
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = `hsla(${rr(68, 100)},${rr(25, 45)}%,${rr(26, 46)}%,${rr(0.15, 0.4)})`;
+      g.fillRect(rand() * S2, rand() * S2, rr(2, 7), rr(2, 7));
+    }
+    const gr = g.createRadialGradient(m, m, 0, m, m, S2 * 0.36);
+    gr.addColorStop(0, 'rgba(112,78,44,0.85)'); gr.addColorStop(0.7, 'rgba(120,90,52,0.45)'); gr.addColorStop(1, 'rgba(120,90,52,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, S2, S2);
+    g.lineCap = 'round';
+    for (let i = 0; i < 2200; i++) {
+      const r = Math.sqrt(rand()) * S2 * 0.36, a = rand() * Math.PI * 2, x = m + Math.cos(a) * r, y = m + Math.sin(a) * r, b = rand() * Math.PI, l = rr(5, 12);
+      g.strokeStyle = `hsla(${rr(24, 40)},${rr(35, 55)}%,${rr(26, 44)}%,0.75)`; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(b) * l, y + Math.sin(b) * l); g.stroke();
+    }
+    return c;
+  }
+  // soil profile: litter, humus, red-yellow ferralitic B horizon, weathered C horizon
+  function soilCanvas() {
+    const [c, g] = cnv(256, 256);
+    const bands = [[0, 0.05, '#3a2a1c'], [0.05, 0.24, '#5b3b25'], [0.24, 0.7, '#a2552f'], [0.7, 1, '#b98552']];
+    bands.forEach(([a, b, col]) => { g.fillStyle = col; g.fillRect(0, a * 256, 256, (b - a) * 256 + 1); });
+    for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${rand() < 0.5 ? '255,235,210' : '30,18,10'},${rr(0.05, 0.18)})`; g.fillRect(rand() * 256, rand() * 256, 2, 2); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(150,140,125,${rr(0.5, 0.9)})`; g.beginPath(); g.ellipse(rand() * 256, rr(0.72, 0.98) * 256, rr(3, 9), rr(2, 6), rand(), 0, 7); g.fill(); }
+    return c;
+  }
+  const barkTex = tex(barkCanvas());
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  TRUNK: straight monopodial bole, strong taper, buttress flare,
+  //  dark fissured bark at the base turning orange-brown and flaky above.
+  // ═════════════════════════════════════════════════════════════════════════
+  const H = 24;
+  const C_BASE = new THREE.Color('#5b3423'), C_MID = new THREE.Color('#7a4128'), C_UP = new THREE.Color('#c4733f');
+  function barkCol(y, c) {
+    if (y < 7) c.copy(C_BASE).lerp(C_MID, clamp(y / 7, 0, 1));
+    else c.copy(C_MID).lerp(C_UP, clamp((y - 7) / 10, 0, 1));
+    return c;
+  }
+  function trunkC(y) { return v3(0.16 * Math.sin(y * 0.19) + 0.04 * Math.sin(y * 0.83), y, 0.11 * Math.sin(y * 0.15 + 1.3)); }
+  function trunkR(y) {
+    const t = clamp(y / H, 0, 1);
+    let r = 0.045 + 0.40 * Math.pow(1 - t, 1.2);
+    if (y < 1.6) r += 0.30 * Math.pow(1 - Math.max(y, 0) / 1.6, 2.2);
+    return r;
+  }
+  const tPts = [];
+  for (let i = 0; i <= 24; i++) tPts.push(trunkC(-0.45 + (H + 0.45) * i / 24));
+  const trunkGeo = tube(curve(tPts), (t, P) => trunkR(P.y), 140, 32, {
+    uRep: 3, vRep: 0.42,
+    colorFn: (t, P, c) => barkCol(P.y, c),
+    noise: (t, a, P) => 0.04 * Math.sin(a * 11 + P.y * 0.8) + 0.025 * Math.sin(a * 23 - P.y * 1.6)
+      + (P.y < 1.3 ? 0.22 * (1 - P.y / 1.3) * Math.max(0, Math.cos(a * 5 + 0.7)) : 0)
+  });
+  const trunkMat = new THREE.MeshStandardMaterial({ map: barkTex, bumpMap: barkTex, bumpScale: 1.5, vertexColors: true, roughness: 0.95 });
+  reg(new THREE.Mesh(trunkGeo, trunkMat), 'trunk', { receive: true });
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  BRANCHES: pseudo-whorls of 3 to 5 in the upper half only (the lower
+  //  bole self-prunes), near-horizontal below, increasingly upswept above,
+  //  giving the broad, rounded, slightly flat-topped crown of a mature tree.
+  // ═════════════════════════════════════════════════════════════════════════
+  const branchGeos = [], stubGeos = [], buds = [], tufts = [], branchletSites = [], whorlYs = [];
+  const Y0 = 10.6, Y1 = 23.4;
+  let wi = 0;
+  for (let y = Y0; y <= Y1; y += rr(0.95, 1.25), wi++) {
+    whorlYs.push(y);
+    const t = (y - Y0) / (Y1 - Y0);
+    const n = 3 + Math.floor(rand() * 3);
+    for (let i = 0; i < n; i++) {
+      if (rand() < 0.12 && t < 0.85) continue;
+      makeBranch(y, t, wi * 2.39996 + i * (Math.PI * 2 / n) + rr(-0.35, 0.35));
+    }
+  }
+  function makeBranch(y, t, phi) {
+    const h = v3(Math.cos(phi), 0, Math.sin(phi)), side = v3(-h.z, 0, h.x);
+    const L = 6.2 * (0.5 + 0.5 * Math.pow(1 - t, 0.75)) * rr(0.85, 1.12);
+    const tanE = Math.tan(rad(-12 + 52 * t + rr(-6, 6)));
+    const p0 = trunkC(y).addScaledVector(h, trunkR(y) * 0.6);
+    const sag = 0.10 * L * (1 - t), lat = rr(-0.25, 0.25) * L * 0.2;
+    const P = (f, dy) => p0.clone().addScaledVector(h, L * f).addScaledVector(side, lat * f * f).add(v3(0, L * f * tanE + dy, 0));
+    const pts = [p0.clone(), P(0.28, -sag * 0.4), P(0.58, -sag), P(0.84, -sag * 0.5 + 0.07 * L), P(1.0, 0.16 * L)];
+    if (pts[4].y > H + 1.0) pts[4].y = H + 1.0;
+    const c = curve(pts);
+    const r0 = Math.min(trunkR(y) * 0.42, 0.05 + 0.03 * L);
+    branchGeos.push(tube(c, tt => r0 * (1 - tt) + 0.012, 16, 7, { colorFn: (tt, Pp, cc) => barkCol(Pp.y - 4, cc) }));
+    const tipD = c.getTangentAt(1);
+    tufts.push({ p: c.getPointAt(1), d: tipD, size: 1.25, F: 24, t, kind: 'tip' });
+    if (rand() < 0.6) buds.push({ p: c.getPointAt(1), d: tipD, len: 0.24, r: 0.024 });
+    // secondary shoots, alternating left and right, each ending in a needle tuft
+    const nb = Math.max(3, Math.round(L * (t < 0.15 ? 0.9 : 1.5)));
+    for (let k = 0; k < nb; k++) {
+      const s = 0.32 + 0.62 * (k + rr(0, 0.6)) / nb;
+      if (s > 0.96) continue;
+      const q = c.getPointAt(s), T = c.getTangentAt(s);
+      const sd = new THREE.Vector3().crossVectors(T, UP).normalize().multiplyScalar(k % 2 ? 1 : -1);
+      const dir = T.clone().multiplyScalar(0.55).add(sd.multiplyScalar(0.75)).add(v3(0, rr(0.25, 0.6), 0)).normalize();
+      const l = rr(0.6, 1.7) * (1 - 0.3 * s) * (0.8 + 0.4 * (1 - t));
+      const p2 = q.clone().addScaledVector(dir, l).add(v3(0, 0.2 * l, 0));
+      const bc = curve([q.clone(), q.clone().addScaledVector(dir, l * 0.5).add(v3(0, 0.06, 0)), p2]);
+      branchGeos.push(tube(bc, tt => 0.034 * (1 - tt) + 0.009, 6, 5, { colorFn: (tt, Pp, cc) => barkCol(Pp.y - 4, cc) }));
+      tufts.push({ p: p2, d: bc.getTangentAt(1), size: rr(0.95, 1.15), F: 20, t, kind: 'shoot' });
+      if (l > 1.05) tufts.push({ p: bc.getPointAt(0.55), d: bc.getTangentAt(0.55).add(v3(0, 0.2, 0)).normalize(), size: 0.85, F: 14, t, kind: 'old' });
+      branchletSites.push({ c: bc, q, t, h });
+    }
+  }
+  // leader: the apical shoot crowning the stem
+  const topP = trunkC(H);
+  tufts.push({ p: topP.clone(), d: UP.clone(), size: 1.3, F: 26, t: 1, kind: 'leader' });
+  buds.push({ p: topP.clone(), d: UP.clone(), len: 0.5, r: 0.045, apical: true });
+  // dead stubs on the clear bole: evidence of natural self-pruning
+  for (let i = 0; i < 11; i++) {
+    const y = rr(2.6, 10.6), phi = rand() * Math.PI * 2, h = v3(Math.cos(phi), 0, Math.sin(phi));
+    const p0 = trunkC(y).addScaledVector(h, trunkR(y) * 0.7), len = rr(0.15, 0.45);
+    const dir = h.clone().add(v3(0, -rr(0.05, 0.4), 0)).normalize();
+    stubGeos.push(tube(curve([p0, p0.clone().addScaledVector(dir, len * 0.5), p0.clone().addScaledVector(dir, len)]), tt => 0.055 * (1 - tt) + 0.02, 4, 6));
+  }
+  const twigMat = new THREE.MeshStandardMaterial({ map: barkTex, bumpMap: barkTex, bumpScale: 0.8, vertexColors: true, roughness: 0.9 });
+  reg(new THREE.Mesh(mergeGeometries(branchGeos), twigMat), 'branches', { receive: true });
+  reg(new THREE.Mesh(mergeGeometries(stubGeos), new THREE.MeshStandardMaterial({ color: '#4a3a2e', map: barkTex, roughness: 1 })), 'branches');
+  // buds ("candles") at shoot tips
+  const budGeo = new THREE.CylinderGeometry(0.6, 1, 1, 7).translate(0, 0.5, 0);
+  const budMesh = new THREE.InstancedMesh(budGeo, new THREE.MeshStandardMaterial({ color: '#d8c4a0', roughness: 0.8 }), buds.length);
+  buds.forEach((b, i) => { Q.setFromUnitVectors(UP, b.d.clone().normalize()); M.compose(b.p, Q, S.set(b.r, b.len, b.r)); budMesh.setMatrixAt(i, M); });
+  budMesh.frustumCulled = false;
+  reg(budMesh, 'branches');
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  NEEDLES: fascicles of exactly three, 15-20 cm long, slender and drooping,
+  //  clustered in brush-like tufts at shoot ends. Each needle is a triangular
+  //  prism because three needles together make one cylinder.
+  // ═════════════════════════════════════════════════════════════════════════
+  const nMats = [], nCols = [];
+  function addTuft(tf) {
+    const { p, size, F } = tf; const d = tf.d.clone().normalize();
+    const a = new THREE.Vector3().crossVectors(d, Math.abs(d.y) < 0.9 ? UP : XA).normalize();
+    const b = new THREE.Vector3().crossVectors(d, a);
+    for (let k = 0; k < F; k++) {
+      const f = F > 1 ? k / (F - 1) : 1;
+      const base = p.clone().addScaledVector(d, -0.7 * size * (1 - f));
+      const th = k * 2.39996 + rr(-0.2, 0.2);
+      const radv = a.clone().multiplyScalar(Math.cos(th)).addScaledVector(b, Math.sin(th));
+      const al = rad(lerp(60, 24, f) + rr(-7, 7));
+      const fd = d.clone().multiplyScalar(Math.cos(al)).addScaledVector(radv, Math.sin(al));
+      fd.y -= 0.30; fd.normalize();
+      const u = new THREE.Vector3().crossVectors(fd, Math.abs(fd.y) < 0.9 ? UP : XA).normalize();
+      const w = new THREE.Vector3().crossVectors(fd, u);
+      const len = 0.82 * size * rr(0.85, 1.15);
+      for (let m = 0; m < 3; m++) {
+        const be = th + m * 2.0944;
+        _d.copy(fd).addScaledVector(u, Math.cos(be) * 0.075).addScaledVector(w, Math.sin(be) * 0.075).normalize();
+        Q.setFromUnitVectors(UP, _d);
+        nMats.push(new THREE.Matrix4().compose(base, Q, S.set(1, len, 1)));
+        nCols.push(new THREE.Color().setHSL(0.255 + rr(-0.02, 0.02), 0.42 + rr(-0.08, 0.06), 0.27 + 0.08 * f + rr(-0.035, 0.035), SRGB));
+      }
+    }
+  }
+  tufts.forEach(addTuft);
+  const needleGeo = new THREE.CylinderGeometry(0.0045, 0.014, 1, 3, 1).translate(0, 0.5, 0);
+  const needleMat = new THREE.MeshStandardMaterial({ roughness: 0.62 });
+  const needles = new THREE.InstancedMesh(needleGeo, needleMat, nMats.length);
+  nMats.forEach((m, i) => { needles.setMatrixAt(i, m); needles.setColorAt(i, nCols[i]); });
+  needles.frustumCulled = false;
+  reg(needles, 'needles', { pick: false });
+  const tuftCenters = tufts.map(tf => tf.p.clone().addScaledVector(tf.d.clone().normalize(), -0.25 * tf.size));
+  const needleProxy = proxy(tuftCenters, 0.62, 'needles');
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  CONES: mature seed cones are ovoid, 5-9 cm, in clusters of 2-3,
+  //  hanging and persisting on the branch. Scales follow golden-angle
+  //  phyllotaxis. Male pollen cones cluster at the base of new shoots;
+  //  first-year female conelets sit at the very tips of upper shoots.
+  // ═════════════════════════════════════════════════════════════════════════
+  const sMats = [], sCols = [], coreMats = [], coneCenters = [], clusters = [];
+  function buildCone(base, axis, Lc) {
+    axis = axis.clone().normalize();
+    const e1 = new THREE.Vector3().crossVectors(axis, Math.abs(axis.y) < 0.95 ? UP : XA).normalize();
+    const e2 = new THREE.Vector3().crossVectors(axis, e1);
+    const Rf = s => 0.19 * Math.pow(Math.sin(Math.PI * (s * 0.9 + 0.06)), 0.7) * (1 - 0.42 * s);
+    const N = 62;
+    for (let k = 0; k < N; k++) {
+      const s = (k + 0.5) / N, phi = k * 2.39996, R = Rf(s);
+      const radial = e1.clone().multiplyScalar(Math.cos(phi)).addScaledVector(e2, Math.sin(phi));
+      const pos = base.clone().addScaledVector(axis, s * Lc).addScaledVector(radial, R * 0.92);
+      const yA = radial.clone().addScaledVector(axis, -0.5).normalize();
+      const zA = axis.clone().addScaledVector(radial, 0.5).normalize();
+      const xA = new THREE.Vector3().crossVectors(yA, zA).normalize();
+      const sz = 0.45 + 0.75 * clamp(R / 0.19, 0, 1);
+      M.makeBasis(xA, yA, zA).scale(S.set(0.085 * sz, 0.028, 0.072 * sz)).setPosition(pos);
+      sMats.push(M.clone());
+      sCols.push(new THREE.Color().setHSL(0.07 + rr(-0.012, 0.012), 0.38, 0.17 + 0.1 * rand(), SRGB));
+    }
+    Q.setFromUnitVectors(UP, axis);
+    coreMats.push(new THREE.Matrix4().compose(base.clone().addScaledVector(axis, Lc * 0.47), Q, S.set(0.135, Lc * 0.48, 0.135)));
+    const center = base.clone().addScaledVector(axis, Lc * 0.5);
+    coneCenters.push(center);
+    return center;
+  }
+  // pick well-spread sites in the middle crown
+  const candidates = branchletSites.filter(s => s.t > 0.12 && s.t < 0.8).sort(() => rand() - 0.5);
+  const sites = [];
+  for (const s of candidates) {
+    const p = s.c.getPointAt(0.25);
+    if (sites.every(o => o.p.distanceTo(p) > 1.6)) sites.push({ p, h: s.h });
+    if (sites.length >= 13) break;
+  }
+  sites.forEach(site => {
+    const n = rand() < 0.5 ? 2 : 3, members = [];
+    for (let i = 0; i < n; i++) {
+      const axis = site.h.clone().multiplyScalar(0.55).add(v3(0, -0.85, 0)).add(v3(rr(-0.25, 0.25), rr(-0.1, 0.1), rr(-0.25, 0.25)));
+      const base = site.p.clone().add(v3(rr(-0.12, 0.12), rr(-0.05, 0.05), rr(-0.12, 0.12)));
+      members.push(buildCone(base, axis, rr(0.6, 0.75)));
+    }
+    const center = members.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / n);
+    clusters.push({ center, members });
+  });
+  const coneScaleMat = new THREE.MeshStandardMaterial({ roughness: 0.85 });
+  const coneScales = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), coneScaleMat, sMats.length);
+  sMats.forEach((m, i) => { coneScales.setMatrixAt(i, m); coneScales.setColorAt(i, sCols[i]); });
+  coneScales.frustumCulled = false;
+  reg(coneScales, 'cones', { pick: false });
+  const coneCores = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ color: '#3b2416', roughness: 0.9 }), coreMats.length);
+  coreMats.forEach((m, i) => coneCores.setMatrixAt(i, m));
+  coneCores.frustumCulled = false;
+  reg(coneCores, 'cones', { pick: false });
+
+  // male pollen cones
+  const maleMats = [], maleCenters = [];
+  tufts.filter(tf => tf.kind !== 'leader' && tf.kind !== 'old' && tf.t < 0.45).sort(() => rand() - 0.5).slice(0, 9).forEach(tf => {
+    const d = tf.d.clone().normalize();
+    const a = new THREE.Vector3().crossVectors(d, Math.abs(d.y) < 0.9 ? UP : XA).normalize(), b = new THREE.Vector3().crossVectors(d, a);
+    const base = tf.p.clone().addScaledVector(d, -0.62 * tf.size);
+    for (let k = 0; k < 14; k++) {
+      const th = k * 2.39996, radv = a.clone().multiplyScalar(Math.cos(th)).addScaledVector(b, Math.sin(th));
+      const dir = d.clone().multiplyScalar(0.45).addScaledVector(radv, 0.85).add(v3(0, -0.1, 0)).normalize();
+      const pos = base.clone().addScaledVector(d, -0.12 * k / 14).addScaledVector(radv, 0.03).addScaledVector(dir, 0.06);
+      Q.setFromUnitVectors(UP, dir);
+      maleMats.push(new THREE.Matrix4().compose(pos, Q, S.set(1, 1, 1)));
+    }
+    maleCenters.push(base);
+  });
+  const maleMesh = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.028, 0.09, 2, 6), new THREE.MeshStandardMaterial({ color: '#d9ad36', roughness: 0.7 }), maleMats.length);
+  maleMats.forEach((m, i) => maleMesh.setMatrixAt(i, m));
+  maleMesh.frustumCulled = false;
+  reg(maleMesh, 'cones', { pick: false });
+
+  // first-year female conelets, reddish, upright at upper shoot tips
+  const femCenters = [];
+  const femMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ color: '#8a3b55', roughness: 0.6 }), 6);
+  tufts.filter(tf => tf.kind === 'tip' || tf.kind === 'shoot').sort((a, b) => b.p.y - a.p.y).slice(0, 6).forEach((tf, i) => {
+    const d = tf.d.clone().normalize(), pos = tf.p.clone().addScaledVector(d, 0.1);
+    Q.setFromUnitVectors(UP, d); femMesh.setMatrixAt(i, M.compose(pos, Q, S.set(0.07, 0.13, 0.07)));
+    femCenters.push(pos);
+  });
+  femMesh.frustumCulled = false;
+  reg(femMesh, 'cones', { pick: false });
+  const coneProxyCenters = [...coneCenters, ...maleCenters, ...femCenters];
+  const coneProxy = proxy(coneProxyCenters, 0.34, 'cones');
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  ROOTS: a taproot driving down, a shallow ring of long laterals,
+  //  oblique sinkers, fine absorbing roots and a mycorrhizal mantle.
+  // ═════════════════════════════════════════════════════════════════════════
+  const rootGeos = [], fineGeos = [], fineClusters = [], mycoPts = [], hyphae = [];
+  function fineCluster(c, dir, n) {
+    dir = dir.clone().normalize(); fineClusters.push({ c: c.clone(), dir });
+    for (let k = 0; k < n; k++) {
+      const d = dir.clone().add(v3(rr(-1, 1), rr(-1, 0.6), rr(-1, 1)).multiplyScalar(0.9)).normalize();
+      const len = rr(0.25, 0.6), end = c.clone().addScaledVector(d, len);
+      const mid = c.clone().addScaledVector(d, len * 0.5).add(v3(rr(-0.06, 0.06), rr(-0.06, 0.06), rr(-0.06, 0.06)));
+      fineGeos.push(tube(curve([c.clone(), mid, end]), t => 0.016 * (1 - t) + 0.004, 5, 3));
+      for (let j = 0; j < 3; j++) mycoPts.push(end.clone().add(v3(rr(-0.07, 0.07), rr(-0.07, 0.07), rr(-0.07, 0.07))));
+      for (let j = 0; j < 3; j++) { const a = end.clone().add(v3(rr(-0.04, 0.04), rr(-0.04, 0.04), rr(-0.04, 0.04))); hyphae.push(a, a.clone().add(v3(rr(-0.22, 0.22), rr(-0.22, 0.22), rr(-0.22, 0.22)))); }
+    }
+    return fineClusters.length - 1;
+  }
+  const tapCurve = curve([v3(0, -0.25, 0), v3(0.08, -1.6, 0.05), v3(0.22, -3.3, -0.08), v3(0.12, -5.0, 0.15), v3(0.28, -6.5, 0.1)]);
+  rootGeos.push(tube(tapCurve, t => 0.40 * Math.pow(1 - t, 1.25) + 0.02, 44, 10, { uRep: 2, vRep: 0.6 }));
+  fineCluster(tapCurve.getPointAt(1), v3(0, -1, 0), 9);
+  const laterals = [];
+  for (let i = 0; i < 9; i++) {
+    const psi = rad(i * 40 + rr(-12, 12)), h = v3(Math.cos(psi), 0, Math.sin(psi)), sd = v3(-h.z, 0, h.x);
+    const L = rr(5.5, 8.8), drop = rr(0.6, 1.6), pts = [];
+    for (let s = 0; s <= 1.0001; s += 0.2) pts.push(h.clone().multiplyScalar(0.3 + L * s).addScaledVector(sd, Math.sin(s * 4 + i) * 0.55 * s).add(v3(0, -0.32 - s * drop - 0.28 * Math.sin(s * 6 + i) * s, 0)));
+    const c = curve(pts);
+    rootGeos.push(tube(c, t => 0.30 * Math.pow(1 - t, 1.4) + 0.018, 40, 8, { vRep: 0.6 }));
+    const endIdx = fineCluster(c.getPointAt(1), c.getTangentAt(1), 10);
+    laterals.push({ c, psi, endIdx });
+    for (let m = 0; m < 4; m++) {
+      const s0 = rr(0.25, 0.85), q = c.getPointAt(s0), T = c.getTangentAt(s0);
+      const side = new THREE.Vector3().crossVectors(T, UP).normalize().multiplyScalar(m % 2 ? 1 : -1);
+      const dir = T.clone().multiplyScalar(0.5).add(side).add(v3(0, -rr(0.2, 0.8), 0)).normalize(), len = rr(1.2, 2.6);
+      const c2 = curve([q.clone(), q.clone().addScaledVector(dir, len * 0.5).add(v3(rr(-0.15, 0.15), rr(-0.2, 0.05), rr(-0.15, 0.15))), q.clone().addScaledVector(dir, len).add(v3(0, -0.25, 0))]);
+      rootGeos.push(tube(c2, t => 0.075 * (1 - t) + 0.01, 12, 5, { vRep: 0.6 }));
+      fineCluster(c2.getPointAt(1), c2.getTangentAt(1), 7);
+    }
+    if (i % 3 === 0) {
+      const q = c.getPointAt(0.35);
+      const c3 = curve([q.clone(), q.clone().add(v3(rr(-0.3, 0.3), -1.3, rr(-0.3, 0.3))), q.clone().add(v3(rr(-0.4, 0.4), -2.8, rr(-0.4, 0.4)))]);
+      rootGeos.push(tube(c3, t => 0.09 * (1 - t) + 0.012, 14, 6));
+      fineCluster(c3.getPointAt(1), v3(0, -1, 0), 7);
+    }
+  }
+  reg(new THREE.Mesh(mergeGeometries(rootGeos), new THREE.MeshStandardMaterial({ color: '#8a5d3c', map: barkTex, roughness: 0.92 })), 'roots');
+  reg(new THREE.Mesh(mergeGeometries(fineGeos), new THREE.MeshStandardMaterial({ color: '#c09a72', roughness: 0.9 })), 'roots');
+  const myco = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.028, 0), new THREE.MeshStandardMaterial({ color: '#f2ead6', roughness: 0.7 }), mycoPts.length);
+  mycoPts.forEach((p, i) => { M.makeTranslation(p.x, p.y, p.z); myco.setMatrixAt(i, M); });
+  myco.frustumCulled = false;
+  reg(myco, 'roots', { pick: false, cast: false });
+  const hyphaMat = new THREE.LineBasicMaterial({ color: '#f7f1e3', transparent: true, opacity: 0.65 });
+  hyphaMat.userData.alwaysT = true;
+  reg(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(hyphae), hyphaMat), 'roots', { pick: false, cast: false });
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  GROUND: a soil block with one quadrant cut away, so roots can be seen
+  //  in place. The cut faces show a ferralitic soil profile.
+  // ═════════════════════════════════════════════════════════════════════════
+  const GR = 14, GD = 7.2;
+  const grassMat = new THREE.MeshStandardMaterial({ map: tex(groundCanvas()), roughness: 1, transparent: true, opacity: 1 });
+  const grass = new THREE.Mesh(new THREE.CircleGeometry(GR, 96, 0, Math.PI * 1.5).rotateX(-Math.PI / 2), grassMat);
+  grass.receiveShadow = true; scene.add(grass);
+  const soilTex = tex(soilCanvas());
+  const soilWallTex = soilTex.clone(); soilWallTex.repeat.set(6, 1); soilWallTex.needsUpdate = true;
+  const soilFaceMat = new THREE.MeshStandardMaterial({ map: soilTex, roughness: 1, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+  const soilWallMat = new THREE.MeshStandardMaterial({ map: soilWallTex, roughness: 1, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide });
+  const soilMats = [soilFaceMat, soilWallMat];
+  soilMats.forEach(m => { m.userData.baseOpacity = m.opacity; });
+  scene.add(new THREE.Mesh(new THREE.CylinderGeometry(GR, GR, GD, 96, 1, true, Math.PI / 2, Math.PI * 1.5).translate(0, -GD / 2, 0), soilWallMat));
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(GR, GD).translate(GR / 2, -GD / 2, 0), soilFaceMat));
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(GR, GD).rotateY(-Math.PI / 2).translate(0, -GD / 2, GR / 2), soilFaceMat));
+  scene.add(new THREE.Mesh(new THREE.CircleGeometry(GR, 96, 0, Math.PI * 1.5).rotateX(-Math.PI / 2).translate(0, -GD, 0), soilWallMat));
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  MAGNIFIED INSETS (shown beside the focus, always on top)
+  // ═════════════════════════════════════════════════════════════════════════
+  // Trunk cross-section: outer bark, inner bark, cambium, sapwood, heartwood, pith, resin ducts.
+  const DISC_R = 1.2, DISC_H = 0.28, RT = 512;
+  const discPolar = {};     // canvas polar positions reused as 3D anchors
+  function ringCanvas() {
+    const [c, g] = cnv(RT, RT), m = RT / 2, R = RT / 2 - 2;
+    const ring = (r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(m, m, r, 0, Math.PI * 2); g.fill(); };
+    ring(R, '#3d2418');
+    g.strokeStyle = '#1e120b'; g.lineWidth = 2;
+    for (let i = 0; i < 70; i++) { const a = rand() * Math.PI * 2, r0 = R * rr(0.89, 0.93); g.beginPath(); g.moveTo(m + Math.cos(a) * r0, m + Math.sin(a) * r0); g.lineTo(m + Math.cos(a + rr(-0.03, 0.03)) * R, m + Math.sin(a + rr(-0.03, 0.03)) * R); g.stroke(); }
+    ring(R * 0.88, '#8a4f2d');
+    ring(R * 0.845, '#bfcf6c');
+    ring(R * 0.835, '#ecd49f');
+    const HW = 0.55, rings = 24;
+    for (let k = rings; k >= 1; k--) {
+      const r = R * 0.835 * Math.pow(k / rings, 0.85);
+      g.strokeStyle = r > R * HW ? 'rgba(190,150,90,0.85)' : 'rgba(120,64,34,0.9)'; g.lineWidth = r > R * HW ? 2 : 2.4;
+      if (Math.abs(r - R * HW) < R * 0.04) { g.fillStyle = '#b9784a'; g.beginPath(); g.arc(m, m, R * HW, 0, Math.PI * 2); g.fill(); }
+      g.beginPath();
+      for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.05) { const rw = r * (1 + 0.012 * Math.sin(a * 3 + k)); a === 0 ? g.moveTo(m + Math.cos(a) * rw, m + Math.sin(a) * rw) : g.lineTo(m + Math.cos(a) * rw, m + Math.sin(a) * rw); }
+      g.closePath(); g.stroke();
+    }
+    ring(R * 0.02, '#4a2d18');
+    g.fillStyle = '#5a2e12';
+    for (let i = 0; i < 46; i++) { const r = R * rr(0.08, 0.8), a = rand() * Math.PI * 2; g.beginPath(); g.arc(m + Math.cos(a) * r, m + Math.sin(a) * r, 2.2, 0, 7); g.fill(); }
+    const P = (rf, deg) => ({ x: m + Math.cos(rad(deg)) * R * rf, y: m + Math.sin(rad(deg)) * R * rf });
+    discPolar.bark = P(0.94, 320); discPolar.cambium = P(0.84, 30); discPolar.sapwood = P(0.7, 130);
+    discPolar.heartwood = P(0.28, 200); discPolar.resinduct = P(0.45, 250);
+    const rd = discPolar.resinduct; g.fillStyle = '#4a2208'; g.beginPath(); g.arc(rd.x, rd.y, 4.5, 0, 7); g.fill();
+    g.strokeStyle = '#f3d68a'; g.lineWidth = 1.5; g.stroke();
+    return c;
+  }
+  // CylinderGeometry cap UVs, after rotateX(+90deg): local x = (v-0.5)*2r, local y = -(u-0.5)*2r
+  const discLocal = ({ x, y }) => { const u = x / RT, v = 1 - y / RT; return v3((v - 0.5) * 2 * DISC_R, -(u - 0.5) * 2 * DISC_R, DISC_H / 2 + 0.01); };
+  function makeDisc() {
+    const g = new THREE.Group();
+    const ringTex = tex(ringCanvas()); ringTex.wrapS = ringTex.wrapT = THREE.ClampToEdgeWrapping;
+    const geo = new THREE.CylinderGeometry(DISC_R, DISC_R, DISC_H, 72, 1).rotateX(Math.PI / 2);
+    const side = new THREE.MeshStandardMaterial({ map: barkTex, color: '#7a4a30', roughness: 0.95 });
+    const face = new THREE.MeshStandardMaterial({ map: ringTex, roughness: 0.8 });
+    g.add(new THREE.Mesh(geo, [side, face, face]));
+    const pts = {}; Object.keys(discPolar).forEach(k => { pts[k] = discLocal(discPolar[k]); });
+    g.userData = { lens: 1.55, tilt: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, 0.38, 0)), label: 'Lát cắt ngang thân', labelAt: v3(0, -1.45, 0), pts };
+    return g;
+  }
+  // One fascicle of three needles, magnified: dwarf shoot, papery sheath, three triangular needles.
+  function makeFascicle() {
+    const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin);
+    const nm = new THREE.MeshStandardMaterial({ color: '#5f8f3c', roughness: 0.55, flatShading: true });
+    spin.add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.14, 10).translate(0, -0.86, 0), new THREE.MeshStandardMaterial({ color: '#6b4a30', roughness: 1 })));
+    spin.add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.052, 0.3, 14).translate(0, -0.66, 0), new THREE.MeshStandardMaterial({ color: '#9a7a52', roughness: 1 })));
+    for (let m = 0; m < 3; m++) {
+      const a = m * 2.0944 + 0.3, o = v3(Math.cos(a), 0, Math.sin(a));
+      const pts = [v3(0, -0.62, 0).addScaledVector(o, 0.016), v3(0, -0.1, 0).addScaledVector(o, 0.05), v3(0, 0.45, 0).addScaledVector(o, 0.13), v3(0, 0.9, 0).addScaledVector(o, 0.27).add(v3(0, -0.06, 0))];
+      spin.add(new THREE.Mesh(tube(curve(pts), t => 0.026 * (1 - t * 0.82), 40, 3), nm));
+    }
+    g.userData = { lens: 1.2, spin, label: 'Bó 3 lá kim, phóng to', labelAt: v3(0, 1.22, 0), labelUp: true, pts: { fascicle: v3(0, -0.3, 0.05), sheath: v3(0.055, -0.66, 0.05) } };
+    return g;
+  }
+  // Needle cross-section: a 120-degree sector, because three needles fit together as a cylinder.
+  const SEC_R = 0.42;
+  function sectionCanvas() {
+    const S2 = 512, [c, g] = cnv(S2, S2), R = SEC_R;
+    g.setTransform(S2 / (2 * R), 0, 0, -S2 / (2 * R), S2 / 2, S2 / 2);   // draw in shape coordinates
+    const sector = (k) => { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * k, rad(30), rad(150)); g.closePath(); };
+    g.fillStyle = '#5c9a3c'; g.fillRect(-R, -R, 2 * R, 2 * R);
+    sector(1); g.fillStyle = '#2d5a22'; g.fill();
+    g.save(); g.translate(0, R * 0.05); sector(0.9); g.fillStyle = '#6aa842'; g.fill(); g.restore();
+    g.fillStyle = 'rgba(200,235,150,0.55)';
+    for (let i = 0; i < 260; i++) { const a = rad(rr(36, 144)), r = R * rr(0.12, 0.84); g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, R * 0.018, 0, 7); g.fill(); }
+    g.beginPath(); g.ellipse(0, R * 0.47, R * 0.17, R * 0.15, 0, 0, 7); g.fillStyle = '#dfe9ad'; g.fill(); g.lineWidth = R * 0.012; g.strokeStyle = '#a89a3e'; g.stroke();
+    g.fillStyle = '#7a6a2a'; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(s * R * 0.055, R * 0.47, R * 0.045, R * 0.06, 0, 0, 7); g.fill(); });
+    [[0.68, 50], [0.68, 130], [0.82, 90]].forEach(([rf, d]) => {
+      g.beginPath(); g.arc(Math.cos(rad(d)) * R * rf, Math.sin(rad(d)) * R * rf, R * 0.05, 0, 7);
+      g.fillStyle = '#f5e7a6'; g.fill(); g.lineWidth = R * 0.014; g.strokeStyle = '#6b4b1a'; g.stroke();
+    });
+    g.fillStyle = '#16290f';
+    for (let a = 34; a <= 146; a += 6) { g.beginPath(); g.arc(Math.cos(rad(a)) * R * 0.955, Math.sin(rad(a)) * R * 0.955, R * 0.016, 0, 7); g.fill(); }
+    [30, 150].forEach(d => { for (let f = 0.16; f < 0.95; f += 0.09) { const x = Math.cos(rad(d)) * R * f, y = Math.sin(rad(d)) * R * f, nx = Math.cos(rad(d + (d === 30 ? 90 : -90))) * R * 0.035; g.beginPath(); g.arc(x + nx, y + Math.sin(rad(d + (d === 30 ? 90 : -90))) * R * 0.035, R * 0.016, 0, 7); g.fill(); } });
+    return c;
+  }
+  function makeSection() {
+    const R = SEC_R, sh = new THREE.Shape();
+    sh.moveTo(0, 0); sh.absarc(0, 0, R, rad(30), rad(150), false); sh.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: false, curveSegments: 32 });
+    geo.translate(0, -R * 0.5, -0.035);
+    const t = tex(sectionCanvas()); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    t.repeat.set(1 / (2 * R), 1 / (2 * R)); t.offset.set(0.5, 0.5);
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(geo, [new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 }), new THREE.MeshStandardMaterial({ color: '#2d5a22', roughness: 0.7 })]));
+    const at = (rf, d) => v3(Math.cos(rad(d)) * R * rf, Math.sin(rad(d)) * R * rf - R * 0.5, 0.045);
+    g.userData = { lens: 0.62, tilt: new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.25, 0.3, 0)), label: 'Tiết diện lá kim', labelAt: v3(0, -0.6, 0),
+      pts: { crosssection: at(0.47, 90), stomata: at(0.955, 70), resincanal: at(0.68, 50) } };
+    return g;
+  }
+  // Winged seeds released from the mature cone.
+  function makeSeeds() {
+    const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin);
+    const sh = new THREE.Shape();
+    sh.moveTo(0, -0.035); sh.bezierCurveTo(0.12, -0.06, 0.3, -0.02, 0.34, 0.03); sh.bezierCurveTo(0.26, 0.07, 0.1, 0.06, 0, 0.035); sh.lineTo(0, -0.035);
+    const wingGeo = new THREE.ShapeGeometry(sh, 12);
+    const wm = new THREE.MeshStandardMaterial({ color: '#d1ab6c', roughness: 0.8, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
+    const bm = new THREE.MeshStandardMaterial({ color: '#3f2a1c', roughness: 0.7 });
+    [[-0.2, 0.12, 0.3], [0.05, -0.12, -0.5], [-0.05, 0.3, 1.9]].forEach(([x, y, r]) => {
+      const s = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), bm); body.scale.set(0.055, 0.035, 0.025); s.add(body);
+      const w = new THREE.Mesh(wingGeo, wm); w.position.x = 0.02; s.add(w);
+      s.position.set(x, y, 0); s.rotation.set(0.3, 0.2, r); spin.add(s);
+    });
+    g.scale.setScalar(1.2);
+    g.userData = { lens: 0.62, spin, label: 'Hạt có cánh', labelAt: v3(0, -0.55, 0), pts: { seeds: v3(-0.05, 0.05, 0) } };
+    return g;
+  }
+  const INSETS = { disc: makeDisc(), fascicle: makeFascicle(), section: makeSection(), seeds: makeSeeds() };
+  Object.values(INSETS).forEach(o => o.traverse(n => { n.castShadow = false; }));
+
+  // lens backdrop, leader lines, marker sprite
+  const lensTex = (() => {
+    const [c, g] = cnv(256, 256), gr = g.createRadialGradient(128, 128, 20, 128, 128, 126);
+    gr.addColorStop(0, 'rgba(255,255,255,0.96)'); gr.addColorStop(0.92, 'rgba(244,251,246,0.93)');
+    gr.addColorStop(0.955, 'rgba(5,150,105,0.95)'); gr.addColorStop(1, 'rgba(5,150,105,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 127, 0, Math.PI * 2); g.fill(); return tex(c);
+  })();
+  const lensMat = new THREE.SpriteMaterial({ map: lensTex, depthWrite: false, transparent: true, toneMapped: false });
+  const leaderMat = new THREE.LineBasicMaterial({ color: 0x059669, transparent: true, opacity: 0.8 });
+  const markTex = (() => {
+    const [c, g] = cnv(128, 128);
+    g.strokeStyle = '#f59e0b'; g.lineWidth = 9; g.beginPath(); g.arc(64, 64, 50, 0, 7); g.stroke();
+    g.fillStyle = '#f59e0b'; g.beginPath(); g.arc(64, 64, 9, 0, 7); g.fill(); return tex(c);
+  })();
+  const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: markTex, depthTest: false, depthWrite: false, transparent: true, toneMapped: false }));
+  marker.renderOrder = 999; marker.visible = false; over.add(marker);
+
+  function mkLabel(text, cls) { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; overlayEl.appendChild(el); return el; }
+  const markerLbl = mkLabel('', 'lbl-marker'); markerLbl.style.display = 'none';
+  function placeLabel(el, p, dy = 0, up = false) {
+    _v.copy(p).project(camera);
+    if (_v.z > 1 || _v.z < -1) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    const w = stage.clientWidth, h = stage.clientHeight;
+    el.style.transform = `translate(${((_v.x + 1) / 2 * w).toFixed(1)}px,${((1 - _v.y) / 2 * h + dy).toFixed(1)}px) translate(-50%,${up ? '-100%' : '0'})`;
+  }
+
+  const shown = [];
+  function showInset(key, pos, source) {
+    const obj = INSETS[key];
+    obj.position.copy(pos); obj.userData.appear = reduced ? 1 : 0;
+    const lens = new THREE.Sprite(lensMat); lens.renderOrder = -1;
+    const dir = source.clone().sub(pos).normalize();
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([source.clone(), pos.clone().addScaledVector(dir, obj.userData.lens * 0.98)]), leaderMat);
+    over.add(line, lens, obj);
+    shown.push({ key, obj, lens, line, label: mkLabel(obj.userData.label, 'lbl-inset') });
+  }
+  function clearInsets() {
+    shown.forEach(s => { over.remove(s.obj, s.lens, s.line); s.line.geometry.dispose(); s.label.remove(); });
+    shown.length = 0;
+  }
+  const insetPoint = (key, name) => () => { const o = INSETS[key]; o.updateMatrixWorld(true); return o.localToWorld(o.userData.pts[name].clone()); };
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  CAMERA, FOCUS, SUB-PART ANCHORS
+  // ═════════════════════════════════════════════════════════════════════════
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 1.2; controls.maxDistance = 75; controls.maxPolarAngle = Math.PI * 0.6;
+  controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.55;
+  const OVER_T = v3(0, 10.5, 0);
+  function poseFrom(target, dist, elevDeg, azDir) {
+    const e = rad(elevDeg);
+    return target.clone().addScaledVector(azDir, Math.cos(e) * dist).add(v3(0, Math.sin(e) * dist, 0));
+  }
+  function currentAz() { const d = camera.position.clone().sub(controls.target); d.y = 0; if (d.lengthSq() < 1e-6) d.set(1, 0, 1); return d.normalize(); }
+  function outwardAz(p, turn = 20) { const d = v3(p.x, 0, p.z); if (d.lengthSq() < 1e-4) return currentAz(); return d.normalize().applyAxisAngle(UP, rad(turn)); }
+  const rightOf = (target, pos) => new THREE.Vector3().crossVectors(target.clone().sub(pos).normalize(), UP).normalize();
+  const WEDGE = v3(1, 0, 1).normalize();
+
+  controls.target.copy(OVER_T);
+  camera.position.copy(poseFrom(OVER_T, 51, 10, v3(Math.cos(rad(40)), 0, Math.sin(rad(40)))));
+  controls.update();
+
+  let tween = null;
+  const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  function flyTo(target, position, ms = 1100) {
+    if (reduced) { controls.target.copy(target); camera.position.copy(position); controls.update(); tween = null; return; }
+    tween = { t0: performance.now(), ms, fT: controls.target.clone(), tT: target.clone(), fP: camera.position.clone(), tP: position.clone() };
+  }
+
+  // default focus points
+  const horiz = p => Math.hypot(p.x, p.z);
+  const defTuftIdx = (() => {
+    let best = -1, bd = -1;
+    tufts.forEach((tf, i) => { if (tf.kind === 'tip' && tf.t > 0.25 && tf.t < 0.6 && horiz(tf.p) > bd) { bd = horiz(tf.p); best = i; } });
+    return best < 0 ? 0 : best;
+  })();
+  const defCluster = clusters.filter(c => c.center.y > 12.5 && c.center.y < 19.5).sort((a, b) => horiz(b.center) - horiz(a.center))[0] || clusters[0];
+  const latBest = laterals.slice().sort((a, b) => Math.abs(Math.atan2(Math.sin(a.psi - Math.PI / 4), Math.cos(a.psi - Math.PI / 4))) - Math.abs(Math.atan2(Math.sin(b.psi - Math.PI / 4), Math.cos(b.psi - Math.PI / 4))))[0];
+  const midSite = branchletSites.filter(s => s.t > 0.3 && s.t < 0.6).sort((a, b) => horiz(b.q) - horiz(a.q))[0] || branchletSites[0];
+  const tipBud = buds.filter(b => !b.apical && b.p.y > 14 && b.p.y < 20).sort((a, b) => horiz(b.p) - horiz(a.p))[0] || buds[0];
+
+  // anchor = where the marker points, dist = camera distance, az = which side to view from
+  const SUB = {
+    taproot:      { get: () => tapCurve.getPointAt(0.5), dist: 8, elev: 4, az: 'wedge' },
+    lateral:      { get: () => latBest.c.getPointAt(0.45), dist: 6.5, elev: 8, az: 'wedge' },
+    fineroots:    { get: () => fineClusters[latBest.endIdx].c, dist: 2.6, elev: 10, az: 'wedge' },
+    mycorrhiza:   { get: () => fineClusters[latBest.endIdx].c.clone().add(v3(0, 0.08, 0)), dist: 1.6, elev: 10, az: 'wedge' },
+    bark:         { get: insetPoint('disc', 'bark'), dist: 5.2, az: 'cur', inset: true },
+    cambium:      { get: insetPoint('disc', 'cambium'), dist: 4.8, az: 'cur', inset: true },
+    sapwood:      { get: insetPoint('disc', 'sapwood'), dist: 5.0, az: 'cur', inset: true },
+    heartwood:    { get: insetPoint('disc', 'heartwood'), dist: 5.0, az: 'cur', inset: true },
+    resinduct:    { get: insetPoint('disc', 'resinduct'), dist: 4.4, az: 'cur', inset: true },
+    whorl:        { get: () => trunkC(whorlYs[Math.floor(whorlYs.length * 0.35)]), dist: 9, elev: 4, az: 'cur' },
+    branchlet:    { get: () => midSite.c.getPointAt(0.5), dist: 3.4, elev: 8, az: 'out' },
+    apicalbud:    { get: () => topP.clone().add(v3(0, 0.35, 0)), dist: 3.2, elev: 16, az: 'cur' },
+    budscales:    { get: () => tipBud.p.clone().addScaledVector(tipBud.d.clone().normalize(), tipBud.len * 0.6), dist: 2.2, elev: 10, az: 'out' },
+    fascicle:     { get: insetPoint('fascicle', 'fascicle'), dist: 4.2, az: 'cur', inset: true },
+    sheath:       { get: insetPoint('fascicle', 'sheath'), dist: 3.0, az: 'cur', inset: true },
+    crosssection: { get: insetPoint('section', 'crosssection'), dist: 2.4, az: 'cur', inset: true },
+    stomata:      { get: insetPoint('section', 'stomata'), dist: 2.1, az: 'cur', inset: true },
+    resincanal:   { get: insetPoint('section', 'resincanal'), dist: 2.1, az: 'cur', inset: true },
+    malecone:     { get: () => maleCenters[0], dist: 2.1, elev: 6, az: 'out' },
+    femalecone:   { get: () => femCenters[0], dist: 2.2, elev: 12, az: 'out' },
+    maturecone:   { get: () => defCluster.members[0], dist: 2.4, elev: 4, az: 'out' },
+    seeds:        { get: insetPoint('seeds', 'seeds'), dist: 2.6, az: 'cur', inset: true }
+  };
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  STATE: active group, dimming, ground reveal
+  // ═════════════════════════════════════════════════════════════════════════
+  let active = null, hoverG = null, pendingPoint = null, markerGet = null;
+  function applyDim(shadows) {
+    for (const [name, grp] of Object.entries(groups)) {
+      const dim = !!active && name !== active;
+      const f = dim ? (hoverG === name ? 0.4 : 0.13) : 1;
+      for (const m of grp.mats) {
+        const op = m.userData.baseOpacity * f, tr = op < 0.999 || !!m.userData.alwaysT;
+        if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; }
+        m.opacity = op; m.depthWrite = !dim && !m.userData.alwaysT;
+      }
+      if (shadows) grp.objects.forEach(o => { o.castShadow = !dim && o.userData.cast; });
+    }
+    const rootsOn = active === 'roots';
+    grassMat.opacity = rootsOn ? 0.22 : 1; grassMat.depthWrite = !rootsOn;
+    soilMats.forEach(m => { m.opacity = m.userData.baseOpacity * (rootsOn ? 0.35 : 1); });
+    if (shadows) renderer.shadowMap.needsUpdate = true;
+  }
+  function hideMarker() { markerGet = null; marker.visible = false; markerLbl.style.display = 'none'; }
+
+  function focusGroup(g, point) {
+    clearInsets(); hideMarker();
+    if (!g) { flyTo(OVER_T, poseFrom(OVER_T, 51, 10, currentAz())); return; }
+    controls.autoRotate = false; syncRotateBtn();
+    if (g === 'roots') {
+      const T = v3(1.8, -2.4, 1.8); flyTo(T, poseFrom(T, 18, 8, WEDGE));
+    } else if (g === 'trunk') {
+      const T = trunkC(3.2), az = currentAz(), right = rightOf(T, poseFrom(T, 11, 6, az));
+      const tgt = T.clone().addScaledVector(right, 1.3);
+      flyTo(tgt, poseFrom(tgt, 11, 6, az));
+      showInset('disc', T.clone().addScaledVector(right, 2.9).add(v3(0, 0.3, 0)), T.clone().addScaledVector(right, trunkR(3.2)));
+    } else if (g === 'branches') {
+      const T = v3(0, 16.5, 0); flyTo(T, poseFrom(T, 26, 14, currentAz()));
+    } else if (g === 'needles') {
+      let idx = defTuftIdx;
+      if (point) { let bd = Infinity; tuftCenters.forEach((c, i) => { const d = c.distanceToSquared(point); if (d < bd) { bd = d; idx = i; } }); }
+      const T = tuftCenters[idx], az = outwardAz(T), right = rightOf(T, poseFrom(T, 7.2, 8, az));
+      const tgt = T.clone().addScaledVector(right, 1.1).add(v3(0, -0.2, 0));
+      flyTo(tgt, poseFrom(tgt, 7.2, 8, az));
+      showInset('fascicle', T.clone().addScaledVector(right, 2.0).add(v3(0, 0.75, 0)), T);
+      showInset('section', T.clone().addScaledVector(right, 2.0).add(v3(0, -1.55, 0)), T);
+    } else if (g === 'cones') {
+      let cl = defCluster;
+      if (point) cl = clusters.slice().sort((a, b) => a.center.distanceToSquared(point) - b.center.distanceToSquared(point))[0];
+      const T = (point && cl.center.distanceTo(point) > 1.2) ? point.clone() : cl.center;
+      const az = outwardAz(T), right = rightOf(T, poseFrom(T, 4.4, 4, az));
+      const tgt = T.clone().addScaledVector(right, 0.6);
+      flyTo(tgt, poseFrom(tgt, 4.6, 4, az));
+      showInset('seeds', T.clone().addScaledVector(right, 1.4).add(v3(0, 0.2, 0)), T);
+    }
+  }
+
+  function setGroup(g) {
+    active = g || null;
+    applyDim(true);
+    const p = pendingPoint; pendingPoint = null;
+    focusGroup(active, p);
+  }
+  function focusSubpart(g, id, label) {
+    const a = SUB[id]; if (!a) return;
+    const p = a.get();
+    const az = a.az === 'wedge' ? WEDGE : a.az === 'out' ? outwardAz(p) : currentAz();
+    flyTo(p, poseFrom(p, a.dist, a.elev ?? 6, az), 900);
+    markerGet = a.get; marker.visible = true;
+    markerLbl.textContent = label || ''; markerLbl.style.display = '';
+  }
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  INTERACTION
+  // ═════════════════════════════════════════════════════════════════════════
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let pendingMove = null, downAt = null;
+  function pick(x, y) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(pickables, false);
+    for (const h of hits) if (h.object.userData.group) return { g: h.object.userData.group, h };
+    return null;
+  }
+  function setHover(g, e) {
+    if (g !== hoverG) { hoverG = g; if (active) applyDim(false); }
+    canvas.style.cursor = g ? 'pointer' : '';
+    if (g && e) {
+      const r = stage.getBoundingClientRect();
+      tipEl.textContent = NAMES[g];
+      tipEl.style.transform = `translate(${e.clientX - r.left + 14}px,${e.clientY - r.top + 12}px)`;
+      tipEl.style.opacity = '1';
+    } else tipEl.style.opacity = '0';
+  }
+  canvas.addEventListener('pointermove', e => { pendingMove = e; });
+  canvas.addEventListener('pointerleave', () => { pendingMove = null; setHover(null); });
+  canvas.addEventListener('pointerdown', e => { downAt = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  canvas.addEventListener('pointerup', e => {
+    if (!downAt) return;
+    const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y), dt = performance.now() - downAt.t;
+    downAt = null;
+    if (moved > 6 || dt > 600) return;
+    const hit = pick(e.clientX, e.clientY);
+    if (!hit) return;
+    let point = null;
+    if (hit.h.object === needleProxy) point = tuftCenters[hit.h.instanceId];
+    else if (hit.h.object === coneProxy) point = coneProxyCenters[hit.h.instanceId];
+    if (active === hit.g && point) { focusGroup(hit.g, point); return; }   // re-aim within the same group
+    pendingPoint = point;
+    window.selectGroup(hit.g);
+  });
+  controls.addEventListener('start', () => { tween = null; if (controls.autoRotate) { controls.autoRotate = false; syncRotateBtn(); } });
+
+  const rotBtn = document.getElementById('btn-rotate');
+  function syncRotateBtn() { if (rotBtn) rotBtn.setAttribute('aria-pressed', String(controls.autoRotate)); }
+  if (rotBtn) rotBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; syncRotateBtn(); });
+  syncRotateBtn();
+  const resetBtn = document.getElementById('btn-reset');
+  if (resetBtn) resetBtn.addEventListener('click', () => { if (active) window.selectGroup(active); else focusGroup(null); });
+
+  // ═════════════════════════════════════════════════════════════════════════
+  //  LOOP
+  // ═════════════════════════════════════════════════════════════════════════
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  let running = true;
+  new IntersectionObserver(es => { running = es[0].isIntersecting; }).observe(stage);
+
+  let last = performance.now(), first = true;
+  const fwd = new THREE.Vector3();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!running || document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+
+    if (tween) {
+      let k = (now - tween.t0) / tween.ms; if (k >= 1) k = 1;
+      const e = ease(k);
+      controls.target.lerpVectors(tween.fT, tween.tT, e);
+      camera.position.lerpVectors(tween.fP, tween.tP, e);
+      if (k === 1) tween = null;
+    }
+    controls.update();
+
+    if (pendingMove) { const e = pendingMove; pendingMove = null; const hit = pick(e.clientX, e.clientY); setHover(hit ? hit.g : null, e); }
+
+    for (const [name, grp] of Object.entries(groups)) {
+      const I = active === name ? 0.16 + 0.1 * Math.sin(now * 0.004) : (hoverG === name && !active ? 0.16 : 0);
+      for (const m of grp.mats) if (m.emissive) { m.emissive.setHex(GLOW[name]); m.emissiveIntensity = I; }
+    }
+
+    camera.getWorldDirection(fwd);
+    headLight.position.copy(camera.position).add(v3(0, 4, 0)); headLight.target.position.copy(controls.target);
+    for (const s of shown) {
+      const u = s.obj.userData;
+      u.appear = Math.min(1, u.appear + dt * 2.8);
+      const a = 1 - Math.pow(1 - u.appear, 3);
+      s.obj.scale.setScalar(a * (s.key === 'seeds' ? 1.2 : 1));
+      s.obj.quaternion.copy(camera.quaternion); if (u.tilt) s.obj.quaternion.multiply(u.tilt);
+      if (u.spin && !reduced) u.spin.rotation.y += dt * 0.5;
+      s.lens.position.copy(s.obj.position).addScaledVector(fwd, u.lens * 0.3);
+      s.lens.scale.setScalar(u.lens * 2 * a);
+      s.obj.updateMatrixWorld(true);
+      placeLabel(s.label, s.obj.localToWorld(u.labelAt.clone()), 0, u.labelUp);
+    }
+    if (markerGet) {
+      const p = markerGet(); marker.position.copy(p);
+      const pulse = reduced ? 1 : 1 + 0.12 * Math.sin(now * 0.006);
+      marker.scale.setScalar(camera.position.distanceTo(p) * 0.06 * pulse);
+      placeLabel(markerLbl, p, 16);
+    }
+
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.clearDepth();
+    renderer.render(over, camera);
+
+    if (first) { first = false; document.getElementById('stage-loading').hidden = true; }
+  }
+  renderer.shadowMap.needsUpdate = true;
+  requestAnimationFrame(frame);
+
+  window.tree3d = { setGroup, focusSubpart, reset: () => resetBtn && resetBtn.click() };
+  // if the user picked a part before the model finished loading, catch up
+  if (window.currentGroupForTree3d) setGroup(window.currentGroupForTree3d());
+  } // build
   </script>
 </body>
 </html>
