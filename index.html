@@ -164,10 +164,10 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
 
 /* ═══ Case studies ═════════════════════════════════════════════════════════ */
 #work{background:var(--card);border-block:1px solid var(--line)}
-.case{display:grid;gap:2rem;align-items:center;padding:2.5rem 0;border-top:1px solid var(--line)}
+.case{display:grid;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
 .case:first-of-type{border-top:0}
 @media(min-width:960px){.case{grid-template-columns:1fr 1fr;gap:3.5rem}.case.flip .case-vis{order:2}}
-.case-vis{border-radius:var(--radius);overflow:hidden;background:var(--forest);min-height:300px;position:relative}
+.case-vis{border-radius:var(--radius);overflow:hidden;background:var(--forest);position:relative}
 .case-vis img{width:100%;height:100%;object-fit:cover;min-height:320px}
 .flow{padding:2rem;display:grid;gap:.6rem;color:#d1fae5;height:100%;align-content:center;background:radial-gradient(120% 90% at 0% 0%,#1d5a3f 0%,var(--forest) 60%)}
 .flow-t{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6ee7b7;margin-bottom:.4rem}
@@ -359,11 +359,11 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
   </div>
 </section>
 
-<!-- ═══ TOOLS ═══════════════════════════════════════════════════════════════ -->
+<!-- ═══ DOMAINS ═══════════════════════════════════════════════════════════ -->
 <div class="tools">
   <div class="wrap tools-in">
-    <p data-vi="Công cụ sử dụng">Delivered with</p>
-    <span>ArcGIS Pro</span><i></i><span>QGIS</span><i></i><span>Google Earth Engine</span><i></i><span>Agisoft Metashape</span><i></i><span>Pix4D</span><i></i><span>eCognition</span><i></i><span>LiDAR</span><i></i><span>Python · ArcPy</span><i></i><span>Survey123</span><i></i><span>Gemini · Claude</span><i></i><span>FastAPI</span><i></i><span>Cloud Run</span>
+    <p data-vi="Lĩnh vực">Fields I work in</p>
+    <span data-vi="Cao su">Rubber</span><i></i><span data-vi="Lâm nghiệp">Forestry</span><i></i><span data-vi="Rừng ngập mặn">Mangroves</span><i></i><span data-vi="Carbon &amp; khí nhà kính">Carbon &amp; GHG</span><i></i><span>EUDR</span><i></i><span data-vi="Chứng chỉ rừng">Forest certification</span><i></i><span data-vi="Chuyển đổi số">Digital transformation</span>
   </div>
 </div>
 
@@ -379,6 +379,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
       <article class="svc rv" id="svc-eudr">
         <div class="svc-top"><span class="svc-ico" aria-hidden="true">🌍</span><div><h3 data-vi="Bản đồ tuân thủ EUDR">EUDR compliance mapping</h3><div class="for" data-vi="Cho: doanh nghiệp cao su, cà phê, gỗ xuất khẩu sang EU">For rubber, coffee and timber exporters to the EU</div></div></div>
         <p data-vi="Kiểm tra từng lô theo mốc 31/12/2020, đóng gói bằng chứng để bên mua thẩm định được.">Plot-by-plot checks against the 31 December 2020 cutoff, packaged so your buyer can verify them.</p>
+        <div class="tags" style="margin-top:0"><span class="tag" data-vi="Đại điền">Large estates</span><span class="tag" data-vi="Tiểu điền">Smallholders</span><span class="tag" data-vi="Cao su trên đất nông nghiệp">Rubber on farmland</span><span class="tag" data-vi="Cao su trên đất lâm nghiệp">Rubber on forest land</span></div>
         <ul>
           <li data-vi="Ranh giới lô GeoJSON đã kiểm lỗi">Validated GeoJSON plot boundaries</li>
           <li data-vi="Link bằng chứng Global Forest Watch cho mỗi lô">Global Forest Watch evidence link per plot</li>
@@ -391,8 +392,8 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
         <p data-vi="Sửa topology, hệ toạ độ, thuộc tính; rồi viết script để dữ liệu luôn sạch.">Fix topology, coordinate systems and attributes, then script the repeat work so it stays clean.</p>
         <ul>
           <li data-vi="Geodatabase sạch, chuẩn hoá">Clean, standardised geodatabase</li>
-          <li data-vi="Script Python/ArcPy bàn giao để dùng lại">Python and ArcPy scripts you keep</li>
-          <li data-vi="Biểu mẫu Survey123 cho đội hiện trường">Survey123 forms for field teams</li>
+          <li data-vi="Công cụ tự động hoá bàn giao để dùng lại">Automation tools you keep</li>
+          <li data-vi="Biểu mẫu di động cho đội hiện trường">Mobile forms for field teams</li>
         </ul>
         <a class="ask" href="mailto:bacngo7877@gmail.com?subject=GIS%20data%20cleanup%20and%20automation" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
       </article>
@@ -400,7 +401,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
         <div class="svc-top"><span class="svc-ico" aria-hidden="true">🚁</span><div><h3 data-vi="UAV, sinh khối &amp; carbon">Drone mapping, biomass &amp; carbon</h3><div class="for" data-vi="Cho: dự án lâm nghiệp, carbon, chứng chỉ rừng">For forestry, carbon and certification projects</div></div></div>
         <p data-vi="Từ lập kế hoạch bay tới mô hình chiều cao tán và trữ lượng carbon; kiểm kê khí nhà kính cấp tổ chức.">From flight planning to canopy height models and carbon stock, plus organisational GHG inventories.</p>
         <ul>
-          <li data-vi="Ảnh trực giao, DEM, DTM, CHM">Orthomosaic, DEM, DTM and CHM</li>
+          <li data-vi="Ảnh trực giao và mô hình chiều cao tán">Orthomosaic and canopy height model</li>
           <li data-vi="Ước tính sinh khối, carbon theo lô">Biomass and carbon estimates per plot</li>
           <li data-vi="Kiểm kê KNK theo NĐ 06/2022">GHG inventory under Decree 06/2022</li>
         </ul>
@@ -410,7 +411,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
         <div class="svc-top"><span class="svc-ico" aria-hidden="true">🤖</span><div><h3 data-vi="Công cụ AI cho nông nghiệp">AI tools for agriculture</h3><div class="for" data-vi="Cho: doanh nghiệp muốn đưa AI vào vận hành">For agri companies putting AI to work</div></div></div>
         <p data-vi="Chatbot trả lời dựa trên tài liệu và bản đồ của chính bạn, mô hình nhận diện bệnh cây, ứng dụng giám sát Earth Engine.">Chatbots grounded in your own documents and maps, crop-health image models, Earth Engine monitoring apps.</p>
         <ul>
-          <li data-vi="Chatbot RAG trên quy trình và dữ liệu GIS">RAG chatbot on your SOPs and GIS data</li>
+          <li data-vi="Chatbot trả lời từ tài liệu và dữ liệu GIS của bạn">Chatbot that answers from your documents and GIS data</li>
           <li data-vi="Nguyên mẫu nhận diện bệnh cây">Plant disease recognition prototype</li>
           <li data-vi="Dashboard hoặc ứng dụng Earth Engine">Monitoring dashboard or Earth Engine app</li>
         </ul>
@@ -431,78 +432,47 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
     <div class="rv">
       <span class="kicker" data-vi="Dự án tiêu biểu">Case studies</span>
       <h2 class="h2" data-vi="Việc thật, <em>kết quả thật</em>">Real work, <em>real outcomes</em></h2>
-      <p class="lead" data-vi="Trích từ dự án cao su, lâm nghiệp và carbon. Thông tin khách hàng được giữ ở mức chung.">From rubber, forestry and carbon projects. Client details are kept general.</p>
+      <p class="lead" data-vi="Thông tin khách hàng được giữ ở mức chung.">Client details are kept general.</p>
     </div>
-
     <article class="case rv">
-      <div class="case-vis">
-        <div class="flow" aria-label="System architecture of the EUDR Validator">
-          <div class="flow-t" data-vi="Kiến trúc hệ thống">How it works</div>
-          <div class="node">📍 <span data-vi="Ranh giới lô (GeoJSON)">Plot boundaries (GeoJSON)</span><em>input</em></div><div class="arrow"></div>
-          <div class="node">🤖 <span data-vi="Agent Gemini điều phối">Gemini agent orchestrates</span><em>Google ADK</em></div><div class="arrow"></div>
-          <div class="node">🌳 <span data-vi="Truy vấn mất rừng">Forest-loss lookup</span><em>GFW via MCP</em></div><div class="arrow"></div>
-          <div class="node">📚 <span data-vi="Đối chiếu quy định EUDR">EUDR rules retrieval</span><em>ChromaDB RAG</em></div><div class="arrow"></div>
-          <div class="node">✅ <span data-vi="Kết luận theo từng lô">Verdict per plot</span><em>FastAPI · Streamlit</em></div>
-        </div>
-      </div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">📍 <span data-vi="Thu thập, chuẩn hoá ranh giới lô">Collect and fix plot boundaries</span></div><div class="arrow"></div><div class="node">🛰️ <span data-vi="Kiểm tra mất rừng từ 31/12/2020">Check forest loss since 31 Dec 2020</span></div><div class="arrow"></div><div class="node">⚖️ <span data-vi="Rà soát loại đất, tính hợp pháp">Screen land status and legality</span></div><div class="arrow"></div><div class="node">📑 <span data-vi="Hồ sơ bằng chứng theo từng lô">Evidence dossier per plot</span></div></div></div>
       <div>
-        <span class="case-n" data-vi="01 · AI &amp; EUDR">01 · AI &amp; EUDR</span>
-        <h3 data-vi="EUDR Validator: agent AI kiểm tra tuân thủ">EUDR Validator: an AI compliance agent</h3>
-        <dl class="pas">
-          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Kiểm tra thủ công từng lô cao su theo mốc phá rừng 31/12/2020 của EUDR tốn thời gian và khó truy vết.">Checking every rubber plot by hand against EUDR's 31 Dec 2020 deforestation cutoff is slow and hard to audit.</dd></div>
-          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Agent (Google ADK + Gemini) gọi Global Forest Watch qua MCP server, tra cứu quy định từ kho RAG, chạy trên Cloud Run với giao diện Streamlit.">An agent built on Google ADK and Gemini calls Global Forest Watch through an MCP server, retrieves the regulation from a RAG index, and runs on Cloud Run behind a Streamlit UI.</dd></div>
-          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Kết luận cho từng lô kèm bằng chứng để cán bộ tuân thủ rà soát; đang mở rộng thành trợ lý đa nghiệp vụ GIS – nông nghiệp.">A per-plot verdict with evidence a compliance officer can review. Now being extended into a multi-task GIS and agriculture assistant.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">Cloud Run</span></div>
+        <span class="case-n" data-vi="01 · EUDR">01 · EUDR</span>
+        <h3 data-vi="Tuân thủ EUDR cho mọi loại vườn cao su">EUDR compliance for every kind of rubber plot</h3>
+        <dl class="pas"><div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Bên mua EU yêu cầu chứng minh từng lô cao su không phát sinh từ đất phá rừng.">EU buyers now ask for proof, plot by plot, that rubber did not come from deforested land.</dd></div><div><dt data-vi="Cách làm">How</dt><dd data-vi="Quy trình kiểm tra lặp lại được, biến danh sách lô thô thành ranh giới chuẩn và bằng chứng.">A repeatable check that turns raw plot lists into verified boundaries and evidence.</dd></div><div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Đã hoàn thành hồ sơ cho đại điền, tiểu điền, cao su trên đất nông nghiệp và đất lâm nghiệp, tại Việt Nam và Campuchia.">Dossiers delivered for large estates, smallholders, and rubber on both farmland and forest land, in Vietnam and Cambodia.</dd></div></dl><div class="tags"><span class="tag" data-vi="Đại điền">Large estates</span><span class="tag" data-vi="Tiểu điền">Smallholders</span><span class="tag" data-vi="Đất nông nghiệp">Farmland</span><span class="tag" data-vi="Đất lâm nghiệp">Forest land</span></div>
       </div>
     </article>
-
     <article class="case flip rv">
-      <div class="case-vis">
-        <div class="flow" aria-label="Global Forest Watch link pipeline">
-          <div class="flow-t" data-vi="Quy trình">Pipeline</div>
-          <div class="node">🗂️ <span data-vi="Lô của cả công ty">Company-wide plot layer</span><em>ArcGIS</em></div><div class="arrow"></div>
-          <div class="node">⚙️ <span data-vi="Tải lên &amp; lấy link hàng loạt">Batch upload &amp; share</span><em>Python · Selenium</em></div><div class="arrow"></div>
-          <div class="node">🔗 <span data-vi="Ghi link vào trường link_gfw">Write to link_gfw field</span><em>per plot</em></div><div class="arrow"></div>
-          <div class="node">📑 <span data-vi="Hồ sơ EUDR cho bên mua">EUDR dossier for buyers</span><em>Kratie, KH</em></div>
-        </div>
-      </div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">📥 <span data-vi="Tải lên danh sách lô">Upload plots</span></div><div class="arrow"></div><div class="node">🤖 <span data-vi="Agent đối chiếu mất rừng và quy định">Agent checks forest loss and the rules</span></div><div class="arrow"></div><div class="node">✅ <span data-vi="Kết luận kèm bằng chứng cho từng lô">Verdict with evidence, per plot</span></div></div></div>
       <div>
-        <span class="case-n" data-vi="02 · Tự động hoá">02 · Automation</span>
-        <h3 data-vi="Link bằng chứng Global Forest Watch cho mọi lô">A Global Forest Watch evidence link for every plot</h3>
-        <dl class="pas">
-          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Bên mua cần bằng chứng không phá rừng cho từng lô; tải lên và lấy link GFW thủ công mất vài phút mỗi lô.">Buyers want a verifiable deforestation check for each plot. Uploading to GFW and copying the share link by hand took minutes per plot.</dd></div>
-          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Bắt đầu là công cụ desktop Python + Selenium, sau đó thành pipeline ghi link vào cơ sở dữ liệu GIS.">Started as a portable Python and Selenium desktop tool, then grew into a pipeline that writes each link back into the GIS database.</dd></div>
-          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Chạy hàng loạt không cần người trông; mỗi bản ghi lô có link bằng chứng riêng, dùng cho hồ sơ EUDR của một vườn cao su tại Kratie, Campuchia.">Batches run unattended and every plot record carries its own evidence link, used in the EUDR dossier for a rubber estate in Kratie, Cambodia.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Global Forest Watch</span><span class="tag">ArcGIS</span></div>
+        <span class="case-n" data-vi="02 · AI">02 · AI</span>
+        <h3 data-vi="Agent AI kiểm tra tuân thủ EUDR">An AI agent that checks EUDR compliance</h3>
+        <dl class="pas"><div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Kiểm tra thủ công chậm và khó truy vết.">Manual checks were slow and hard to audit.</dd></div><div><dt data-vi="Cách làm">How</dt><dd data-vi="Trợ lý tự chạy kiểm tra và giải thích từng kết quả.">An assistant that runs the checks and explains each result.</dd></div><div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Rút việc rà soát từ hàng giờ xuống vài phút; đang mở rộng thành trợ lý GIS – nông nghiệp.">Hours of review cut to minutes; now growing into a GIS and agriculture assistant.</dd></div></dl>
       </div>
     </article>
-
     <article class="case rv">
-      <div class="case-vis"><img src="images/mangrove.jpg" alt="Mangrove planting and field sampling" width="1200" height="900" loading="lazy" decoding="async"></div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">🗺️ <span data-vi="Lập kế hoạch bay và ô mẫu mặt đất">Plan the flight and ground plots</span></div><div class="arrow"></div><div class="node">🚁 <span data-vi="Bay chụp ảnh đa phổ">Capture multispectral imagery</span></div><div class="arrow"></div><div class="node">🏔️ <span data-vi="Dựng mô hình địa hình và chiều cao tán">Build terrain and canopy height models</span></div><div class="arrow"></div><div class="node">🌲 <span data-vi="Tách cây, đo chiều cao và tán">Detect trees, measure height and crown</span></div><div class="arrow"></div><div class="node">⚖️ <span data-vi="Ước tính sinh khối và carbon">Estimate biomass and carbon</span></div></div></div>
       <div>
-        <span class="case-n" data-vi="03 · Carbon &amp; UAV">03 · Carbon &amp; UAV</span>
-        <h3 data-vi="Phục hồi rừng ngập mặn: trồng, đo carbon, ước tính sinh khối">Mangrove restoration: planting, carbon and biomass</h3>
-        <dl class="pas">
-          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Dự án trồng rừng cần hồ sơ trồng đáng tin cậy và số đo carbon có cơ sở khoa học.">A restoration programme needed reliable planting records and carbon figures that would stand up to scrutiny.</dd></div>
-          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Ba năm điều phối hiện trường bằng Survey123, Field Maps và Apps Script; lấy mẫu và phân tích TOC trong phòng thí nghiệm cho quần thể Avicennia alba; bay UAV dựng CHM để ước tính sinh khối.">Three years coordinating field teams with Survey123, Field Maps and Apps Script; field sampling and TOC lab analysis for Avicennia alba stands; UAV canopy height models for biomass.</dd></div>
-          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Hồ sơ trồng rừng được kiểm tra ngay từ hiện trường; carbon được định lượng từ cả mẫu đất lẫn dữ liệu drone.">Planting records validated at the source, and carbon quantified from both lab samples and drone data.</dd></div>
-        </dl>
-        <div class="tags"><span class="tag">Survey123</span><span class="tag">TOC</span><span class="tag">Mavic 3M</span><span class="tag">CHM</span><span class="tag">Carbon</span></div>
+        <span class="case-n" data-vi="03 · UAV">03 · UAV</span>
+        <h3 data-vi="Ước tính sinh khối, carbon cây từ ảnh UAV">Tree biomass and carbon from drone imagery</h3>
+        <dl class="pas"><div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Điều tra thực địa đơn thuần chậm và chỉ phủ một phần lâm phần.">Field inventory alone is slow and covers only a sample of the stand.</dd></div><div><dt data-vi="Cách làm">How</dt><dd data-vi="Dữ liệu drone phủ toàn khu vực; ô mẫu thực địa dùng để hiệu chỉnh.">Drone data covers the whole area; field plots calibrate it.</dd></div><div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Sinh khối và carbon theo từng cây, từng lô, sẵn sàng cho báo cáo carbon.">Per-tree and per-plot biomass and carbon, ready for carbon reporting.</dd></div></dl>
       </div>
     </article>
 
     <h3 class="more-h rv" data-vi="Dự án khác">More projects</h3>
     <div class="more">
-      <div class="mini rv"><span class="ico" aria-hidden="true">🍃</span><h4 data-vi="Nhận diện bệnh cây &amp; phân loại mủ cao su">Rubber disease &amp; latex recognition</h4><p data-vi="Mô hình ảnh nhận diện bệnh lá cao su, phân loại mủ và sản phẩm cao su cho trợ lý nội bộ.">Image models for rubber leaf disease and latex grading, feeding an internal assistant.</p><div class="tags"><span class="tag">Computer vision</span><span class="tag">VLM</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">✅</span><h4 data-vi="Vùng đủ điều kiện PEFC FM / VFCS">PEFC FM / VFCS eligible areas</h4><p data-vi="Sàng lọc không gian xác định vùng cao su đủ điều kiện chứng chỉ quản lý rừng bền vững.">Spatial screening of rubber areas that qualify for sustainable forest certification.</p><div class="tags"><span class="tag">PEFC</span><span class="tag">VFCS</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">⛰️</span><h4 data-vi="Đánh giá thích nghi đất trồng cao su, Lào">Rubber land suitability, Laos</h4><p data-vi="Đánh giá đất, địa hình, khí hậu cho khu vực Dongnine, tỉnh Khammouane.">Soil, terrain and climate assessment for Dongnine, Khammouane province.</p><div class="tags"><span class="tag">Suitability</span><span class="tag">Laos</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🌡️</span><h4 data-vi="Kiểm kê khí nhà kính cấp tổ chức">Organisational GHG inventory</h4><p data-vi="Theo Nghị định 06/2022/NĐ-CP và hướng dẫn của Tập đoàn Công nghiệp Cao su Việt Nam.">Following Decree 06/2022/ND-CP and the Vietnam Rubber Group guideline.</p><div class="tags"><span class="tag">GHG</span><span class="tag">Carbon</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🌳</span><h4 data-vi="Phát hiện biến động rừng">Forest change detection</h4><p data-vi="Phân tích ảnh Planet hai thời điểm trong ArcGIS Pro, cảnh báo nguy cơ mất rừng theo lô.">Bi-temporal Planet imagery in ArcGIS Pro, flagging forest-loss risk by concession.</p><div class="tags"><span class="tag">Planet</span><span class="tag">ArcPy</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">📐</span><h4 data-vi="Chuẩn hoá CSDL GIS lô cao su">Plantation GIS database cleanup</h4><p data-vi="Sửa topology, sai lệch toạ độ, thiếu thuộc tính; Survey123 đo đạc tái canh, trồng mới.">Topology, coordinate and attribute repair, plus a Survey123 form for replanting surveys.</p><div class="tags"><span class="tag">ArcPy</span><span class="tag">Survey123</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🛰️</span><h4 data-vi="Ứng dụng Sentinel-2 vs Hansen">Sentinel-2 vs Hansen app</h4><p data-vi="Ứng dụng Earth Engine trực tuyến: tải ranh giới và so sánh ảnh với vùng mất rừng.">Live Earth Engine app: upload a boundary and swipe imagery against forest loss.</p><div class="tags"><span class="tag">Earth Engine</span><span class="tag">Sentinel-2</span></div></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">⚙️</span><h4 data-vi="Nền tảng chuyển đổi số nội bộ">Internal digital platforms</h4><p data-vi="Cùng đội phát triển: quản lý sản lượng mủ, app cân IoT, module nhà máy (Laravel + React), phần mềm lương, công cụ Apps Script.">Built with the team: latex yield tracking, IoT weighing app, factory module (Laravel and React), payroll and Apps Script tools.</p><div class="tags"><span class="tag">React</span><span class="tag">IoT</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🧭</span><h4 data-vi="QGIS + agent AI">QGIS + AI agent</h4><p data-vi="Thực hiện tác vụ GIS bằng câu lệnh tự nhiên.">GIS tasks run from plain-language requests.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🛰️</span><h4 data-vi="Giải đoán ảnh (SCP)">Image classification (SCP)</h4><p data-vi="Phân loại lớp phủ từ ảnh vệ tinh trên QGIS.">Land-cover mapping from satellite imagery in QGIS.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🔗</span><h4 data-vi="Link GFW cho mọi lô">GFW link for every plot</h4><p data-vi="Tự động tạo bằng chứng mất rừng, mỗi lô một link.">Automated deforestation evidence, one link per plot.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🌊</span><h4 data-vi="Phục hồi rừng ngập mặn">Mangrove restoration</h4><p data-vi="3 năm điều phối trồng rừng và đo carbon.">3 years of planting coordination and carbon measurement.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🍃</span><h4 data-vi="Nhận diện bệnh cây cao su">Rubber disease recognition</h4><p data-vi="Mô hình ảnh nhận diện bệnh lá, phân loại mủ.">Image models for leaf disease and latex grading.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">✅</span><h4 data-vi="Bản đồ PEFC FM / VFCS">PEFC FM / VFCS mapping</h4><p data-vi="Xác định vùng đủ điều kiện chứng chỉ rừng.">Areas eligible for forest certification.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">⛰️</span><h4 data-vi="Thích nghi đất, Lào">Land suitability, Laos</h4><p data-vi="Đánh giá thích nghi cao su tỉnh Khammouane.">Rubber suitability for Khammouane province.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🌡️</span><h4 data-vi="Kiểm kê khí nhà kính">GHG inventory</h4><p data-vi="Kiểm kê cấp tổ chức theo NĐ 06/2022.">Organisational inventory under Decree 06/2022.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🌳</span><h4 data-vi="Phát hiện biến động rừng">Forest change detection</h4><p data-vi="Cảnh báo sớm mất rừng theo lô.">Early warning of forest loss by concession.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">📐</span><h4 data-vi="CSDL GIS vườn cây">Plantation GIS database</h4><p data-vi="Chuẩn hoá dữ liệu lô cho toàn công ty.">Clean, standardised plot data for a whole company.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">⚙️</span><h4 data-vi="Nền tảng số nội bộ">Internal digital platforms</h4><p data-vi="Sản lượng mủ, cân IoT, nhà máy, tiền lương.">Latex yield, IoT weighing, factory and payroll tools.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🗺️</span><h4 data-vi="Ứng dụng Earth Engine">Live Earth Engine app</h4><p data-vi="So sánh ảnh vệ tinh và mất rừng, đang chạy online.">Satellite vs forest-loss comparison, running online.</p></div>
     </div>
   </div>
 </section>
@@ -609,7 +579,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
       <h2 class="h2" data-vi="Kỹ sư lâm nghiệp <em>viết code cùng AI</em>">A forester who <em>builds with AI</em></h2>
       <p data-vi="Tôi là <strong>chuyên viên GIS &amp; Viễn thám</strong> tại Đội Khoa học Công nghệ, Tổng Công ty Cao su Đồng Nai (Donaruco), đồng thời phụ trách R&amp;D và chuyển đổi số.">I'm a <strong>GIS &amp; Remote Sensing Specialist</strong> in the Science &amp; Technology team at Dong Nai Rubber Corporation (Donaruco), where I also lead R&amp;D and digital transformation.</p>
       <p data-vi="Công việc hằng ngày: chuẩn hoá CSDL GIS các lô cao su, phân tích rủi ro phá rừng theo EUDR, tự động hoá giám sát nông nghiệp bằng viễn thám và xây chatbot, công cụ AI nội bộ.">Day to day I standardise the GIS database for rubber plots, screen deforestation risk under EUDR, automate crop monitoring with remote sensing, and build AI tools and chatbots for our teams.</p>
-      <div class="ai-note" data-vi="<strong>Cách tôi dùng AI:</strong> tôi dùng trợ lý lập trình AI (Claude Code) để xây công cụ nhanh hơn, và tự kiểm thử từng phần trên dữ liệu thật trước khi bàn giao. Trang web này và mô hình 3D ở trên cũng được làm theo cách đó."><strong>How I use AI:</strong> I build with AI coding assistants (Claude Code) to move faster, and test every piece on real data before handing it over. This site and the 3D model above were made the same way.</div>
+      <div class="ai-note" data-vi="<strong>Cách tôi dùng AI:</strong> tôi dùng trợ lý lập trình AI để xây công cụ nhanh hơn, và tự kiểm thử từng phần trên dữ liệu thật trước khi bàn giao. Trang web này và mô hình 3D ở trên cũng được làm theo cách đó."><strong>How I use AI:</strong> I build with AI coding assistants to move faster, and test every piece on real data before handing it over. This site and the 3D model above were made the same way.</div>
     </div>
     <ol class="tl rv">
       <li><b data-vi="Hiện tại · Donaruco">Now · Donaruco</b><span data-vi="Chuyên viên GIS &amp; Viễn thám, Đội KHCN. EUDR, giám sát tái canh, chatbot AI, chuyển đổi số.">GIS &amp; Remote Sensing Specialist, Science &amp; Technology team. EUDR, replanting monitoring, AI assistants, digital transformation.</span></li>
