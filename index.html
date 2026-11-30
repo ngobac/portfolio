@@ -1,1227 +1,893 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Bac Ngo — GIS & Remote Sensing Specialist. Mapping ecosystems, quantifying carbon, building decision tools for a sustainable future.">
-<title>Bac Ngo — GIS & Remote Sensing</title>
+<title>Bac Ngo | GIS, Remote Sensing &amp; AI for Forestry, Rubber and EUDR</title>
+<meta name="description" content="Ngo Van Bac, GIS and remote sensing specialist (MSc Forestry). EUDR deforestation-risk mapping, UAV biomass and carbon, GIS automation and AI tools for agriculture and forestry.">
+<link rel="canonical" href="https://ngobac.github.io/portfolio/">
+<meta name="author" content="Ngo Van Bac">
+<meta name="theme-color" content="#f6faf7">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ngobac.github.io/portfolio/">
+<meta property="og:title" content="Bac Ngo | GIS, Remote Sensing &amp; AI for Forestry and EUDR">
+<meta property="og:description" content="EUDR deforestation-risk mapping, UAV biomass and carbon, GIS automation and AI tools for agriculture and forestry.">
+<meta property="og:image" content="https://ngobac.github.io/portfolio/images/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Cpath d='M32 9 15 36h10l-8 13h30l-8-13h10z' fill='%2334d399'/%3E%3Crect x='29' y='49' width='6' height='8' fill='%2334d399'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ngo Van Bac",
+  "alternateName": ["Bac Ngo", "Ngô Văn Bắc"],
+  "url": "https://ngobac.github.io/portfolio/",
+  "image": "https://ngobac.github.io/portfolio/images/profile.jpg",
+  "jobTitle": "GIS & Remote Sensing Specialist",
+  "worksFor": {"@type": "Organization", "name": "Dong Nai Rubber Corporation (Donaruco)", "url": "https://donaruco.vn"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nong Lam University, Ho Chi Minh City"},
+  "address": {"@type": "PostalAddress", "addressRegion": "Dong Nai", "addressCountry": "VN"},
+  "knowsAbout": ["GIS", "Remote sensing", "EUDR compliance", "UAV photogrammetry", "LiDAR", "Forest carbon", "Google Earth Engine", "AI agents", "RAG chatbots"],
+  "sameAs": ["https://github.com/ngobac", "https://linkedin.com/in/bacngo7877"]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-/* ── Reset & Tokens ───────────────────────────────────── */
+/* ═══ Tokens ═══════════════════════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#060a06;--bg2:#0c130c;--bg3:#111a11;--surface:#151e15;
-  --text:#e4ede4;--text2:#8a9e8a;--text3:#4e644e;
-  --accent:#4ade80;--accent-dim:rgba(74,222,128,0.14);--accent-border:rgba(74,222,128,0.22);
-  --border:rgba(255,255,255,0.07);
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --max:1180px;--py:7rem;
+  --bg:#f6faf7; --bg-2:#eef5f0; --card:#ffffff; --ink:#0d1f16; --ink-2:#3f5248; --ink-3:#5d7066;
+  --line:#dde8e1; --line-2:#c9d9cf;
+  --brand:#047857; --brand-2:#059669; --brand-soft:#e3f4ec; --brand-ink:#064e3b;
+  --forest:#0b2a1d; --forest-2:#123828;
+  --radius:18px; --shadow:0 1px 2px rgba(13,31,22,.04),0 8px 24px -12px rgba(13,31,22,.12);
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --max:1200px;
 }
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--accent-border);border-radius:2px}
-img{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+::selection{background:#bbf0d6}
+section[id]{scroll-margin-top:76px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+@media(min-width:768px){.wrap{padding:0 2rem}}
+.sec{padding:5.5rem 0}
+@media(min-width:1024px){.sec{padding:7rem 0}}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;margin-top:.6rem}
+.h2 em,.h1 em{font-style:italic;color:var(--brand)}
+.lead{font-size:1.07rem;color:var(--ink-2);max-width:44rem;margin-top:1rem}
+.skip{position:absolute;left:1rem;top:-60px;z-index:200;background:var(--brand);color:#fff;font-weight:600;padding:.6rem 1rem;border-radius:10px;transition:top .2s}
+.skip:focus{top:1rem}
 
-/* ── Layout ──────────────────────────────────────────── */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 2rem}
-@media(min-width:1024px){.wrap{padding:0 3rem}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.85rem 1.4rem;border-radius:999px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--brand);color:#fff;box-shadow:0 8px 20px -10px rgba(4,120,87,.7)}
+.btn-pri:hover{background:var(--brand-ink)}
+.btn-sec{border:1.5px solid var(--line-2);color:var(--ink);background:var(--card)}
+.btn-sec:hover{border-color:var(--brand-2);color:var(--brand)}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
 
-/* ── Reveal ──────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-.d4{transition-delay:.4s}.d5{transition-delay:.5s}
 
-/* ── Section label ───────────────────────────────────── */
-.label{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
-.label::before{content:'';display:inline-block;width:1.4rem;height:1px;background:var(--accent)}
+/* ═══ Header ═══════════════════════════════════════════════════════════════ */
+.hdr{position:sticky;top:0;z-index:90;transition:background-color .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.stuck{background:rgba(246,250,247,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hdr-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--forest);display:grid;place-items:center;color:#34d399;font-size:1rem}
+.menu{display:none;align-items:center;gap:1.6rem}
+@media(min-width:960px){.menu{display:flex}}
+.menu a{font-size:.92rem;font-weight:500;color:var(--ink-2);transition:color .2s}
+.menu a:hover,.menu a.here{color:var(--brand)}
+.hdr-side{display:flex;align-items:center;gap:.6rem}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--card)}
+.lang button{font-size:.75rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;color:var(--ink-3);transition:background-color .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--forest);color:#fff}
+.hdr .btn-pri{display:none}
+@media(min-width:640px){.hdr .btn-pri{display:inline-flex}}
+.burger{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;background:var(--card)}
+@media(min-width:960px){.burger{display:none}}
+.drawer{position:fixed;inset:68px 0 auto 0;z-index:89;background:var(--card);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.25rem;box-shadow:var(--shadow);display:grid}
+.drawer[hidden]{display:none}
+.drawer a{padding:.9rem 0;border-bottom:1px solid var(--line);font-weight:600}
+.drawer a:last-child{border:0}
 
-/* ── Section heading ─────────────────────────────────── */
-.h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.4rem);font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--text)}
-.h2 em{font-style:italic;color:var(--accent)}
+/* ═══ Hero ═════════════════════════════════════════════════════════════════ */
+.hero{position:relative;overflow:hidden;padding:3.5rem 0 4.5rem;margin-top:-68px;padding-top:calc(68px + 3.5rem)}
+@media(min-width:1024px){.hero{padding-top:calc(68px + 5rem);padding-bottom:6rem}}
+#contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;gap:3rem;align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1.25fr .9fr;gap:4rem}}
+.avail{display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);border:1px solid #c4e8d6;padding:.4rem .85rem;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:1.2rem 0 1.3rem}
+.hero-sub{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--ink-2);max-width:37rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.5rem;margin-top:2.5rem;max-width:38rem}
+@media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact b{display:block;font-size:1.45rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.fact span{display:block;font-size:.78rem;color:var(--ink-3);line-height:1.4;margin-top:.15rem}
+.portrait{position:relative;max-width:420px;margin:0 auto;width:100%}
+.portrait-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg-2);box-shadow:0 30px 60px -30px rgba(11,42,29,.45);border:6px solid #fff}
+.portrait-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait-card{position:absolute;left:-1rem;right:-1rem;bottom:-1.4rem;margin:0 auto;max-width:330px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.portrait-card b{display:block;font-size:.98rem}
+.portrait-card span{font-size:.8rem;color:var(--ink-3)}
+.chip-f{position:absolute;display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
+.chip-f.c1{top:8%;left:-6%}.chip-f.c2{top:38%;right:-8%;animation-delay:1.2s}.chip-f.c3{top:66%;left:-9%;animation-delay:2.4s}
+@media(max-width:480px){.chip-f.c1{left:0}.chip-f.c2{right:0}.chip-f.c3{left:0}}
+@keyframes bob{50%{transform:translateY(-8px)}}
 
-/* ════════════════════════════════════════════════════════
-   NAV
-════════════════════════════════════════════════════════ */
-nav#nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.3rem 2rem;
-  transition:background .4s,padding .3s,border-color .4s;
-  border-bottom:1px solid transparent;
-}
-nav#nav.scrolled{
-  background:rgba(6,10,6,.94);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  padding:.9rem 2rem;
-  border-color:var(--border);
-}
-.nav-logo{font-family:var(--serif);font-size:1.05rem;color:var(--text);letter-spacing:.03em}
-.nav-links{display:flex;gap:1.75rem;align-items:center}
-.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{color:var(--accent)!important;border:1px solid var(--accent-border)!important;padding:.4rem 1rem;border-radius:100px;transition:background .2s!important}
-.nav-cta:hover{background:var(--accent-dim)!important}
-.nav-burger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:.25rem}
-@media(max-width:767px){
-  .nav-links{display:none}
-  .nav-burger{display:flex}
-  nav#nav.open .nav-links{
-    display:flex;flex-direction:column;gap:1rem;
-    position:absolute;top:100%;left:0;right:0;
-    background:rgba(6,10,6,.97);backdrop-filter:blur(20px);
-    padding:1.5rem 2rem 2rem;border-bottom:1px solid var(--border);
-  }
-}
+/* ═══ Tools strip ══════════════════════════════════════════════════════════ */
+.tools{padding:2.2rem 0;border-block:1px solid var(--line);background:var(--card)}
+.tools-in{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.tools-in p{font-size:.8rem;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-right:.6rem}
+.tools-in span{font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.tools-in i{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
 
-/* ════════════════════════════════════════════════════════
-   HERO
-════════════════════════════════════════════════════════ */
-#hero{
-  position:relative;min-height:100svh;
-  display:flex;align-items:center;
-  overflow:hidden;background:#020502;
-}
-#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
-.hero-grad{
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(6,10,6,.85) 0%,rgba(6,10,6,.6) 50%,rgba(6,10,6,.5) 100%)
-}
-.hero-body{position:relative;z-index:2;padding:6rem 2rem 4rem;width:100%}
-@media(min-width:1024px){.hero-body{padding:7rem 3rem 4rem}}
+/* ═══ Services ═════════════════════════════════════════════════════════════ */
+.svc-grid{display:grid;gap:1.25rem;margin-top:3rem}
+@media(min-width:760px){.svc-grid{grid-template-columns:1fr 1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow);transition:border-color .2s,transform .2s,box-shadow .2s}
+.svc:hover{border-color:#a7dcc3;transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(4,120,87,.35)}
+.svc-top{display:flex;align-items:center;gap:.9rem}
+.svc-ico{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.4rem;flex-shrink:0}
+.svc h3{font-size:1.22rem;font-weight:700}
+.svc .for{font-size:.82rem;color:var(--brand-ink);font-weight:600}
+.svc p{color:var(--ink-2);font-size:.95rem}
+.svc ul{list-style:none;display:grid;gap:.45rem}
+.svc li{display:flex;gap:.6rem;font-size:.9rem;color:var(--ink-2)}
+.svc li::before{content:"✓";color:var(--brand-2);font-weight:800;flex-shrink:0}
+.svc .ask{margin-top:auto;align-self:flex-start;font-weight:600;font-size:.9rem;color:var(--brand);display:inline-flex;gap:.35rem;align-items:center}
+.svc .ask:hover{text-decoration:underline;text-underline-offset:3px}
+.steps{display:grid;gap:1rem;margin-top:1.5rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg-2);border-radius:14px;padding:1.1rem 1.2rem}
+.step b{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+.step strong{display:block;font-size:.95rem}
+.step span{font-size:.86rem;color:var(--ink-2)}
 
-/* hero 2-col grid */
-.hero-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:3rem;align-items:center;
-  max-width:var(--max);margin:0 auto;
-}
-@media(max-width:767px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-photo-wrap{order:-1;margin-bottom:.5rem}
-}
+/* ═══ Case studies ═════════════════════════════════════════════════════════ */
+#work{background:var(--card);border-block:1px solid var(--line)}
+.case{display:grid;gap:2rem;align-items:center;padding:2.5rem 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+@media(min-width:960px){.case{grid-template-columns:1fr 1fr;gap:3.5rem}.case.flip .case-vis{order:2}}
+.case-vis{border-radius:var(--radius);overflow:hidden;background:var(--forest);min-height:300px;position:relative}
+.case-vis img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.flow{padding:2rem;display:grid;gap:.6rem;color:#d1fae5;height:100%;align-content:center;background:radial-gradient(120% 90% at 0% 0%,#1d5a3f 0%,var(--forest) 60%)}
+.flow-t{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6ee7b7;margin-bottom:.4rem}
+.node{display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.06);border:1px solid rgba(110,231,183,.22);border-radius:12px;padding:.7rem .9rem;font-size:.9rem}
+.node em{font-style:normal;font-size:.75rem;color:#a7f3d0;margin-left:auto;font-family:var(--mono)}
+.arrow{width:2px;height:14px;background:rgba(110,231,183,.45);margin-left:1.3rem}
+.case-n{font-size:.8rem;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase}
+.case h3{font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:800;margin:.5rem 0 1.2rem}
+.pas{display:grid;gap:.9rem}
+.pas div{display:grid;grid-template-columns:92px 1fr;gap:.8rem}
+.pas dt{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding-top:.15rem}
+.pas dd{color:var(--ink-2);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
+.tag{font-size:.75rem;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);padding:.25rem .65rem;border-radius:999px}
+.more-h{font-size:1.25rem;font-weight:800;margin:3.5rem 0 1.2rem}
+.more{display:grid;gap:1rem}
+@media(min-width:640px){.more{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.more{grid-template-columns:repeat(4,1fr)}}
+.mini{border:1px solid var(--line);border-radius:16px;padding:1.3rem;background:var(--bg);display:flex;flex-direction:column;gap:.55rem;transition:border-color .2s,background-color .2s}
+.mini:hover{border-color:#a7dcc3;background:#fff}
+.mini .ico{font-size:1.4rem}
+.mini h4{font-size:1rem;font-weight:700;line-height:1.3}
+.mini p{font-size:.86rem;color:var(--ink-2);flex:1}
+.mini .tags{margin-top:.3rem}
 
-/* text side */
-.hero-greeting{
-  font-size:.9rem;font-weight:300;letter-spacing:.1em;
-  color:rgba(255,255,255,.45);margin-bottom:.3rem;
-}
-.hero-name{
-  font-family:var(--serif);
-  font-size:clamp(2.6rem,5.5vw,5rem);
-  font-weight:400;line-height:1.07;letter-spacing:-.025em;
-  color:#fff;margin-bottom:.35rem;
-}
-.hero-name em{font-style:italic;color:var(--accent)}
-.hero-role{
-  font-size:clamp(.95rem,1.6vw,1.15rem);
-  font-weight:300;color:rgba(255,255,255,.5);margin-bottom:1.4rem;
-}
-.hero-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.6rem}
-.hero-tag{
-  font-size:.65rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--accent);border:1px solid var(--accent-border);
-  padding:.25rem .7rem;border-radius:100px;background:rgba(74,222,128,.06);
-}
-.hero-bio{
-  font-size:.88rem;font-weight:300;
-  color:rgba(255,255,255,.42);line-height:1.75;
-  max-width:28rem;margin-bottom:1.8rem;
-}
-.hero-social{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.75rem}
-.social-link{
-  display:flex;align-items:center;gap:.45rem;
-  font-size:.73rem;font-weight:500;
-  color:rgba(255,255,255,.58);
-  border:1px solid rgba(255,255,255,.14);
-  padding:.4rem .85rem;border-radius:100px;
-  background:rgba(255,255,255,.04);
-  transition:all .2s;
-}
-.social-link:hover{color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
-.hero-btns{display:flex;gap:.85rem;flex-wrap:wrap;align-items:center}
-.btn-fill{
-  font-size:.8rem;font-weight:600;letter-spacing:.04em;
-  color:#000;background:var(--accent);padding:.68rem 1.6rem;border-radius:100px;
-  transition:opacity .2s,transform .2s;
-}
-.btn-fill:hover{opacity:.85;transform:translateY(-1px)}
-.btn-line{
-  font-size:.8rem;font-weight:500;color:rgba(255,255,255,.6);
-  display:flex;align-items:center;gap:.4rem;transition:color .2s;
-}
-.btn-line:hover{color:#fff}
+/* ═══ Footprint map ══════════════════════════════════════════════════════════ */
+.geo{display:grid;gap:1.25rem;margin-top:2.5rem}
+@media(min-width:1024px){.geo{grid-template-columns:1fr 300px}}
+.geo-box{position:relative;height:620px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#e8f2ec 55%,#dbe9e1 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+@media(max-width:640px){.geo-box{height:480px}}
+#geo-map{position:absolute;inset:0}
+.geo-msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.6rem;text-align:center;padding:1.5rem;color:var(--ink-2);font-size:.92rem}
+.geo-msg[hidden]{display:none}
+.geo-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(13,31,22,.9);color:#fff;font-size:.8rem;font-weight:600;padding:.35rem .65rem;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
+.geo-tip small{display:block;font-weight:400;opacity:.75}
+.geo-legend{position:absolute;left:.9rem;bottom:.9rem;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font-size:.75rem;color:var(--ink-2);display:grid;gap:.3rem}
+.geo-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4rem;vertical-align:-2px}
+.geo-side{display:grid;gap:.6rem;align-content:start}
+.geo-side button{display:flex;gap:.75rem;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.geo-side button:hover{border-color:#a7dcc3}
+.geo-side button[aria-pressed="true"]{border-color:var(--brand-2);background:var(--brand-soft);box-shadow:var(--shadow)}
+.geo-side .e{font-size:1.25rem;line-height:1.2}
+.geo-side b{display:block;font-size:.92rem}
+.geo-side span{display:block;font-size:.8rem;color:var(--ink-2);line-height:1.45}
+.mk{display:flex;align-items:center;gap:.4rem;font:600 .72rem/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line-2);padding:.3rem .55rem .3rem .35rem;border-radius:999px;box-shadow:0 4px 12px -4px rgba(13,31,22,.3);white-space:nowrap;cursor:pointer}
+.mk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px rgba(5,150,105,.25)}
+.mk.eu::before{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.maplibregl-ctrl-attrib{font-size:10px!important}
 
-/* photo side */
-.hero-photo-wrap{display:flex;justify-content:center;align-items:center}
-.hero-photo-ring{
-  position:relative;
-  width:min(300px,72vw);height:min(300px,72vw);
-}
-.hero-photo-ring::before{
-  content:'';position:absolute;inset:-3px;border-radius:50%;
-  background:conic-gradient(var(--accent) 0deg,transparent 200deg,rgba(74,222,128,.25) 360deg);
-  animation:ringRotate 8s linear infinite;opacity:.55;
-}
-@keyframes ringRotate{to{transform:rotate(360deg)}}
-.hero-photo{
-  position:relative;width:100%;height:100%;
-  border-radius:50%;overflow:hidden;
-  background:var(--surface);border:4px solid var(--bg2);
-}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-photo-fb{
-  position:absolute;inset:0;display:none;
-  flex-direction:column;align-items:center;justify-content:center;
-  color:var(--text3);gap:.4rem;text-align:center;padding:1rem;
-}
-.hero-photo-fb .fb-ico{font-size:3.5rem;opacity:.5}
-.hero-photo-fb .fb-txt{font-size:.7rem;font-family:var(--mono);color:var(--text3)}
+/* ═══ Explorer ═════════════════════════════════════════════════════════════ */
+.xp-head{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:space-between}
+.xp-frame{margin-top:2.5rem;height:700px;border-radius:22px}
+@media(max-width:1023px){.xp-frame{height:1120px}}
+.xp-frame iframe{width:100%;height:100%;border:0;display:block}
 
-/* floating badges */
-.hbadge{
-  position:absolute;
-  background:rgba(15,22,15,.9);
-  backdrop-filter:blur(8px);
-  border:1px solid var(--accent-border);
-  border-radius:100px;padding:.42rem .8rem;
-  font-size:.68rem;font-weight:500;color:var(--accent);
-  display:flex;align-items:center;gap:.35rem;
-  white-space:nowrap;
-  box-shadow:0 4px 16px rgba(0,0,0,.4);
-}
-.hb1{top:8%;right:-5%;animation:hfloat 5s ease-in-out infinite}
-.hb2{bottom:18%;left:-8%;animation:hfloat 5s ease-in-out infinite .9s}
-.hb3{bottom:4%;right:2%;animation:hfloat 5s ease-in-out infinite 1.7s}
-@media(max-width:480px){.hb2,.hb3{display:none}}
-@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* ═══ Live maps ════════════════════════════════════════════════════════════ */
+#maps{background:var(--card);border-block:1px solid var(--line)}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:.4rem;padding:.35rem;background:var(--bg-2);border-radius:999px;margin-top:2rem}
+.tabs button{font-size:.88rem;font-weight:600;color:var(--ink-2);padding:.55rem 1.1rem;border-radius:999px;transition:background-color .2s,color .2s}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
+.map-pane{margin-top:1.5rem;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg)}
+.map-pane[hidden]{display:none}
+.map-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);background:#fff}
+.map-meta h3{font-size:1.1rem;font-weight:700}
+.map-meta p{font-size:.9rem;color:var(--ink-2);margin-top:.2rem;max-width:44rem}
+.map-box{position:relative;aspect-ratio:16/9;width:100%;background:linear-gradient(135deg,#e6f2ea,#d6e9dd)}
+@media(max-width:640px){.map-box{aspect-ratio:auto;height:440px}}
+.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-facade{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.9rem;text-align:center;padding:1.5rem}
+.map-facade span{font-size:.88rem;color:var(--ink-2);max-width:26rem}
 
-.scroll-cue{
-  position:absolute;bottom:2rem;right:2.5rem;z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:.35rem;
-  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);
-}
-.scroll-cue-line{
-  width:1px;height:44px;
-  background:linear-gradient(to bottom,rgba(74,222,128,.45),transparent);
-  animation:linePulse 2s ease-in-out infinite;
-}
-@keyframes linePulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+/* ═══ Gallery ══════════════════════════════════════════════════════════════ */
+.gal{display:grid;gap:.9rem;margin-top:3rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}.gal figure:nth-child(6){grid-column:span 2}}
+.gal figure{position:relative;border-radius:16px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/3}
+@media(min-width:900px){.gal figure{aspect-ratio:auto}}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .9rem .8rem;background:linear-gradient(transparent,rgba(5,20,13,.82));color:#fff}
+.gal figcaption b{display:block;font-size:.9rem}
+.gal figcaption span{font-size:.78rem;opacity:.85}
 
-/* ════════════════════════════════════════════════════════
-   ABOUT
-════════════════════════════════════════════════════════ */
-#about{padding:var(--py) 0;background:var(--bg)}
-.about-grid{display:grid;gap:4rem}
-@media(min-width:768px){.about-grid{grid-template-columns:1fr 1fr;gap:5rem;align-items:start}}
-.bio{font-size:1.02rem;font-weight:300;line-height:1.82;color:var(--text2)}
-.bio strong{color:var(--text);font-weight:500}
-.bio+.bio{margin-top:1rem}
+/* ═══ About ════════════════════════════════════════════════════════════════ */
+.about{display:grid;gap:3rem}
+@media(min-width:960px){.about{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+.about p{color:var(--ink-2);margin-top:1rem}
+.about p strong{color:var(--ink)}
+.tl{list-style:none;display:grid;gap:0;border-left:2px solid var(--line-2);margin-left:.5rem}
+.tl li{position:relative;padding:0 0 1.6rem 1.5rem}
+.tl li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brand-2)}
+.tl b{display:block;font-size:1rem}
+.tl span{display:block;font-size:.9rem;color:var(--ink-2)}
+.ai-note{margin-top:1.5rem;background:var(--brand-soft);border:1px solid #c4e8d6;border-radius:16px;padding:1.2rem 1.3rem;font-size:.93rem;color:var(--brand-ink)}
 
-.stats-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--border);border:1px solid var(--border);border-radius:10px;
-  overflow:hidden;margin-top:2.5rem;
-}
-.stat{background:var(--surface);padding:1.4rem 1.5rem}
-.stat-n{font-family:var(--serif);font-size:2.1rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.3rem}
-.stat-l{font-size:.72rem;color:var(--text3);letter-spacing:.06em}
+/* ═══ Contact ══════════════════════════════════════════════════════════════ */
+#contact{background:var(--forest);color:#ecfdf5;position:relative;overflow:hidden}
+#contact::before{content:"";position:absolute;inset:-40% -10% auto auto;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.18),transparent 65%)}
+.contact{position:relative;display:grid;gap:2.5rem;align-items:center}
+@media(min-width:960px){.contact{grid-template-columns:1.2fr .8fr}}
+#contact .kicker{color:#6ee7b7}
+#contact .h2 em{color:#6ee7b7}
+#contact .lead{color:#c6e9d8}
+.c-card{background:rgba(255,255,255,.06);border:1px solid rgba(167,243,208,.2);border-radius:var(--radius);padding:1.6rem;display:grid;gap:.75rem}
+.c-card .btn{width:100%}
+.btn-lt{background:#34d399;color:#05261a}
+.btn-lt:hover{background:#6ee7b7}
+.btn-ol{border:1.5px solid rgba(167,243,208,.35);color:#ecfdf5}
+.btn-ol:hover{border-color:#6ee7b7;color:#6ee7b7}
+.c-note{font-size:.82rem;color:#a7d3bf;text-align:center}
 
-.pillars{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;
-}
-.pillar{background:var(--surface);padding:1.6rem;transition:background .3s}
-.pillar:hover{background:var(--bg3)}
-.p-ico{font-size:1.4rem;margin-bottom:.65rem}
-.p-title{font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:.45rem;letter-spacing:.01em}
-.p-desc{font-size:.76rem;color:var(--text3);line-height:1.65}
+footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+.foot a:hover{color:#6ee7b7}
 
-/* ════════════════════════════════════════════════════════
-   STACK TICKER
-════════════════════════════════════════════════════════ */
-#stack{padding:3.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
-.ticker{display:flex;gap:1rem;width:max-content;animation:tick 30s linear infinite}
-.ticker:hover{animation-play-state:paused}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tick-item{
-  display:flex;align-items:center;gap:.55rem;
-  font-size:.78rem;font-weight:500;color:var(--text3);
-  white-space:nowrap;padding:.42rem .95rem;
-  border:1px solid var(--border);border-radius:100px;
-  transition:color .2s,border-color .2s;
-}
-.tick-item:hover{color:var(--text);border-color:var(--accent-border)}
-.tick-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+/* mobile action bar */
+.mbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:80;display:flex;gap:.5rem;padding:.5rem;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -12px rgba(11,42,29,.35);transform:translateY(140%);transition:transform .35s}
+.mbar.show{transform:none}
+.mbar .btn{flex:1;padding:.7rem}
+@media(min-width:768px){.mbar{display:none}}
 
-/* ════════════════════════════════════════════════════════
-   GALLERY
-════════════════════════════════════════════════════════ */
-#gallery{padding:var(--py) 0;background:var(--bg2);border-top:1px solid var(--border)}
-.g-head{margin-bottom:3rem}
-.g-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-  background:var(--border);border-radius:12px;overflow:hidden;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
 }
-@media(max-width:640px){.g-grid{grid-template-columns:repeat(2,1fr)}}
-.g-item{position:relative;aspect-ratio:4/3;background:var(--surface);overflow:hidden;cursor:pointer}
-.g-item:first-child{grid-column:span 2;aspect-ratio:2/1}
-@media(max-width:640px){.g-item:first-child{grid-column:span 1;aspect-ratio:4/3}}
-.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.g-item:hover img{transform:scale(1.05)}
-.g-ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:var(--text3);font-size:.72rem}
-.g-ph-ico{font-size:1.8rem;margin-bottom:.2rem}
-.g-cap{
-  position:absolute;bottom:0;left:0;right:0;padding:1.2rem;
-  background:linear-gradient(to top,rgba(6,10,6,.88),transparent);
-  transform:translateY(100%);transition:transform .4s ease;
-}
-.g-item:hover .g-cap{transform:translateY(0)}
-.g-cap-t{font-size:.8rem;font-weight:600;color:#fff;margin-bottom:.15rem}
-.g-cap-s{font-size:.7rem;color:rgba(255,255,255,.5)}
-
-/* ════════════════════════════════════════════════════════
-   MAPS
-════════════════════════════════════════════════════════ */
-#maps{padding:var(--py) 0;background:var(--bg);border-top:1px solid var(--border)}
-.tab-bar{display:flex;gap:.45rem;margin-bottom:2.5rem;flex-wrap:wrap}
-.tab-btn{
-  font-size:.75rem;font-weight:500;padding:.45rem 1rem;
-  border-radius:100px;border:1px solid var(--border);
-  background:transparent;color:var(--text2);cursor:pointer;transition:all .2s;
-}
-.tab-btn:hover{border-color:var(--accent-border);color:var(--text)}
-.tab-btn.on{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent)}
-.tab-pane{display:none}.tab-pane.on{display:block;animation:fadeUp .4s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.map-g{display:grid;gap:1.5rem}
-@media(min-width:768px){.map-g{grid-template-columns:1fr 1fr}}
-.map-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.map-ch{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-.map-ct{font-size:.92rem;font-weight:600;color:var(--text)}
-.map-cd{font-size:.75rem;color:var(--text3);margin-top:.2rem}
-.map-tags{display:flex;gap:.35rem;flex-wrap:wrap;flex-shrink:0}
-.mtag{font-size:.67rem;padding:.18rem .55rem;border-radius:100px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
-.map-embed{position:relative;padding-bottom:52%;height:0;background:var(--bg)}
-.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
-.map-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.8rem}
-.wide{grid-column:1/-1}
-
-/* ════════════════════════════════════════════════════════
-   CODE LAB
-════════════════════════════════════════════════════════ */
-#codelab{padding:var(--py) 0;background:var(--bg2);border-top:1px solid var(--border)}
-.code-tabs .tab-btn{font-family:var(--mono);border-radius:6px;letter-spacing:.04em}
-.snippet{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1.5rem}
-.snippet-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.85rem 1.2rem;background:var(--bg3);border-bottom:1px solid var(--border);
-}
-.s-dots{display:flex;gap:.35rem}
-.s-dots span{width:10px;height:10px;border-radius:50%}
-.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
-.s-name{font-family:var(--mono);font-size:.7rem;color:var(--text3)}
-.s-copy{font-family:var(--mono);font-size:.68rem;color:var(--text3);background:none;border:none;cursor:pointer;transition:color .2s}
-.s-copy:hover{color:var(--accent)}
-.s-desc{padding:.85rem 1.25rem 0;font-size:.78rem;color:var(--text2)}
-.snippet pre{margin:0;padding:1.2rem;overflow-x:auto;max-height:480px}
-.snippet code{font-family:var(--mono);font-size:.76rem;line-height:1.65}
-.s-tags{padding:.7rem 1.2rem;border-top:1px solid var(--border);display:flex;gap:.35rem;flex-wrap:wrap}
-.stag{font-size:.67rem;padding:.18rem .55rem;border-radius:100px;background:var(--bg);color:var(--text3);border:1px solid var(--border)}
-
-/* ════════════════════════════════════════════════════════
-   PROJECTS
-════════════════════════════════════════════════════════ */
-#projects{padding:var(--py) 0;background:var(--bg);border-top:1px solid var(--border)}
-.proj-grid{
-  display:grid;gap:1px;background:var(--border);
-  border:1px solid var(--border);border-radius:12px;overflow:hidden;
-}
-@media(min-width:640px){.proj-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1024px){.proj-grid{grid-template-columns:1fr 1fr 1fr}}
-.proj{background:var(--surface);padding:2rem;display:flex;flex-direction:column;transition:background .3s}
-.proj:hover{background:var(--bg3)}
-.proj-n{font-family:var(--mono);font-size:.66rem;color:var(--text3);margin-bottom:1.4rem}
-.proj-ico{font-size:1.6rem;margin-bottom:.85rem}
-.proj-t{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.65rem;line-height:1.4}
-.proj-d{font-size:.78rem;color:var(--text3);line-height:1.68;flex:1;margin-bottom:1.4rem}
-.proj-tags{display:flex;gap:.3rem;flex-wrap:wrap}
-.ptag{font-size:.65rem;padding:.17rem .52rem;border-radius:100px;background:var(--bg);color:var(--text3);border:1px solid var(--border)}
-
-/* ════════════════════════════════════════════════════════
-   FOOTER
-════════════════════════════════════════════════════════ */
-footer{padding:5rem 0 3rem;background:var(--bg2);border-top:1px solid var(--border)}
-.foot-grid{display:grid;gap:3rem}
-@media(min-width:768px){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
-.foot-brand{font-family:var(--serif);font-size:1.35rem;color:var(--text);margin-bottom:.65rem}
-.foot-line{font-size:.8rem;color:var(--text3);line-height:1.75;max-width:22rem}
-.foot-social{display:flex;gap:.9rem;margin-top:1.4rem}
-.foot-social a{color:var(--text3);font-size:1rem;transition:color .2s}
-.foot-social a:hover{color:var(--accent)}
-.foot-h{font-size:.67rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);margin-bottom:1.2rem}
-.foot-links{list-style:none;display:flex;flex-direction:column;gap:.55rem}
-.foot-links a{font-size:.8rem;color:var(--text3);transition:color .2s}
-.foot-links a:hover{color:var(--accent)}
-.foot-bottom{
-  margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
-}
-.foot-copy{font-size:.72rem;color:var(--text3)}
-.foot-badge{font-size:.7rem;color:var(--text3);display:flex;align-items:center;gap:.35rem}
-.foot-badge .a{color:var(--accent)}
 </style>
 </head>
 <body>
+<a class="skip" href="#services" data-vi="Đến nội dung chính">Skip to content</a>
 
-<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">Bac Ngo</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#maps">Maps</a>
-    <a href="#codelab">Code</a>
-    <a href="#projects">Projects</a>
-    <a href="interactive-explorer.html">🌿 Explorer</a>
-    <a href="mailto:bacngo7877@gmail.com" class="nav-cta">Contact</a>
+<!-- ═══ HEADER ══════════════════════════════════════════════════════════════ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="logo" aria-label="Bac Ngo, home"><span class="logo-mark" aria-hidden="true">▲</span>Bac Ngo</a>
+    <nav class="menu" aria-label="Main">
+      <a href="#services" data-vi="Dịch vụ">Services</a>
+      <a href="#work" data-vi="Dự án">Work</a>
+      <a href="#footprint" data-vi="Bản đồ">Map</a>
+      <a href="#explorer" data-vi="Cây 3D">3D Tree</a>
+      <a href="#about" data-vi="Giới thiệu">About</a>
+    </nav>
+    <div class="hdr-side">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a href="#contact" class="btn btn-pri btn-sm" data-vi="Liên hệ">Start a Project</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+    </div>
   </div>
-  <button class="nav-burger" id="burger" aria-label="Menu">
-    <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
-      <path d="M1 1H21M1 7H21M1 13H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </button>
-</nav>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <a href="#services" data-vi="Dịch vụ">Services</a>
+  <a href="#work" data-vi="Dự án">Work</a>
+  <a href="#footprint" data-vi="Bản đồ">Map</a>
+  <a href="#explorer" data-vi="Cây 3D">3D Tree</a>
+  <a href="#maps" data-vi="Ứng dụng bản đồ">Map Apps</a>
+  <a href="#about" data-vi="Giới thiệu">About</a>
+  <a href="#contact" data-vi="Liên hệ">Contact</a>
+</div>
 
-<!-- ═══════════════════════════════ HERO ══════════════════════════════ -->
-<section id="hero">
-  <video id="hero-video" autoplay loop muted playsinline>
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" type="video/mp4">
-  </video>
-  <div class="hero-grad"></div>
+<main id="top">
+<!-- ═══ HERO ════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <canvas id="contours" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="avail"><span class="dot" aria-hidden="true"></span><span data-vi="Đang nhận dự án tư vấn &amp; freelance">Available for consulting &amp; freelance projects</span></span>
+      <h1 class="h1" data-vi="Biến dữ liệu rừng và vườn cây thành <em>quyết định</em>.">Plantation and forest data, turned into <em>decisions</em>.</h1>
+      <p class="hero-sub" data-vi="Tôi là Ngô Văn Bắc, chuyên viên GIS &amp; Viễn thám, Thạc sĩ Lâm học. Tôi giúp doanh nghiệp cao su, nhà xuất khẩu và dự án lâm nghiệp lập bản đồ tuân thủ EUDR, ước tính sinh khối và carbon bằng UAV, chuẩn hoá dữ liệu GIS và xây công cụ AI dùng được ngay.">I'm Bac Ngo, a GIS &amp; remote sensing specialist with an MSc in Forestry. I help plantations, exporters and forestry projects with EUDR compliance mapping, drone-based biomass and carbon estimates, clean GIS data and AI tools teams actually use.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-pri" data-vi="Trao đổi về dự án →">Discuss Your Project →</a>
+        <a href="#work" class="btn btn-sec" data-vi="Xem dự án tiêu biểu">See Case Studies</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>5+</b><span data-vi="năm GIS &amp; lâm nghiệp">years in GIS &amp; forestry</span></div>
+        <div class="fact"><b data-vi="ThS">MSc</b><span data-vi="Lâm học, ĐH Nông Lâm TP.HCM">Forestry, Nong Lam University</span></div>
+        <div class="fact"><b>3</b><span data-vi="quốc gia: Việt Nam, Campuchia, Lào">countries: Vietnam, Cambodia, Laos</span></div>
+        <div class="fact"><b>EUDR</b><span data-vi="chuỗi cung ứng cao su">rubber supply chains</span></div>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <div class="portrait-img"><img src="images/profile.jpg" alt="Ngo Van Bac demonstrating a survey drone at a training session" width="800" height="1000" fetchpriority="high"></div>
+      <span class="chip-f c1">🛰️ <span data-vi="Viễn thám">Remote sensing</span></span>
+      <span class="chip-f c2">🤖 <span data-vi="AI agent">AI agents</span></span>
+      <span class="chip-f c3">🌿 EUDR &amp; carbon</span>
+      <div class="portrait-card"><b>Ngô Văn Bắc</b><span data-vi="Chuyên viên GIS &amp; Viễn thám · Donaruco">GIS &amp; Remote Sensing Specialist · Donaruco</span></div>
+    </div>
+  </div>
+</section>
 
-  <div class="hero-body">
-    <div class="hero-grid">
+<!-- ═══ TOOLS ═══════════════════════════════════════════════════════════════ -->
+<div class="tools">
+  <div class="wrap tools-in">
+    <p data-vi="Công cụ sử dụng">Delivered with</p>
+    <span>ArcGIS Pro</span><i></i><span>QGIS</span><i></i><span>Google Earth Engine</span><i></i><span>Agisoft Metashape</span><i></i><span>Pix4D</span><i></i><span>eCognition</span><i></i><span>LiDAR</span><i></i><span>Python · ArcPy</span><i></i><span>Survey123</span><i></i><span>Gemini · Claude</span><i></i><span>FastAPI</span><i></i><span>Cloud Run</span>
+  </div>
+</div>
 
-      <!-- ── Left: personal intro ── -->
+<!-- ═══ SERVICES ════════════════════════════════════════════════════════════ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker" data-vi="Dịch vụ">Services</span>
+      <h2 class="h2" data-vi="Tôi có thể <em>giúp gì</em> cho bạn">What I can <em>do for you</em></h2>
+      <p class="lead" data-vi="Làm việc theo dự án, phạm vi và chi phí chốt trước. Trao đổi bằng tiếng Việt hoặc tiếng Anh, làm việc từ xa được.">Project-based work with scope and price agreed upfront. Vietnamese or English, remote-friendly.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc rv" id="svc-eudr">
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🌍</span><div><h3 data-vi="Bản đồ tuân thủ EUDR">EUDR compliance mapping</h3><div class="for" data-vi="Cho: doanh nghiệp cao su, cà phê, gỗ xuất khẩu sang EU">For rubber, coffee and timber exporters to the EU</div></div></div>
+        <p data-vi="Kiểm tra từng lô theo mốc 31/12/2020, đóng gói bằng chứng để bên mua thẩm định được.">Plot-by-plot checks against the 31 December 2020 cutoff, packaged so your buyer can verify them.</p>
+        <ul>
+          <li data-vi="Ranh giới lô GeoJSON đã kiểm lỗi">Validated GeoJSON plot boundaries</li>
+          <li data-vi="Link bằng chứng Global Forest Watch cho mỗi lô">Global Forest Watch evidence link per plot</li>
+          <li data-vi="Báo cáo rủi ro và hồ sơ thẩm định">Risk summary and due-diligence dossier</li>
+        </ul>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=EUDR%20compliance%20mapping" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+      </article>
+      <article class="svc rv" id="svc-gis">
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🗂️</span><div><h3 data-vi="Chuẩn hoá &amp; tự động hoá dữ liệu GIS">GIS data cleanup &amp; automation</h3><div class="for" data-vi="Cho: công ty có hàng nghìn lô với dữ liệu lộn xộn">For companies with thousands of messy plot records</div></div></div>
+        <p data-vi="Sửa topology, hệ toạ độ, thuộc tính; rồi viết script để dữ liệu luôn sạch.">Fix topology, coordinate systems and attributes, then script the repeat work so it stays clean.</p>
+        <ul>
+          <li data-vi="Geodatabase sạch, chuẩn hoá">Clean, standardised geodatabase</li>
+          <li data-vi="Script Python/ArcPy bàn giao để dùng lại">Python and ArcPy scripts you keep</li>
+          <li data-vi="Biểu mẫu Survey123 cho đội hiện trường">Survey123 forms for field teams</li>
+        </ul>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=GIS%20data%20cleanup%20and%20automation" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+      </article>
+      <article class="svc rv" id="svc-uav">
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🚁</span><div><h3 data-vi="UAV, sinh khối &amp; carbon">Drone mapping, biomass &amp; carbon</h3><div class="for" data-vi="Cho: dự án lâm nghiệp, carbon, chứng chỉ rừng">For forestry, carbon and certification projects</div></div></div>
+        <p data-vi="Từ lập kế hoạch bay tới mô hình chiều cao tán và trữ lượng carbon; kiểm kê khí nhà kính cấp tổ chức.">From flight planning to canopy height models and carbon stock, plus organisational GHG inventories.</p>
+        <ul>
+          <li data-vi="Ảnh trực giao, DEM, DTM, CHM">Orthomosaic, DEM, DTM and CHM</li>
+          <li data-vi="Ước tính sinh khối, carbon theo lô">Biomass and carbon estimates per plot</li>
+          <li data-vi="Kiểm kê KNK theo NĐ 06/2022">GHG inventory under Decree 06/2022</li>
+        </ul>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=Drone%20mapping%2C%20biomass%20and%20carbon" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+      </article>
+      <article class="svc rv" id="svc-ai">
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🤖</span><div><h3 data-vi="Công cụ AI cho nông nghiệp">AI tools for agriculture</h3><div class="for" data-vi="Cho: doanh nghiệp muốn đưa AI vào vận hành">For agri companies putting AI to work</div></div></div>
+        <p data-vi="Chatbot trả lời dựa trên tài liệu và bản đồ của chính bạn, mô hình nhận diện bệnh cây, ứng dụng giám sát Earth Engine.">Chatbots grounded in your own documents and maps, crop-health image models, Earth Engine monitoring apps.</p>
+        <ul>
+          <li data-vi="Chatbot RAG trên quy trình và dữ liệu GIS">RAG chatbot on your SOPs and GIS data</li>
+          <li data-vi="Nguyên mẫu nhận diện bệnh cây">Plant disease recognition prototype</li>
+          <li data-vi="Dashboard hoặc ứng dụng Earth Engine">Monitoring dashboard or Earth Engine app</li>
+        </ul>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=AI%20tools%20for%20agriculture" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+      </article>
+    </div>
+    <div class="steps rv">
+      <div class="step"><b>1</b><div><strong data-vi="Trao đổi phạm vi">Scoping call</strong><span data-vi="Bạn gửi khu vực, dữ liệu và hạn chót. Tôi xác nhận điều làm được.">You share the area, data and deadline. I confirm what's feasible.</span></div></div>
+      <div class="step"><b>2</b><div><strong data-vi="Đề xuất">Proposal</strong><span data-vi="Phạm vi, tiến độ và chi phí cố định trước khi bắt đầu.">Fixed scope, timeline and price before work starts.</span></div></div>
+      <div class="step"><b>3</b><div><strong data-vi="Bàn giao">Delivery</strong><span data-vi="Kết quả, script và tài liệu, kèm buổi hướng dẫn.">Results, scripts and documentation, with a handover session.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDIES ════════════════════════════════════════════════════════ -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker" data-vi="Dự án tiêu biểu">Case studies</span>
+      <h2 class="h2" data-vi="Việc thật, <em>kết quả thật</em>">Real work, <em>real outcomes</em></h2>
+      <p class="lead" data-vi="Trích từ dự án cao su, lâm nghiệp và carbon. Thông tin khách hàng được giữ ở mức chung.">From rubber, forestry and carbon projects. Client details are kept general.</p>
+    </div>
+
+    <article class="case rv">
+      <div class="case-vis">
+        <div class="flow" aria-label="System architecture of the EUDR Validator">
+          <div class="flow-t" data-vi="Kiến trúc hệ thống">How it works</div>
+          <div class="node">📍 <span data-vi="Ranh giới lô (GeoJSON)">Plot boundaries (GeoJSON)</span><em>input</em></div><div class="arrow"></div>
+          <div class="node">🤖 <span data-vi="Agent Gemini điều phối">Gemini agent orchestrates</span><em>Google ADK</em></div><div class="arrow"></div>
+          <div class="node">🌳 <span data-vi="Truy vấn mất rừng">Forest-loss lookup</span><em>GFW via MCP</em></div><div class="arrow"></div>
+          <div class="node">📚 <span data-vi="Đối chiếu quy định EUDR">EUDR rules retrieval</span><em>ChromaDB RAG</em></div><div class="arrow"></div>
+          <div class="node">✅ <span data-vi="Kết luận theo từng lô">Verdict per plot</span><em>FastAPI · Streamlit</em></div>
+        </div>
+      </div>
       <div>
-        <div class="hero-greeting" id="hero-greeting">Hi, I'm</div>
-        <h1 class="hero-name" id="hero-name">Bac Ngo<br><em>GIS Specialist</em></h1>
-        <p class="hero-role" id="hero-role">Forest Management &amp; Environmental Analysis</p>
+        <span class="case-n" data-vi="01 · AI &amp; EUDR">01 · AI &amp; EUDR</span>
+        <h3 data-vi="EUDR Validator: agent AI kiểm tra tuân thủ">EUDR Validator: an AI compliance agent</h3>
+        <dl class="pas">
+          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Kiểm tra thủ công từng lô cao su theo mốc phá rừng 31/12/2020 của EUDR tốn thời gian và khó truy vết.">Checking every rubber plot by hand against EUDR's 31 Dec 2020 deforestation cutoff is slow and hard to audit.</dd></div>
+          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Agent (Google ADK + Gemini) gọi Global Forest Watch qua MCP server, tra cứu quy định từ kho RAG, chạy trên Cloud Run với giao diện Streamlit.">An agent built on Google ADK and Gemini calls Global Forest Watch through an MCP server, retrieves the regulation from a RAG index, and runs on Cloud Run behind a Streamlit UI.</dd></div>
+          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Kết luận cho từng lô kèm bằng chứng để cán bộ tuân thủ rà soát; đang mở rộng thành trợ lý đa nghiệp vụ GIS – nông nghiệp.">A per-plot verdict with evidence a compliance officer can review. Now being extended into a multi-task GIS and agriculture assistant.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">Cloud Run</span></div>
+      </div>
+    </article>
 
-        <div class="hero-tags" id="hero-tags">
-          <span class="hero-tag">GIS</span>
-          <span class="hero-tag">Remote Sensing</span>
-          <span class="hero-tag">Digital Transformation</span>
-          <span class="hero-tag">Green Transition</span>
-        </div>
-
-        <p class="hero-bio" id="hero-bio">
-          Specializing in transforming geospatial data into actionable insights —
-          from satellite imagery and drone surveys to spatial databases and automation tools.
-          Passionate about building technology that supports a sustainable future.
-        </p>
-
-        <div class="hero-social" id="hero-social">
-          <a href="https://github.com/ngobac" target="_blank" class="social-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://linkedin.com/in/bacngo7877" target="_blank" class="social-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="mailto:bacngo7877@gmail.com" class="social-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            Email
-          </a>
-        </div>
-
-        <div class="hero-btns" id="hero-btns">
-          <a href="#projects" class="btn-fill">View Projects</a>
-          <a href="interactive-explorer.html" class="btn-line">🌿 Tree Explorer</a>
+    <article class="case flip rv">
+      <div class="case-vis">
+        <div class="flow" aria-label="Global Forest Watch link pipeline">
+          <div class="flow-t" data-vi="Quy trình">Pipeline</div>
+          <div class="node">🗂️ <span data-vi="Lô của cả công ty">Company-wide plot layer</span><em>ArcGIS</em></div><div class="arrow"></div>
+          <div class="node">⚙️ <span data-vi="Tải lên &amp; lấy link hàng loạt">Batch upload &amp; share</span><em>Python · Selenium</em></div><div class="arrow"></div>
+          <div class="node">🔗 <span data-vi="Ghi link vào trường link_gfw">Write to link_gfw field</span><em>per plot</em></div><div class="arrow"></div>
+          <div class="node">📑 <span data-vi="Hồ sơ EUDR cho bên mua">EUDR dossier for buyers</span><em>Kratie, KH</em></div>
         </div>
       </div>
-
-      <!-- ── Right: profile photo ── -->
-      <div class="hero-photo-wrap" id="hero-photo">
-        <div class="hero-photo-ring">
-          <div class="hero-photo">
-            <img src="images/profile.jpg" alt="Bac Ngo — GIS Specialist"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="hero-photo-fb">
-              <span class="fb-ico">👤</span>
-              <span class="fb-txt">images/profile.jpg</span>
-            </div>
-          </div>
-          <div class="hbadge hb1">🛰️ Remote Sensing</div>
-          <div class="hbadge hb2">🗺️ GIS Expert</div>
-          <div class="hbadge hb3">🌿 Carbon &amp; Forest</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="scroll-cue" aria-hidden="true">
-    <div class="scroll-cue-line"></div>
-    <span>scroll</span>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════ ABOUT ═════════════════════════════ -->
-<section id="about">
-  <div class="wrap">
-    <div class="about-grid">
       <div>
-        <div class="label rv">About</div>
-        <h2 class="h2 rv d1" style="margin-bottom:2rem">
-          Bridging <em>Earth observation</em><br>with digital action
-        </h2>
-        <p class="bio rv d2">
-          I'm a <strong>GIS &amp; Forestry specialist</strong> with 5+ years building geospatial systems
-          that support forest governance and environmental decision-making. My work spans field sampling
-          and drone operations to satellite image processing, spatial databases, and automation tools.
-        </p>
-        <p class="bio rv d2">
-          Passionate about <strong>green transition</strong> and <strong>digital transformation</strong> —
-          applying Earth observation data and AI to accelerate carbon measurement, biodiversity monitoring,
-          and transparent land-use governance.
-        </p>
-
-        <div class="stats-grid rv d3">
-          <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Years in GIS &amp; Forestry</div></div>
-          <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Spatial Datasets</div></div>
-          <div class="stat"><div class="stat-n">3</div><div class="stat-l">Satellite Platforms</div></div>
-          <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Forests to Monitor</div></div>
-        </div>
+        <span class="case-n" data-vi="02 · Tự động hoá">02 · Automation</span>
+        <h3 data-vi="Link bằng chứng Global Forest Watch cho mọi lô">A Global Forest Watch evidence link for every plot</h3>
+        <dl class="pas">
+          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Bên mua cần bằng chứng không phá rừng cho từng lô; tải lên và lấy link GFW thủ công mất vài phút mỗi lô.">Buyers want a verifiable deforestation check for each plot. Uploading to GFW and copying the share link by hand took minutes per plot.</dd></div>
+          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Bắt đầu là công cụ desktop Python + Selenium, sau đó thành pipeline ghi link vào cơ sở dữ liệu GIS.">Started as a portable Python and Selenium desktop tool, then grew into a pipeline that writes each link back into the GIS database.</dd></div>
+          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Chạy hàng loạt không cần người trông; mỗi bản ghi lô có link bằng chứng riêng, dùng cho hồ sơ EUDR của một vườn cao su tại Kratie, Campuchia.">Batches run unattended and every plot record carries its own evidence link, used in the EUDR dossier for a rubber estate in Kratie, Cambodia.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Global Forest Watch</span><span class="tag">ArcGIS</span></div>
       </div>
+    </article>
 
-      <div class="pillars rv d2">
-        <div class="pillar">
-          <div class="p-ico">🛰️</div>
-          <div class="p-title">Remote Sensing</div>
-          <div class="p-desc">Sentinel-2, Planet, Mavic 3M multispectral. NDVI, change detection, biomass &amp; carbon estimation from aerial data.</div>
-        </div>
-        <div class="pillar">
-          <div class="p-ico">🗺️</div>
-          <div class="p-title">GIS &amp; Spatial Analysis</div>
-          <div class="p-desc">QGIS, ArcGIS Pro, Google Earth Engine, PostGIS. Spatial modelling, watershed analysis, land-use change mapping.</div>
-        </div>
-        <div class="pillar">
-          <div class="p-ico">🔄</div>
-          <div class="p-title">Digital Transformation</div>
-          <div class="p-desc">Automating workflows with Python, Selenium, ArcPy. Survey123, Field Maps, web apps for streamlined field data pipelines.</div>
-        </div>
-        <div class="pillar">
-          <div class="p-ico">🌿</div>
-          <div class="p-title">Green Transition</div>
-          <div class="p-desc">Carbon stock measurement, TOC lab analysis, mangrove restoration monitoring, REDD+ data reporting support.</div>
-        </div>
+    <article class="case rv">
+      <div class="case-vis"><img src="images/mangrove.jpg" alt="Mangrove planting and field sampling" width="1200" height="900" loading="lazy" decoding="async"></div>
+      <div>
+        <span class="case-n" data-vi="03 · Carbon &amp; UAV">03 · Carbon &amp; UAV</span>
+        <h3 data-vi="Phục hồi rừng ngập mặn: trồng, đo carbon, ước tính sinh khối">Mangrove restoration: planting, carbon and biomass</h3>
+        <dl class="pas">
+          <div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Dự án trồng rừng cần hồ sơ trồng đáng tin cậy và số đo carbon có cơ sở khoa học.">A restoration programme needed reliable planting records and carbon figures that would stand up to scrutiny.</dd></div>
+          <div><dt data-vi="Cách làm">Approach</dt><dd data-vi="Ba năm điều phối hiện trường bằng Survey123, Field Maps và Apps Script; lấy mẫu và phân tích TOC trong phòng thí nghiệm cho quần thể Avicennia alba; bay UAV dựng CHM để ước tính sinh khối.">Three years coordinating field teams with Survey123, Field Maps and Apps Script; field sampling and TOC lab analysis for Avicennia alba stands; UAV canopy height models for biomass.</dd></div>
+          <div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Hồ sơ trồng rừng được kiểm tra ngay từ hiện trường; carbon được định lượng từ cả mẫu đất lẫn dữ liệu drone.">Planting records validated at the source, and carbon quantified from both lab samples and drone data.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">Survey123</span><span class="tag">TOC</span><span class="tag">Mavic 3M</span><span class="tag">CHM</span><span class="tag">Carbon</span></div>
       </div>
+    </article>
+
+    <h3 class="more-h rv" data-vi="Dự án khác">More projects</h3>
+    <div class="more">
+      <div class="mini rv"><span class="ico" aria-hidden="true">🍃</span><h4 data-vi="Nhận diện bệnh cây &amp; phân loại mủ cao su">Rubber disease &amp; latex recognition</h4><p data-vi="Mô hình ảnh nhận diện bệnh lá cao su, phân loại mủ và sản phẩm cao su cho trợ lý nội bộ.">Image models for rubber leaf disease and latex grading, feeding an internal assistant.</p><div class="tags"><span class="tag">Computer vision</span><span class="tag">VLM</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">✅</span><h4 data-vi="Vùng đủ điều kiện PEFC FM / VFCS">PEFC FM / VFCS eligible areas</h4><p data-vi="Sàng lọc không gian xác định vùng cao su đủ điều kiện chứng chỉ quản lý rừng bền vững.">Spatial screening of rubber areas that qualify for sustainable forest certification.</p><div class="tags"><span class="tag">PEFC</span><span class="tag">VFCS</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">⛰️</span><h4 data-vi="Đánh giá thích nghi đất trồng cao su, Lào">Rubber land suitability, Laos</h4><p data-vi="Đánh giá đất, địa hình, khí hậu cho khu vực Dongnine, tỉnh Khammouane.">Soil, terrain and climate assessment for Dongnine, Khammouane province.</p><div class="tags"><span class="tag">Suitability</span><span class="tag">Laos</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🌡️</span><h4 data-vi="Kiểm kê khí nhà kính cấp tổ chức">Organisational GHG inventory</h4><p data-vi="Theo Nghị định 06/2022/NĐ-CP và hướng dẫn của Tập đoàn Công nghiệp Cao su Việt Nam.">Following Decree 06/2022/ND-CP and the Vietnam Rubber Group guideline.</p><div class="tags"><span class="tag">GHG</span><span class="tag">Carbon</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🌳</span><h4 data-vi="Phát hiện biến động rừng">Forest change detection</h4><p data-vi="Phân tích ảnh Planet hai thời điểm trong ArcGIS Pro, cảnh báo nguy cơ mất rừng theo lô.">Bi-temporal Planet imagery in ArcGIS Pro, flagging forest-loss risk by concession.</p><div class="tags"><span class="tag">Planet</span><span class="tag">ArcPy</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">📐</span><h4 data-vi="Chuẩn hoá CSDL GIS lô cao su">Plantation GIS database cleanup</h4><p data-vi="Sửa topology, sai lệch toạ độ, thiếu thuộc tính; Survey123 đo đạc tái canh, trồng mới.">Topology, coordinate and attribute repair, plus a Survey123 form for replanting surveys.</p><div class="tags"><span class="tag">ArcPy</span><span class="tag">Survey123</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">🛰️</span><h4 data-vi="Ứng dụng Sentinel-2 vs Hansen">Sentinel-2 vs Hansen app</h4><p data-vi="Ứng dụng Earth Engine trực tuyến: tải ranh giới và so sánh ảnh với vùng mất rừng.">Live Earth Engine app: upload a boundary and swipe imagery against forest loss.</p><div class="tags"><span class="tag">Earth Engine</span><span class="tag">Sentinel-2</span></div></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true">⚙️</span><h4 data-vi="Nền tảng chuyển đổi số nội bộ">Internal digital platforms</h4><p data-vi="Cùng đội phát triển: quản lý sản lượng mủ, app cân IoT, module nhà máy (Laravel + React), phần mềm lương, công cụ Apps Script.">Built with the team: latex yield tracking, IoT weighing app, factory module (Laravel and React), payroll and Apps Script tools.</p><div class="tags"><span class="tag">React</span><span class="tag">IoT</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════ STACK TICKER ══════════════════════ -->
-<section id="stack">
-  <div class="ticker" id="ticker"></div>
-</section>
-
-<!-- ═══════════════════════════════ GALLERY ═══════════════════════════ -->
-<section id="gallery">
+<!-- ═══ FOOTPRINT MAP ═════════════════════════════════════════════════════ -->
+<section class="sec" id="footprint">
   <div class="wrap">
-    <div class="g-head">
-      <div class="label rv">In The Field</div>
-      <h2 class="h2 rv d1">Professional <em>Gallery</em></h2>
+    <div class="rv">
+      <span class="kicker" data-vi="Địa bàn">Where I work</span>
+      <h2 class="h2" data-vi="Từ một lô đất ở Việt Nam <em>tới bên mua ở châu Âu</em>">From a plot in Vietnam <em>to a buyer in Europe</em></h2>
+      <p class="lead" data-vi="Bản đồ hành chính Việt Nam 2025 (34 tỉnh thành, 3.321 xã phường sau sáp nhập) dựng từ dữ liệu ranh giới chính thức, kèm nơi các dự án của tôi đi tới. Kéo để xoay địa cầu, giữ Ctrl và cuộn để phóng to.">Vietnam's 2025 administrative map (34 provinces, 3,321 communes after the merger), drawn from official boundary data, with the places my projects reach. Drag to spin the globe; hold Ctrl and scroll to zoom.</p>
     </div>
-    <div class="g-grid rv d2">
-
-      <div class="g-item">
-        <img src="images/field-work.jpg" alt="Forest Field Survey"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">🌲</span><span>Field Work</span></div>
-        <div class="g-cap"><div class="g-cap-t">Forest Field Survey</div><div class="g-cap-s">Biomass &amp; carbon stock analysis</div></div>
+    <div class="geo rv">
+      <div class="geo-box">
+        <div id="geo-map" role="region" aria-label="Interactive map of Vietnam and project locations"></div>
+        <div class="geo-tip" id="geo-tip"></div>
+        <div class="geo-msg" id="geo-msg"><span data-vi="Đang tải bản đồ…">Loading map…</span></div>
+        <div class="geo-legend" aria-hidden="true">
+          <div><i style="background:#bfe6cf;border:1px solid #047857"></i><span data-vi="Tỉnh thành 2025">Provinces, 2025</span></div>
+          <div><i style="background:#059669"></i><span data-vi="Đồng Nai, nơi làm việc">Dong Nai, home base</span></div>
+          <div id="lg-visited" hidden><i style="background:#6ccf9e"></i><span data-vi="Tỉnh đã đi">Provinces travelled</span></div>
+          <div><i style="background:#f59e0b;height:3px"></i><span data-vi="Chuỗi cung ứng EUDR">EUDR supply chain</span></div>
+        </div>
       </div>
-
-      <div class="g-item">
-        <img src="images/drone-work.jpg" alt="UAV Operations"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">🚁</span><span>UAV Operations</span></div>
-        <div class="g-cap"><div class="g-cap-t">Mavic Drone Operations</div><div class="g-cap-s">Multispectral data collection — Rocky terrain</div></div>
+      <div class="geo-side" role="group" aria-label="Map views">
+        <button type="button" data-view="world" aria-pressed="true"><span class="e" aria-hidden="true">🌍</span><span><b data-vi="Chuỗi cung ứng EUDR">EUDR supply chain</b><span data-vi="Mủ cao su Việt Nam tới thị trường EU">Vietnamese rubber to EU buyers</span></span></button>
+        <button type="button" data-view="vietnam" aria-pressed="false"><span class="e" aria-hidden="true">🇻🇳</span><span><b data-vi="Việt Nam 2025">Vietnam, 2025</b><span data-vi="34 tỉnh thành, gồm Hoàng Sa và Trường Sa">34 provinces, incl. Hoang Sa and Truong Sa</span></span></button>
+        <button type="button" data-view="dongnai" aria-pressed="false"><span class="e" aria-hidden="true">🏠</span><span><b data-vi="Đồng Nai">Dong Nai</b><span data-vi="Nơi làm việc · 95 xã phường">Home base · 95 communes</span></span></button>
+        <button type="button" data-view="kratie" aria-pressed="false"><span class="e" aria-hidden="true">🇰🇭</span><span><b>Kratie, Cambodia</b><span data-vi="Hồ sơ EUDR cho vườn cao su">EUDR dossier for a rubber estate</span></span></button>
+        <button type="button" data-view="khammouane" aria-pressed="false"><span class="e" aria-hidden="true">🇱🇦</span><span><b>Khammouane, Laos</b><span data-vi="Đánh giá thích nghi đất trồng cao su">Rubber land suitability</span></span></button>
       </div>
-
-      <div class="g-item">
-        <img src="images/gis-work.jpg" alt="GIS Analysis"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">🗺️</span><span>GIS Analysis</span></div>
-        <div class="g-cap"><div class="g-cap-t">GIS Analysis</div><div class="g-cap-s">Drone image collection — Swamp</div></div>
-      </div>
-
-      <div class="g-item">
-        <img src="images/mangrove.jpg" alt="Mangrove Project"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">🌱</span><span>Mangrove</span></div>
-        <div class="g-cap"><div class="g-cap-t">Mangrove Planting &amp; Monitoring</div><div class="g-cap-s">On-site data collection &amp; sampling</div></div>
-      </div>
-
-      <div class="g-item">
-        <img src="images/team.jpg" alt="Team"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">👥</span><span>Team</span></div>
-        <div class="g-cap"><div class="g-cap-t">Graduation</div><div class="g-cap-s">Forest Resource Management Engineer</div></div>
-      </div>
-
-      <div class="g-item">
-        <img src="images/lab-analysis.jpg" alt="Lab Analysis"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="g-ph"><span class="g-ph-ico">🔬</span><span>Lab Analysis</span></div>
-        <div class="g-cap"><div class="g-cap-t">Graduation</div><div class="g-cap-s">Master of Forestry</div></div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════ MAPS ══════════════════════════════ -->
-<section id="maps">
+<!-- ═══ 3D EXPLORER ═════════════════════════════════════════════════════════ -->
+<section class="sec" id="explorer">
   <div class="wrap">
-    <div class="rv" style="margin-bottom:3rem">
-      <div class="label">Geospatial Work</div>
-      <h2 class="h2">Interactive <em>Map Gallery</em></h2>
-    </div>
-    <div class="tab-bar rv d1">
-      <button class="tab-btn on" onclick="tab('map','all',this)">All Maps</button>
-      <button class="tab-btn" onclick="tab('map','arcgis',this)">ArcGIS Online</button>
-      <button class="tab-btn" onclick="tab('map','gee',this)">Earth Engine</button>
-      <button class="tab-btn" onclick="tab('map','google',this)">Google Maps</button>
-    </div>
-
-    <!-- All -->
-    <div id="map-all" class="tab-pane on">
-      <div class="map-g">
-        <div class="map-card">
-          <div class="map-ch">
-            <div><div class="map-ct">Scene Map</div></div>
-            <div class="map-tags"><span class="mtag">ArcGIS</span><span class="mtag">Remote Sensing</span></div>
-          </div>
-          <div class="map-embed">
-            <div class="map-loader">Loading map…</div>
-            <iframe src="https://arcg.is/1HjPD12" allowfullscreen onload="this.previousElementSibling.style.display='none'"></iframe>
-          </div>
-        </div>
-        <div class="map-card">
-          <div class="map-ch">
-            <div><div class="map-ct">Sentinel-2 vs Hansen Forest Loss</div><div class="map-cd">Upload GeoJSON &amp; compare deforestation</div></div>
-            <div class="map-tags"><span class="mtag">GEE</span><span class="mtag">Sentinel</span></div>
-          </div>
-          <div class="map-embed">
-            <div class="map-loader">Loading map…</div>
-            <iframe src="https://ee-bacngo7877.projects.earthengine.app/view/ngobacqlkt" onload="this.previousElementSibling.style.display='none'"></iframe>
-          </div>
-        </div>
-        <div class="map-card wide">
-          <div class="map-ch">
-            <div><div class="map-ct">Google My Maps</div></div>
-            <div class="map-tags"><span class="mtag">Google</span><span class="mtag">MyMaps</span></div>
-          </div>
-          <div class="map-embed">
-            <div class="map-loader">Loading map…</div>
-            <iframe src="https://www.google.com/maps/d/embed?mid=1s3i6MG4bDs86jnbfUwoo11YOdqeJe9jb&hl=vi&ehbc=2E312F" onload="this.previousElementSibling.style.display='none'"></iframe>
-          </div>
-        </div>
+    <div class="xp-head rv">
+      <div>
+        <span class="kicker" data-vi="Tương tác 3D">Interactive 3D</span>
+        <h2 class="h2" data-vi="Khám phá <em>cây thông ba lá</em>">Explore a <em>three-needle pine</em></h2>
+        <p class="lead" data-vi="Mô hình three.js dựng theo hình thái thật của Pinus kesiya, viết cùng trợ lý AI. Kéo để xoay, nhấp vào rễ, thân, chùm lá hay nón để xem cấu tạo và lý do tiến hoá.">A three.js model of <i>Pinus kesiya</i> built with AI-assisted coding. Drag to rotate, click a root, the bark, a needle tuft or a cone to see how it works. Panel text is in Vietnamese.</p>
       </div>
+      <a class="btn btn-sec" href="interactive-explorer.html" target="_blank" rel="noopener" data-vi="Mở toàn màn hình ↗">Open Full Screen ↗</a>
     </div>
-
-    <!-- ArcGIS -->
-    <div id="map-arcgis" class="tab-pane">
-      <div class="map-card">
-        <div class="map-ch"><div class="map-ct">Scene Map</div><div class="map-tags"><span class="mtag">ArcGIS Online</span></div></div>
-        <div class="map-embed"><div class="map-loader">Loading…</div><iframe src="https://arcg.is/1HjPD12" allowfullscreen onload="this.previousElementSibling.style.display='none'"></iframe></div>
-      </div>
-    </div>
-
-    <!-- GEE -->
-    <div id="map-gee" class="tab-pane">
-      <div class="map-card">
-        <div class="map-ch">
-          <div><div class="map-ct">Sentinel-2 vs Hansen Forest Loss</div><div class="map-cd">Upload GeoJSON and compare satellite vs deforestation data</div></div>
-          <div class="map-tags"><span class="mtag">Google Earth Engine</span></div>
-        </div>
-        <div class="map-embed"><div class="map-loader">Loading…</div><iframe src="https://ee-bacngo7877.projects.earthengine.app/view/ngobacqlkt" onload="this.previousElementSibling.style.display='none'"></iframe></div>
-      </div>
-    </div>
-
-    <!-- Google -->
-    <div id="map-google" class="tab-pane">
-      <div class="map-card">
-        <div class="map-ch"><div class="map-ct">Google My Maps</div><div class="map-tags"><span class="mtag">Google</span><span class="mtag">MyMaps</span></div></div>
-        <div class="map-embed"><div class="map-loader">Loading…</div><iframe src="https://www.google.com/maps/d/embed?mid=1s3i6MG4bDs86jnbfUwoo11YOdqeJe9jb&hl=vi&ehbc=2E312F" onload="this.previousElementSibling.style.display='none'"></iframe></div>
-      </div>
+    <div class="xp-frame rv">
+      <iframe title="Interactive 3D model of Pinus kesiya" src="interactive-explorer.html?embed=1" loading="lazy" allow="fullscreen"></iframe>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════ CODE LAB ══════════════════════════ -->
-<section id="codelab">
+<!-- ═══ LIVE MAPS ═══════════════════════════════════════════════════════════ -->
+<section class="sec" id="maps">
   <div class="wrap">
-    <div class="rv" style="margin-bottom:3rem">
-      <div class="label">Scripts &amp; Tools</div>
-      <h2 class="h2">Code <em>Lab</em></h2>
+    <div class="rv">
+      <span class="kicker" data-vi="Bản đồ trực tuyến">Live maps</span>
+      <h2 class="h2" data-vi="Ứng dụng bản đồ <em>đang chạy</em>">Map apps, <em>running live</em></h2>
+      <p class="lead" data-vi="Không phải ảnh chụp: mỗi bản đồ chạy trên nền tảng gốc. Bấm để tải.">Not screenshots: each map runs on the platform it was built for. Click to load.</p>
     </div>
-    <div class="tab-bar code-tabs rv d1">
-      <button class="tab-btn on" onclick="tab('code','py',this)">python</button>
-      <button class="tab-btn" onclick="tab('code','js',this)">javascript / gee</button>
-      <button class="tab-btn" onclick="tab('code','sql',this)">sql</button>
+    <div class="tabs rv" role="tablist" aria-label="Maps">
+      <button role="tab" id="t-gee" aria-controls="p-gee" aria-selected="true">Earth Engine</button>
+      <button role="tab" id="t-arc" aria-controls="p-arc" aria-selected="false">ArcGIS Online</button>
+      <button role="tab" id="t-gmm" aria-controls="p-gmm" aria-selected="false">Google My Maps</button>
     </div>
-
-    <!-- Python -->
-    <div id="code-py" class="tab-pane on">
-      <div class="snippet">
-        <div class="snippet-head">
-          <div class="s-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-          <span class="s-name">gfw_automation.py</span>
-          <button class="s-copy" onclick="cpSnip(this)">copy</button>
-        </div>
-        <div class="s-desc">Selenium tool to automate GeoJSON upload and extract Global Forest Watch share links in bulk</div>
-        <pre><code class="language-python">"""
-GFW Automation — Part of GEOJSON WORK desktop app
-Automates: navigate → close popup → find upload zone →
-           upload file → wait zoom → share → extract link
-"""
-import os, time, threading, requests
-import pandas as pd
-from pathlib import Path
-from datetime import datetime
-
-try:
-    from selenium import webdriver
-    from selenium.webdriver.chrome.service import Service
-    from selenium.webdriver.chrome.options import Options
-    from selenium.webdriver.common.by import By
-    from selenium.webdriver.support.ui import WebDriverWait
-    from selenium.webdriver.support import expected_conditions as EC
-    from selenium.common.exceptions import WebDriverException
-    SELENIUM_AVAILABLE = True
-except ImportError:
-    SELENIUM_AVAILABLE = False
-
-TIMING = {
-    'PAGE_LOAD': 8, 'POPUP_CLOSE': 5, 'FIND_UPLOAD_ZONE': 5,
-    'FILE_UPLOAD_ZOOM': 20, 'FIND_SHARE_BUTTON': 5,
-    'SHARE_MODAL_LOAD': 5, 'COPY_LINK': 5, 'MODAL_CLOSE': 3,
-}
-
-class GFWAutomatorOptimized:
-    def __init__(self):
-        self.driver = None
-        self.cancelled = False
-        self.paused = False
-        self.pause_lock = threading.Lock()
-        self.stats = {'total':0,'processed':0,'success':0,'failed':0}
-        self.excel_file = None
-        self.pending_results = []
-
-    def setup_driver(self, chromedriver_path, headless=False):
-        service = Service(chromedriver_path)
-        options = Options()
-        for arg in ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu',
-                    '--disable-extensions','--disable-background-networking']:
-            options.add_argument(arg)
-        if headless:
-            options.add_argument('--headless')
-        self.driver = webdriver.Chrome(service=service, options=options)
-        self.driver.set_page_load_timeout(30)
-        self.driver.implicitly_wait(3)
-        return {'success': True}
-
-    def step1_navigate(self):
-        self.driver.get('https://www.globalforestwatch.org/map/?analysis=eyJzaG93RHJhdyI6dHJ1ZX0%3D')
-        time.sleep(TIMING['PAGE_LOAD'])
-
-    def step3_find_upload_zone(self):
-        for sel in [(By.ID,'upload-dropzone'),(By.XPATH,"//div[contains(@class,'dropzone')]")]:
-            try:
-                return WebDriverWait(self.driver, 2).until(EC.presence_of_element_located(sel))
-            except: continue
-        raise Exception("Upload zone not found")
-
-    def step4_upload_and_wait(self, file_path, upload_element):
-        file_input = upload_element.find_element(By.CSS_SELECTOR,'input[type="file"]')
-        file_input.send_keys(file_path)
-        for _ in range(15):
-            if self.cancelled: return False
-            time.sleep(1)
-        return True
-
-    def step6_get_share_link(self, share_button):
-        self.driver.execute_script("arguments[0].click();", share_button)
-        WebDriverWait(self.driver, 5).until(
-            EC.visibility_of_element_located((By.XPATH,"//div[contains(@class,'c-share')]"))
-        )
-        time.sleep(TIMING['SHARE_MODAL_LOAD'])
-        share_input = WebDriverWait(self.driver, 5).until(
-            EC.presence_of_element_located((By.XPATH,"//input[contains(@value,'gfw.global')]"))
-        )
-        return share_input.get_attribute('value')
-
-    def process_folder(self, folder, excel_file, chromedriver_path):
-        if not SELENIUM_AVAILABLE:
-            return {'success': False, 'error': 'Selenium not available'}
-        self.excel_file = excel_file
-        self.setup_driver(chromedriver_path)
-        geojson_files = list(Path(folder).glob("*.geojson"))
-        for i, f in enumerate(geojson_files):
-            if self.cancelled: break
-            link = self.upload_and_get_link(str(f))
-            status = "SUCCESS" if link else "FAILED"
-            self.pending_results.append({
-                'GEOJSON Filename': f.name,
-                'Share Link': link or 'Failed',
-                'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                'Status': status
-            })
-        if self.driver: self.driver.quit()
-        pd.DataFrame(self.pending_results).to_excel(excel_file, index=False)
-        return {'success': True, 'total': len(geojson_files)}
-
-GFWAutomator = GFWAutomatorOptimized
-</code></pre>
-        <div class="s-tags">
-          <span class="stag">Selenium</span><span class="stag">ChromeDriver</span>
-          <span class="stag">Python</span><span class="stag">GFW</span><span class="stag">Automation</span>
-        </div>
-      </div>
+    <div class="map-pane" id="p-gee" role="tabpanel" aria-labelledby="t-gee">
+      <div class="map-meta"><div><h3>Sentinel-2 vs Hansen forest loss</h3><p data-vi="Tải ranh giới GeoJSON và kéo trượt so sánh ảnh Sentinel-2 với vùng mất rừng 2021–2024.">Upload a GeoJSON boundary and swipe Sentinel-2 imagery against detected forest loss, 2021 to 2024.</p></div><div class="tags"><span class="tag">Earth Engine</span><span class="tag">EUDR</span></div></div>
+      <div class="map-box" data-src="https://ee-bacngo7877.projects.earthengine.app/view/ngobacqlkt" data-title="Earth Engine app: Sentinel-2 vs Hansen forest loss"><div class="map-facade"><button class="btn btn-pri load-map" type="button" data-vi="Tải bản đồ tương tác">Load Interactive Map</button><span data-vi="Ứng dụng Google Earth Engine, tải khoảng vài giây.">Google Earth Engine app, takes a few seconds.</span></div></div>
     </div>
-
-    <!-- JavaScript / GEE -->
-    <div id="code-js" class="tab-pane">
-      <div class="snippet">
-        <div class="snippet-head">
-          <div class="s-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-          <span class="s-name">sentinel_hansen_swipe.js — Google Earth Engine</span>
-          <button class="s-copy" onclick="cpSnip(this)">copy</button>
-        </div>
-        <div class="s-desc">GEE swipe app: compare Sentinel-2 satellite imagery vs Hansen Global Forest Loss (2021–2024). Upload GeoJSON for boundary overlay.</div>
-        <pre><code class="language-javascript">// GEE: SWIPE — SENTINEL-2 vs HANSEN FOREST LOSS
-// Author: Ngô Văn Bắc
-
-var app = {};
-app.SENTINEL  = 'COPERNICUS/S2_SR_HARMONIZED';
-app.HANSEN    = 'UMD/hansen/global_forest_change_2024_v1_12';
-app.VIS_S2    = {bands:['B4','B3','B2'], min:0, max:3000, gamma:1.4};
-app.CENTER    = {lon:107.191026, lat:10.939236, zoom:10};
-
-app.PERIODS = {
-  '2000-2020':{min:0, max:20},  '2021-2024':{min:21, max:24},
-  '2021':{min:21,max:21},       '2022':{min:22,max:22},
-  '2023':{min:23,max:23},       '2024':{min:24,max:24}
-};
-
-app.state = {
-  geojson:null, startDate:'2025-01-01',
-  endDate:'2025-05-31', maxCloud:30, period:'2021-2024'
-};
-
-app.createMaps = function() {
-  app.left  = ui.Map(); app.left.setOptions('HYBRID');
-  app.right = ui.Map(); app.right.setOptions('SATELLITE');
-  ui.Map.Linker([app.left, app.right]);
-  app.left.setCenter(app.CENTER.lon, app.CENTER.lat, app.CENTER.zoom);
-  app.left.add(ui.Label('◄ Sentinel-2',
-    {position:'top-center', backgroundColor:'rgba(0,0,0,0.5)',
-     color:'white', fontWeight:'bold', padding:'4px 8px'}));
-  app.right.add(ui.Label('Hansen Forest Loss ►',
-    {position:'top-center', backgroundColor:'rgba(0,0,0,0.5)',
-     color:'white', fontWeight:'bold', padding:'4px 8px'}));
-};
-
-app.loadSentinel = function() {
-  var col = ee.ImageCollection(app.SENTINEL)
-    .filterDate(app.state.startDate, app.state.endDate)
-    .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', app.state.maxCloud));
-  if (app.state.geojson) col = col.filterBounds(app.state.geojson);
-  var composite = col.median();
-  app.left.addLayer(composite, app.VIS_S2, 'Sentinel-2');
-};
-
-app.loadHansen = function() {
-  var p   = app.PERIODS[app.state.period];
-  var img = ee.Image(app.HANSEN).select('lossyear');
-  var masked = img.updateMask(img.gte(p.min).and(img.lte(p.max)));
-  app.right.addLayer(masked,
-    {min:p.min, max:p.max, palette:['yellow','orange','red','darkred']},
-    'Forest Loss ' + app.state.period);
-};
-
-app.loadGeoJSON = function(jsonText) {
-  var obj = JSON.parse(jsonText);
-  app.state.geojson = ee.FeatureCollection(obj);
-  var outline = ee.Image().byte().paint({
-    featureCollection: app.state.geojson, color:1, width:1});
-  [app.left, app.right].forEach(function(m) {
-    m.addLayer(outline, {palette:['00FFFF']}, 'Boundary');
-  });
-  app.left.centerObject(app.state.geojson, 12);
-};
-
-app.boot = function() {
-  ui.root.clear();
-  app.createMaps();
-  ui.root.add(ui.SplitPanel({
-    firstPanel:app.left, secondPanel:app.right,
-    wipe:true, style:{stretch:'both'}
-  }));
-  app.loadSentinel();
-  app.loadHansen();
-};
-
-app.boot();
-</code></pre>
-        <div class="s-tags">
-          <span class="stag">GEE</span><span class="stag">Sentinel-2</span>
-          <span class="stag">Hansen</span><span class="stag">Forest Loss</span><span class="stag">JavaScript</span>
-        </div>
-      </div>
+    <div class="map-pane" id="p-arc" role="tabpanel" aria-labelledby="t-arc" hidden>
+      <div class="map-meta"><div><h3 data-vi="Bản đồ cảnh 3D">3D scene map</h3><p data-vi="Cảnh ba chiều xuất bản trên ArcGIS Online.">Three-dimensional scene published on ArcGIS Online.</p></div><div class="tags"><span class="tag">ArcGIS Online</span><span class="tag">3D</span></div></div>
+      <div class="map-box" data-src="https://arcg.is/1HjPD12" data-title="ArcGIS Online scene map"><div class="map-facade"><button class="btn btn-pri load-map" type="button" data-vi="Tải bản đồ tương tác">Load Interactive Map</button><span data-vi="Cảnh 3D ArcGIS, cần trình duyệt hỗ trợ WebGL.">ArcGIS 3D scene, needs a WebGL-capable browser.</span></div></div>
     </div>
-
-    <!-- SQL -->
-    <div id="code-sql" class="tab-pane">
-      <div class="snippet">
-        <div class="snippet-head">
-          <div class="s-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
-          <span class="s-name">spatial_forest_db.sql</span>
-          <button class="s-copy" onclick="cpSnip(this)">copy</button>
-        </div>
-        <div class="s-desc">PostGIS spatial schema for forest plot management + pgvector for AI chatbot knowledge base (Supabase)</div>
-        <pre><code class="language-sql">-- ── Extensions ─────────────────────────────────────────
-CREATE EXTENSION IF NOT EXISTS postgis;
-CREATE EXTENSION IF NOT EXISTS vector;
-
--- ── Forest plots with spatial geometry ─────────────────
-CREATE TABLE forest_plots (
-  id           SERIAL PRIMARY KEY,
-  plot_code    VARCHAR(20) UNIQUE NOT NULL,
-  species      VARCHAR(100),
-  ndvi_value   NUMERIC(6,4),
-  carbon_stock NUMERIC(10,2),   -- tCO2e / ha
-  canopy_cover NUMERIC(5,2),    -- percent
-  elevation_m  NUMERIC(8,2),
-  geom         GEOMETRY(Point, 4326),
-  surveyed_at  DATE,
-  notes        TEXT
-);
-
--- Spatial index for geometry queries
-CREATE INDEX idx_plots_geom ON forest_plots USING GIST (geom);
-CREATE INDEX idx_plots_ndvi  ON forest_plots (ndvi_value);
-
--- ── Deforestation alerts ────────────────────────────────
-CREATE TABLE deforestation_alerts (
-  id          SERIAL PRIMARY KEY,
-  plot_id     INT REFERENCES forest_plots(id),
-  alert_date  DATE NOT NULL,
-  area_ha     NUMERIC(10,4),
-  severity    VARCHAR(20) CHECK (severity IN ('low','medium','high','critical')),
-  source      VARCHAR(50),        -- 'Planet' | 'Hansen' | 'Sentinel-2'
-  geom        GEOMETRY(Polygon, 4326),
-  confirmed   BOOLEAN DEFAULT FALSE
-);
-
-CREATE INDEX idx_alerts_geom ON deforestation_alerts USING GIST (geom);
-
--- ── Vector store for AI chatbot ─────────────────────────
-CREATE TABLE knowledge_docs (
-  id        BIGSERIAL PRIMARY KEY,
-  title     TEXT,
-  content   TEXT NOT NULL,
-  metadata  JSONB DEFAULT '{}',
-  embedding VECTOR(1536),
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE INDEX ON knowledge_docs
-  USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
-
--- Semantic search function
-CREATE OR REPLACE FUNCTION match_docs(
-  query_embedding VECTOR(1536),
-  threshold FLOAT  DEFAULT 0.78,
-  match_count INT  DEFAULT 5
-)
-RETURNS TABLE (id BIGINT, content TEXT, metadata JSONB, similarity FLOAT)
-LANGUAGE sql STABLE AS $$
-  SELECT id, content, metadata,
-         1 - (embedding <=> query_embedding) AS similarity
-  FROM   knowledge_docs
-  WHERE  1 - (embedding <=> query_embedding) > threshold
-  ORDER  BY embedding <=> query_embedding
-  LIMIT  match_count;
-$$;
-
--- ── Useful spatial queries ──────────────────────────────
-
--- High-carbon hotspots (NDVI > 0.6, carbon > 50 tCO2e/ha)
-SELECT plot_code, species, ndvi_value, carbon_stock,
-       ST_AsGeoJSON(geom) AS geojson
-FROM   forest_plots
-WHERE  ndvi_value   > 0.6
-  AND  carbon_stock > 50
-ORDER  BY carbon_stock DESC;
-
--- Plots within 5 km of an alert polygon
-SELECT p.plot_code, p.species,
-       ST_Distance(p.geom::geography, a.geom::geography) AS dist_m
-FROM   forest_plots p
-JOIN   deforestation_alerts a ON ST_DWithin(p.geom::geography, a.geom::geography, 5000)
-WHERE  a.severity IN ('high','critical')
-ORDER  BY dist_m;
-
--- Monthly deforestation area summary
-SELECT DATE_TRUNC('month', alert_date) AS month,
-       source,
-       SUM(area_ha) AS total_ha_lost,
-       COUNT(*) AS alert_count
-FROM   deforestation_alerts
-GROUP  BY 1, 2
-ORDER  BY 1 DESC;
-</code></pre>
-        <div class="s-tags">
-          <span class="stag">PostgreSQL</span><span class="stag">PostGIS</span>
-          <span class="stag">pgvector</span><span class="stag">Supabase</span><span class="stag">Spatial</span>
-        </div>
-      </div>
+    <div class="map-pane" id="p-gmm" role="tabpanel" aria-labelledby="t-gmm" hidden>
+      <div class="map-meta"><div><h3 data-vi="Bản đồ hiện trường">Field reference map</h3><p data-vi="Vị trí hiện trường và tuyến khảo sát trên Google My Maps.">Site locations and survey routes in Google My Maps.</p></div><div class="tags"><span class="tag">Google My Maps</span></div></div>
+      <div class="map-box" data-src="https://www.google.com/maps/d/embed?mid=1s3i6MG4bDs86jnbfUwoo11YOdqeJe9jb&amp;hl=vi&amp;ehbc=2E312F" data-title="Google My Maps field reference map"><div class="map-facade"><button class="btn btn-pri load-map" type="button" data-vi="Tải bản đồ tương tác">Load Interactive Map</button><span>Google My Maps</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════ PROJECTS ══════════════════════════ -->
-<section id="projects">
+<!-- ═══ FIELD GALLERY ═══════════════════════════════════════════════════════ -->
+<section class="sec" id="field">
   <div class="wrap">
-    <div class="rv" style="margin-bottom:3rem">
-      <div class="label">Portfolio</div>
-      <h2 class="h2">Featured <em>Projects</em></h2>
+    <div class="rv">
+      <span class="kicker" data-vi="Hiện trường">In the field</span>
+      <h2 class="h2" data-vi="Không chỉ <em>ngồi trước máy tính</em>">Not just <em>behind a screen</em></h2>
     </div>
-    <div class="proj-grid rv d1">
-
-      <div class="proj">
-        <div class="proj-n">01 / Forest Monitoring</div>
-        <div class="proj-ico">🌳</div>
-        <div class="proj-t">Forest Change Detection System</div>
-        <div class="proj-d">Bi-temporal analysis with Planet &amp; ArcGIS Pro to detect and warn of forest loss risk in specific planting concessions.</div>
-        <div class="proj-tags">
-          <span class="ptag">Planet</span><span class="ptag">ArcGIS</span>
-          <span class="ptag">Machine Learning</span><span class="ptag">ArcPy</span>
-        </div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-n">02 / UAV Remote Sensing</div>
-        <div class="proj-ico">🚁</div>
-        <div class="proj-t">Mavic 3M Drone Biomass Mapping</div>
-        <div class="proj-d">Flight route planning, multispectral data collection, DEM/DTM/CHM processing to estimate biomass and accumulated carbon stocks.</div>
-        <div class="proj-tags">
-          <span class="ptag">UAV</span><span class="ptag">Mavic 3M</span>
-          <span class="ptag">Biomass</span><span class="ptag">Carbon</span>
-        </div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-n">03 / Data Engineering</div>
-        <div class="proj-ico">📐</div>
-        <div class="proj-t">GeoJSON Data Normalization Pipeline</div>
-        <div class="proj-d">Python + ArcPy automated pipeline to detect and clean topology errors, coordinate inconsistencies, and attribute anomalies in GeoJSON data.</div>
-        <div class="proj-tags">
-          <span class="ptag">Python</span><span class="ptag">ArcPy</span>
-          <span class="ptag">GDAL</span><span class="ptag">ArcGIS</span>
-        </div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-n">04 / Green Transition</div>
-        <div class="proj-ico">🌊</div>
-        <div class="proj-t">Mangrove Planting Coordination</div>
-        <div class="proj-d">Survey123, Field Maps, ArcGIS Online &amp; Google App Script — complete digital workflow for field deployment and task management.</div>
-        <div class="proj-tags">
-          <span class="ptag">Survey123</span><span class="ptag">Field Maps</span>
-          <span class="ptag">ESRI</span><span class="ptag">Mangrove</span>
-        </div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-n">05 / Carbon Science</div>
-        <div class="proj-ico">⚗️</div>
-        <div class="proj-t">Mangrove Carbon Stock Analysis</div>
-        <div class="proj-d">Field sampling, preservation and TOC laboratory analysis to quantify biomass and carbon accumulation in Avicennia alba mangrove ecosystems.</div>
-        <div class="proj-tags">
-          <span class="ptag">Carbon</span><span class="ptag">TOC Lab</span>
-          <span class="ptag">Avicennia alba</span><span class="ptag">REDD+</span>
-        </div>
-      </div>
-
-      <div class="proj">
-        <div class="proj-n">06 / Digital Transformation</div>
-        <div class="proj-ico">🤖</div>
-        <div class="proj-t">GIS Desktop Automation App</div>
-        <div class="proj-d">Python + Selenium portable desktop app to bulk-automate GeoJSON uploads and GFW link extraction. Built and tested using AI-assisted coding.</div>
-        <div class="proj-tags">
-          <span class="ptag">Python</span><span class="ptag">Selenium</span>
-          <span class="ptag">AI Coding</span><span class="ptag">WinPython</span>
-        </div>
-      </div>
-
+    <div class="gal">
+      <figure class="rv"><img src="images/field-work.jpg" alt="Forest field survey" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b data-vi="Điều tra rừng thực địa">Forest field survey</b><span data-vi="Ô tiêu chuẩn sinh khối và carbon">Biomass and carbon plots</span></figcaption></figure>
+      <figure class="rv"><img src="images/drone-work.jpg" alt="Operating a Mavic drone in rocky terrain" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Bay Mavic 3M">Mavic 3M operations</b><span data-vi="Thu ảnh đa phổ, địa hình đá">Multispectral capture, rocky terrain</span></figcaption></figure>
+      <figure class="rv"><img src="images/gis-work.jpg" alt="Drone image collection over a swamp" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Lập bản đồ đất ngập nước">Wetland mapping</b><span data-vi="Thu ảnh trên vùng đầm lầy">Aerial capture over swamp</span></figcaption></figure>
+      <figure class="rv"><img src="images/lab-analysis.jpg" alt="Master of Forestry graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Thạc sĩ Lâm học">Master of Forestry</b><span data-vi="ĐH Nông Lâm TP.HCM">Nong Lam University</span></figcaption></figure>
+      <figure class="rv"><img src="images/team.jpg" alt="Forest Resource Management engineering graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Kỹ sư Quản lý tài nguyên rừng">Forest Resource Management Engineer</b><span data-vi="Tốt nghiệp đại học">Bachelor's graduation</span></figcaption></figure>
+      <figure class="rv"><img src="images/mangrove.jpg" alt="Mangrove planting and monitoring" width="1200" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Trồng và giám sát rừng ngập mặn">Mangrove planting &amp; monitoring</b><span data-vi="Thu thập dữ liệu, lấy mẫu tại chỗ">On-site data collection and sampling</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════ FOOTER ════════════════════════════ -->
+<!-- ═══ ABOUT ═══════════════════════════════════════════════════════════════ -->
+<section class="sec" id="about" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap about">
+    <div class="rv">
+      <span class="kicker" data-vi="Giới thiệu">About</span>
+      <h2 class="h2" data-vi="Kỹ sư lâm nghiệp <em>viết code cùng AI</em>">A forester who <em>builds with AI</em></h2>
+      <p data-vi="Tôi là <strong>chuyên viên GIS &amp; Viễn thám</strong> tại Đội Khoa học Công nghệ, Tổng Công ty Cao su Đồng Nai (Donaruco), đồng thời phụ trách R&amp;D và chuyển đổi số.">I'm a <strong>GIS &amp; Remote Sensing Specialist</strong> in the Science &amp; Technology team at Dong Nai Rubber Corporation (Donaruco), where I also lead R&amp;D and digital transformation.</p>
+      <p data-vi="Công việc hằng ngày: chuẩn hoá CSDL GIS các lô cao su, phân tích rủi ro phá rừng theo EUDR, tự động hoá giám sát nông nghiệp bằng viễn thám và xây chatbot, công cụ AI nội bộ.">Day to day I standardise the GIS database for rubber plots, screen deforestation risk under EUDR, automate crop monitoring with remote sensing, and build AI tools and chatbots for our teams.</p>
+      <div class="ai-note" data-vi="<strong>Cách tôi dùng AI:</strong> tôi dùng trợ lý lập trình AI (Claude Code) để xây công cụ nhanh hơn, và tự kiểm thử từng phần trên dữ liệu thật trước khi bàn giao. Trang web này và mô hình 3D ở trên cũng được làm theo cách đó."><strong>How I use AI:</strong> I build with AI coding assistants (Claude Code) to move faster, and test every piece on real data before handing it over. This site and the 3D model above were made the same way.</div>
+    </div>
+    <ol class="tl rv">
+      <li><b data-vi="Hiện tại · Donaruco">Now · Donaruco</b><span data-vi="Chuyên viên GIS &amp; Viễn thám, Đội KHCN. EUDR, giám sát tái canh, chatbot AI, chuyển đổi số.">GIS &amp; Remote Sensing Specialist, Science &amp; Technology team. EUDR, replanting monitoring, AI assistants, digital transformation.</span></li>
+      <li><b data-vi="Dự án rừng ngập mặn · 3 năm">Mangrove projects · 3 years</b><span data-vi="Điều phối trồng rừng, nghiên cứu carbon tích luỹ, ước tính sinh khối bằng UAV.">Planting coordination, accumulated carbon research, UAV biomass estimation.</span></li>
+      <li><b data-vi="Thạc sĩ Lâm học">MSc in Forestry</b><span data-vi="Trường Đại học Nông Lâm TP.HCM">Nong Lam University, Ho Chi Minh City</span></li>
+      <li><b data-vi="Kỹ sư Quản lý tài nguyên rừng">BEng, Forest Resource Management</b><span data-vi="Nền tảng điều tra rừng, GIS và bản đồ">Grounding in forest inventory, GIS and cartography</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═════════════════════════════════════════════════════════════ -->
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="kicker" data-vi="Liên hệ">Contact</span>
+      <h2 class="h2" data-vi="Kể tôi nghe về <em>dự án của bạn</em>">Tell me about <em>your project</em></h2>
+      <p class="lead" data-vi="Gửi vài dòng: khu vực, dữ liệu đang có và hạn chót. Tôi sẽ phản hồi với hướng làm khả thi.">A few lines is enough: the area, the data you have and your deadline. I'll reply with a feasible way forward.</p>
+    </div>
+    <div class="c-card rv">
+      <a class="btn btn-lt" href="mailto:bacngo7877@gmail.com?subject=Project%20inquiry&amp;body=Area%3A%0AData%20I%20have%3A%0ADeadline%3A%0AWhat%20I%20need%3A%0A" data-vi="✉️ Gửi email">✉️ Email Me</a>
+      <button class="btn btn-ol" type="button" onclick="openChat()" data-vi="💬 Chat trực tiếp">💬 Chat Now</button>
+      <a class="btn btn-ol" href="https://linkedin.com/in/bacngo7877" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="c-note" data-vi="bacngo7877@gmail.com · Đồng Nai, Việt Nam (UTC+7)">bacngo7877@gmail.com · Dong Nai, Vietnam (UTC+7)</p>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-brand">Bac Ngo</div>
-        <p class="foot-line">GIS &amp; Forestry Specialist · Remote Sensing · Digital Transformation · Green Transition.<br>Open to collaboration and consulting.</p>
-        <div class="foot-social">
-          <a href="https://github.com/ngobac" target="_blank" title="GitHub">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="https://linkedin.com/in/bacngo7877" target="_blank" title="LinkedIn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:bacngo7877@gmail.com" title="Email">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div class="foot-h">Navigation</div>
-        <ul class="foot-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#maps">Map Gallery</a></li>
-          <li><a href="#codelab">Code Lab</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="interactive-explorer.html">🌿 Tree Explorer</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="foot-h">Expertise</div>
-        <ul class="foot-links">
-          <li><a href="#">GIS &amp; Spatial Analysis</a></li>
-          <li><a href="#">Remote Sensing</a></li>
-          <li><a href="#">Digital Transformation</a></li>
-          <li><a href="#">Green Transition</a></li>
-          <li><a href="#">Carbon Measurement</a></li>
-          <li><a href="#">Forest Monitoring</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <div class="foot-copy">© 2025 Bac Ngo. All rights reserved.</div>
-      <div class="foot-badge">Built with <span class="a">♥</span> Claude AI</div>
-    </div>
+  <div class="wrap foot">
+    <span>© 2026 Ngô Văn Bắc</span>
+    <nav aria-label="Footer">
+      <a href="#services" data-vi="Dịch vụ">Services</a><a href="#work" data-vi="Dự án">Work</a><a href="interactive-explorer.html" data-vi="Cây 3D">3D Tree</a><a href="https://github.com/ngobac" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/bacngo7877" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
   </div>
 </footer>
 
-<!-- ═══════════════════════════════ TAWK.TO ═══════════════════════════ -->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();
-(function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;s1.src='https://embed.tawk.to/692a6762a85543195777b268/1jb6q7mvd';
-  s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);
+<div class="mbar" id="mbar" aria-label="Quick contact">
+  <a class="btn btn-pri" href="mailto:bacngo7877@gmail.com?subject=Project%20inquiry" data-vi="Gửi email">Email</a>
+  <button class="btn btn-sec" type="button" onclick="openChat()" data-vi="Chat">Chat</button>
+</div>
+
+
+<!-- Tawk.to: loaded after the first interaction; hidden on phones until "Chat" is tapped -->
+<script>
+var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+(function () {
+  var loaded = false, wantOpen = false;
+  function loadTawk() {
+    if (loaded) return; loaded = true;
+    var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
+    s1.async = true; s1.src = 'https://embed.tawk.to/692a6762a85543195777b268/1jb6q7mvd';
+    s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*'); s0.parentNode.insertBefore(s1, s0);
+  }
+  Tawk_API.onLoad = function () {
+    if (wantOpen) { Tawk_API.showWidget(); Tawk_API.maximize(); }
+    else if (window.innerWidth < 768) Tawk_API.hideWidget();
+  };
+  window.openChat = function () {
+    wantOpen = true; loadTawk();
+    if (Tawk_API.maximize) { Tawk_API.showWidget(); Tawk_API.maximize(); }
+    setTimeout(function () { if (!Tawk_API.maximize) location.href = 'mailto:bacngo7877@gmail.com?subject=Project%20inquiry'; }, 8000);
+  };
+  ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, loadTawk, { once: true, passive: true }); });
+  setTimeout(loadTawk, 15000);
 })();
 </script>
 
 <script>
-/* ── highlight.js ─────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());
+(function () {
+  'use strict';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── Nav scroll / mobile ─────────────────────────────── */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
-document.getElementById('burger').addEventListener('click', () => nav.classList.toggle('open'));
-nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  /* ── Language: English is in the HTML, Vietnamese in data-vi ─────────── */
+  var vi = document.querySelectorAll('[data-vi]');
+  vi.forEach(function (el) { el.dataset.en = el.innerHTML; });
+  function setLang(lang) {
+    vi.forEach(function (el) { el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en; });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.mk').forEach(function (m) { m.textContent = lang === 'vi' ? m.dataset.viT : m.dataset.enT; });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
+    try { localStorage.setItem('bn-lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
+  var saved = null; try { saved = localStorage.getItem('bn-lang'); } catch (e) {}
+  if (saved === 'vi' || (!saved && /^vi\b/i.test(navigator.language || ''))) setLang('vi');
 
-/* ── Smooth scroll ───────────────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  /* ── Header state, mobile bar, active link ─────────────────────────── */
+  var hdr = document.getElementById('hdr'), mbar = document.getElementById('mbar');
+  var hero = document.querySelector('.hero');
+  new IntersectionObserver(function (es) {
+    var past = !es[0].isIntersecting;
+    mbar.classList.toggle('show', past);
+  }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
+  var sentinel = document.createElement('div'); sentinel.style.cssText = 'position:absolute;top:0;height:10px;width:1px';
+  document.body.prepend(sentinel);
+  new IntersectionObserver(function (es) { hdr.classList.toggle('stuck', !es[0].isIntersecting); }).observe(sentinel);
+  var links = {}; document.querySelectorAll('.menu a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { Object.keys(links).forEach(function (k) { links[k].classList.remove('here'); }); links[e.target.id].classList.add('here'); } });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+
+  /* ── Mobile drawer ──────────────────────────────────────────────────── */
+  var burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
+  function setDrawer(open) { drawer.hidden = !open; burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); burger.textContent = open ? '✕' : '☰'; }
+  burger.addEventListener('click', function () { setDrawer(drawer.hidden); });
+  drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setDrawer(false); }); });
+
+  /* ── Reveal on scroll ───────────────────────────────────────────────── */
+  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(function (el) { if (reduced) el.classList.add('in'); else rv.observe(el); });
+
+  /* ── Map tabs + click-to-load embeds ────────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#maps [role="tab"]'));
+  function selectTab(t) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); selectTab(n); });
   });
-});
-
-/* ── Reveal ──────────────────────────────────────────── */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-}, {threshold: 0.1});
-document.querySelectorAll('.rv').forEach(el => obs.observe(el));
-
-/* ── Generic tab switcher ────────────────────────────── */
-function tab(prefix, id, btn) {
-  document.querySelectorAll('[id^="'+prefix+'-"]').forEach(el => el.classList.remove('on'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
-  const p = document.getElementById(prefix+'-'+id);
-  if (p) p.classList.add('on');
-  if (btn) btn.classList.add('on');
-}
-
-/* ── Stack ticker ────────────────────────────────────── */
-const tools = [
-  'QGIS','ArcGIS Pro','Google Earth Engine','Python','Sentinel-2','Planet',
-  'Leaflet.js','PostGIS','ArcPy','GDAL','Survey123','Field Maps',
-  'DJI Mavic 3M','R Statistical','pgvector','Selenium','OpenCV','YOLO'
-];
-const ticker = document.getElementById('ticker');
-if (ticker) {
-  ticker.innerHTML = [...tools,...tools]
-    .map(t => `<div class="tick-item"><span class="tick-dot"></span>${t}</div>`)
-    .join('');
-}
-
-/* ── Copy snippet ────────────────────────────────────── */
-function cpSnip(btn) {
-  const code = btn.closest('.snippet').querySelector('code');
-  navigator.clipboard.writeText(code.innerText).then(() => {
-    btn.textContent = 'copied!';
-    btn.style.color = 'var(--accent)';
-    setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
+  document.querySelectorAll('.load-map').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.map-box'), f = document.createElement('iframe');
+      f.src = box.dataset.src; f.title = box.dataset.title; f.allowFullscreen = true;
+      box.innerHTML = ''; box.appendChild(f);
+    });
   });
-}
 
-/* ── Hero entrance ───────────────────────────────────── */
-(function() {
-  const items = [
-    {id:'hero-greeting', delay:150},
-    {id:'hero-name',     delay:300},
-    {id:'hero-role',     delay:480},
-    {id:'hero-tags',     delay:620},
-    {id:'hero-bio',      delay:780},
-    {id:'hero-social',   delay:920},
-    {id:'hero-btns',     delay:1050},
-    {id:'hero-photo',    delay:200},
-  ];
-  items.forEach(({id, delay}) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.style.cssText = 'opacity:0;transform:translateY(16px);transition:opacity .75s ease,transform .75s ease';
-    setTimeout(() => { el.style.opacity='1'; el.style.transform='none'; }, delay);
-  });
+  /* ── Footprint map: MapLibre globe, loaded only when the section approaches ── */
+  var geoBox = document.getElementById('geo-map'), geoMsg = document.getElementById('geo-msg'), geoTip = document.getElementById('geo-tip');
+  var VIEWS = {
+    world:      { center: [62, 30], zoom: 1.35, pitch: 0, bearing: 0 },
+    vietnam:    { center: [109.2, 14.8], zoom: innerWidth < 640 ? 4.0 : 4.65, pitch: 35, bearing: -6 },
+    dongnai:    { center: [107.18, 11.12], zoom: innerWidth < 640 ? 7.6 : 8.25, pitch: 52, bearing: -14 },
+    kratie:     { center: [106.02, 12.49], zoom: 7.2, pitch: 30, bearing: 0 },
+    khammouane: { center: [104.95, 17.45], zoom: 7.0, pitch: 30, bearing: 0 }
+  };
+  var HOME = [107.24, 10.93], EU = [4.48, 51.92];
+  function greatCircle(a, b, n) {
+    var r = Math.PI / 180, out = [];
+    var p1 = [a[0] * r, a[1] * r], p2 = [b[0] * r, b[1] * r];
+    var v1 = [Math.cos(p1[1]) * Math.cos(p1[0]), Math.cos(p1[1]) * Math.sin(p1[0]), Math.sin(p1[1])];
+    var v2 = [Math.cos(p2[1]) * Math.cos(p2[0]), Math.cos(p2[1]) * Math.sin(p2[0]), Math.sin(p2[1])];
+    var w = Math.acos(v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]);
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, k1 = Math.sin((1 - t) * w) / Math.sin(w), k2 = Math.sin(t * w) / Math.sin(w);
+      var x = k1 * v1[0] + k2 * v2[0], y = k1 * v1[1] + k2 * v2[1], z = k1 * v1[2] + k2 * v2[2];
+      out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.sqrt(x * x + y * y)) / r]);
+    }
+    return out;
+  }
+  function loadAsset(tag, attrs) { return new Promise(function (ok, no) { var el = document.createElement(tag); Object.assign(el, attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+  var mapStarted = false;
+  function startMap() {
+    if (mapStarted) return; mapStarted = true;
+    Promise.all([
+      loadAsset('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css' }),
+      loadAsset('script', { src: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js' }),
+      fetch('data/visited-provinces.json').then(function (r) { return r.ok ? r.json() : { provinces: [] }; }).catch(function () { return { provinces: [] }; })
+    ]).then(function (res) { buildMap(res[2].provinces || []); })
+      .catch(function () { geoMsg.innerHTML = '<span>Map could not load on this network.</span>'; });
+  }
+  function buildMap(visited) {
+    if (!window.maplibregl || !maplibregl.supported || (maplibregl.supported && !maplibregl.supported())) { /* v5 has no supported(); fall through */ }
+    var map;
+    try {
+      map = new maplibregl.Map({
+        container: geoBox,
+        style: {
+          version: 8,
+          projection: { type: 'globe' },
+          sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
+          sources: {},
+          layers: [{ id: 'ocean', type: 'background', paint: { 'background-color': '#cfe5ec' } }]
+        },
+        center: VIEWS.world.center, zoom: VIEWS.world.zoom,
+        cooperativeGestures: true, maxPitch: 70,
+        attributionControl: { compact: true, customAttribution: 'Vietnam 2025 administrative boundaries · Natural Earth' }
+      });
+    } catch (e) { geoMsg.innerHTML = '<span>Your browser cannot display WebGL maps.</span>'; return; }
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+    map.on('load', function () {
+      geoMsg.hidden = true;
+      map.addSource('world', { type: 'geojson', data: 'data/world-110m.geojson' });
+      map.addSource('vn', { type: 'geojson', data: 'data/vn-provinces-2025.geojson', promoteId: 'ma_tinh' });
+      map.addSource('dn', { type: 'geojson', data: 'data/dongnai-communes-2025.geojson', promoteId: 'ma_xa' });
+      map.addSource('arc', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: greatCircle(HOME, EU, 96) } } });
+      map.addLayer({ id: 'world-fill', type: 'fill', source: 'world', paint: { 'fill-color': '#f5f2ea' } });
+      map.addLayer({ id: 'world-line', type: 'line', source: 'world', paint: { 'line-color': '#cbc3b1', 'line-width': 0.6 } });
+      var isVisited = ['in', ['get', 'ma_tinh'], ['literal', visited]];
+      map.addLayer({ id: 'vn-fill', type: 'fill', source: 'vn', paint: {
+        'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#86d9b0', ['==', ['get', 'ma_tinh'], '75'], '#059669', isVisited, '#6ccf9e', '#bfe6cf'],
+        'fill-opacity': 0.95 } });
+      map.addLayer({ id: 'vn-line', type: 'line', source: 'vn', paint: { 'line-color': '#047857', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.4, 7, 1.2] } });
+      map.addLayer({ id: 'dn-3d', type: 'fill-extrusion', source: 'vn', filter: ['==', ['get', 'ma_tinh'], '75'], minzoom: 4, maxzoom: 7.4,
+        paint: { 'fill-extrusion-color': '#059669', 'fill-extrusion-height': 22000, 'fill-extrusion-opacity': 0.85 } });
+      map.addLayer({ id: 'dn-fill', type: 'fill', source: 'dn', minzoom: 7, paint: {
+        'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#34d399', '#a7e3c5'], 'fill-opacity': 0.75 } });
+      map.addLayer({ id: 'dn-line', type: 'line', source: 'dn', minzoom: 7, paint: { 'line-color': '#065f46', 'line-width': 0.7 } });
+      map.addLayer({ id: 'arc', type: 'line', source: 'arc', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#f59e0b', 'line-width': 2.5, 'line-dasharray': [0, 4, 3] } });
+      if (visited.length > 1) document.getElementById('lg-visited').hidden = false;
+
+      // animated dashes along the supply-chain arc
+      if (!reduced) {
+        var seq = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+        var step = 0; setInterval(function () { if (!document.hidden && map.getLayer('arc')) { map.setPaintProperty('arc', 'line-dasharray', seq[step]); step = (step + 1) % seq.length; } }, 80);
+      }
+
+      // markers (HTML, so no glyph server is needed)
+      var euEl = null;
+      [[HOME, 'Dong Nai · home base', '', 'dongnai', 'Đồng Nai · nơi làm việc'], [[106.02, 12.49], 'Kratie · EUDR', '', 'kratie', 'Kratie · EUDR'], [[104.95, 17.45], 'Khammouane · land suitability', '', 'khammouane', 'Khammouane · thích nghi đất'], [EU, 'EU buyers', 'eu', 'world', 'Bên mua EU']].forEach(function (m) {
+        var el = document.createElement('button'); el.type = 'button'; el.className = 'mk ' + m[2]; el.dataset.enT = m[1]; el.dataset.viT = m[4]; el.textContent = document.documentElement.lang === 'vi' ? m[4] : m[1];
+        el.addEventListener('click', function () { go(m[3]); });
+        new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat(m[0]).addTo(map);
+        if (m[2] === 'eu') euEl = el;
+      });
+      // the EU marker sits on the far side of the globe in regional views: hide it there
+      function euVis() { if (euEl) euEl.style.display = map.getZoom() > 2.6 ? 'none' : ''; }
+      map.on('zoom', euVis); euVis();
+
+      // hover: province, then commune when zoomed into Dong Nai
+      var hov = { vn: null, dn: null };
+      function setHover(src, id) { if (hov[src] !== null) map.setFeatureState({ source: src, id: hov[src] }, { hover: false }); hov[src] = id; if (id !== null) map.setFeatureState({ source: src, id: id }, { hover: true }); }
+      map.on('mousemove', function (e) {
+        var f = map.queryRenderedFeatures(e.point, { layers: ['dn-fill', 'vn-fill'] })[0];
+        if (!f) { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; map.getCanvas().style.cursor = ''; return; }
+        var p = f.properties;
+        if (f.layer.id === 'dn-fill') { setHover('vn', null); setHover('dn', f.id); geoTip.innerHTML = p.ten_xa + '<small>' + p.loai + ' · Đồng Nai</small>'; }
+        else { setHover('dn', null); setHover('vn', f.id); geoTip.innerHTML = p.ten_tinh + '<small>' + p.loai + (visited.indexOf(p.ma_tinh) >= 0 ? ' · đã đi' : '') + '</small>'; }
+        geoTip.style.transform = 'translate(' + (e.point.x + 14) + 'px,' + (e.point.y + 12) + 'px)'; geoTip.style.opacity = 1;
+      });
+      map.on('mouseout', function () { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; });
+
+      // first time the map is seen: fly from the world to Vietnam
+      if (!reduced) setTimeout(function () { if (!userMoved) go('vietnam', 5200); }, 1600);
+    });
+    var userMoved = false;
+    map.on('dragstart', function () { userMoved = true; });
+    var btns = document.querySelectorAll('.geo-side [data-view]');
+    function go(key, ms) {
+      var v = VIEWS[key]; userMoved = true;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === key)); });
+      if (reduced) map.jumpTo(v); else map.flyTo(Object.assign({ duration: ms || 2600, essential: true }, v));
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.view); }); });
+  }
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) startMap(); }, { rootMargin: '400px 0px' }).observe(geoBox);
+
+  /* ── Hero contour lines: marching squares over smooth value noise ───── */
+  var cv = document.getElementById('contours');
+  function drawContours() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    var g = cv.getContext('2d'); g.scale(dpr, dpr);
+    var W = r.width, H = r.height, cell = 14, nx = Math.ceil(W / cell) + 1, ny = Math.ceil(H / cell) + 1;
+    var seed = 7, P = []; for (var i = 0; i < 512; i++) { seed = (seed * 16807) % 2147483647; P.push(seed / 2147483647); }
+    function hash(x, y) { return P[((x * 73856093) ^ (y * 19349663)) & 511]; }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+    function noise(x, y) { var x0 = Math.floor(x), y0 = Math.floor(y), fx = smooth(x - x0), fy = smooth(y - y0);
+      var a = hash(x0, y0), b = hash(x0 + 1, y0), c = hash(x0, y0 + 1), d = hash(x0 + 1, y0 + 1);
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+    var F = [];
+    for (var y = 0; y < ny; y++) { F[y] = []; for (var x = 0; x < nx; x++) { var u = x * cell / 260, v = y * cell / 260; F[y][x] = noise(u, v) * 0.65 + noise(u * 2.1 + 9, v * 2.1 + 3) * 0.35; } }
+    for (var k = 1; k < 16; k++) {
+      var lv = k / 16; g.beginPath();
+      g.strokeStyle = k % 4 === 0 ? 'rgba(4,120,87,.22)' : 'rgba(4,120,87,.10)'; g.lineWidth = k % 4 === 0 ? 1.2 : 0.8;
+      for (y = 0; y < ny - 1; y++) for (x = 0; x < nx - 1; x++) {
+        var a = F[y][x], b = F[y][x + 1], c = F[y + 1][x + 1], d = F[y + 1][x], pts = [];
+        function e(p, q, x1, y1, x2, y2) { if ((p < lv) !== (q < lv)) { var t = (lv - p) / (q - p); pts.push([(x1 + (x2 - x1) * t) * cell, (y1 + (y2 - y1) * t) * cell]); } }
+        e(a, b, x, y, x + 1, y); e(b, c, x + 1, y, x + 1, y + 1); e(d, c, x, y + 1, x + 1, y + 1); e(a, d, x, y, x, y + 1);
+        if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); }
+        if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); }
+      }
+      g.stroke();
+    }
+  }
+  drawContours();
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawContours, 200); });
 })();
 </script>
 </body>

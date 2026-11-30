@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // ?embed=1: compact mode for the portfolio home page (no nav, fixed height, wheel scrolls the page)
+    if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+  </script>
   <title>Khám Phá Kiến Trúc Cây Thân Gỗ – Pinus kesiya</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +66,13 @@
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
     ::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 3px; }
+    html.embed body { background: transparent; min-height: 0; }
+    html.embed body > nav { display: none; }
+    html.embed body > .max-w-7xl { padding: 0; max-width: none; }
+    html.embed .grid { min-height: 0 !important; }
+    html.embed #info-card { display: none; }
+    html.embed #stage { flex: none; height: 560px; min-height: 0; }
+    @media (max-width: 1023px) { html.embed #stage { height: 440px; } }
   </style>
 </head>
 <body class="min-h-screen">
@@ -91,7 +102,7 @@
       <div class="lg:col-span-7 flex flex-col gap-3">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 flex-1 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2 px-1">
-            <p class="text-xs text-gray-400 font-medium tracking-wide uppercase">Mô hình 3D · kéo để xoay · cuộn để phóng to</p>
+            <p id="stage-hint" class="text-xs text-gray-400 font-medium tracking-wide uppercase">Mô hình 3D · kéo để xoay · cuộn để phóng to</p>
             <div class="flex gap-1.5 flex-shrink-0">
               <button id="btn-rotate" class="stage-btn" type="button" aria-pressed="false">Tự xoay</button>
               <button id="btn-reset" class="stage-btn" type="button">Toàn cảnh</button>
@@ -209,7 +220,7 @@
         </div>
 
         <!-- Static info tabs -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <div id="info-card" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
           <div class="flex gap-1 mb-3 overflow-x-auto pb-0.5">
             <button class="main-tab-btn active" onclick="switchMainTab('overview')">Tổng Quan</button>
             <button class="main-tab-btn" onclick="switchMainTab('ecology')">Sinh Thái</button>
@@ -1330,6 +1341,12 @@
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minDistance = 1.2; controls.maxDistance = 75; controls.maxPolarAngle = Math.PI * 0.6;
+  if (document.documentElement.classList.contains('embed')) {
+    // embedded on the home page: the mouse wheel must keep scrolling the page
+    controls.enableZoom = false;
+    const hint = document.getElementById('stage-hint');
+    if (hint) hint.textContent = 'Mô hình 3D · kéo để xoay · nhấp để chọn bộ phận';
+  }
   controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.55;
   const OVER_T = v3(0, 10.5, 0);
   function poseFrom(target, dist, elevDeg, azDir) {
