@@ -162,6 +162,30 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
 .step strong{display:block;font-size:.95rem}
 .step span{font-size:.86rem;color:var(--ink-2)}
 
+/* ═══ Alerts ══════════════════════════════════════════════════════════════ */
+#alerts{background:var(--forest);color:#ecfdf5;overflow:hidden;position:relative}
+#alerts .kicker{color:#6ee7b7}#alerts .h2 em{color:#6ee7b7}#alerts .lead{color:#c6e9d8}
+.al-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:960px){.al-grid{grid-template-columns:1.1fr .9fr;gap:4rem}}
+.al-steps{list-style:none;display:grid;gap:.7rem;margin-top:2rem;counter-reset:s}
+.al-steps li{display:flex;gap:.9rem;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(167,243,208,.18);border-radius:14px;padding:.85rem 1rem;font-size:.95rem}
+.al-steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:#34d399;color:#05261a;font-weight:800;font-size:.85rem;display:grid;place-items:center;flex-shrink:0}
+.al-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.al-chips span{font-size:.8rem;font-weight:600;color:#a7f3d0;border:1px solid rgba(167,243,208,.3);padding:.3rem .75rem;border-radius:999px}
+.phone{max-width:360px;margin:0 auto;background:#0a1f15;border:8px solid #1c3a2b;border-radius:36px;padding:1rem .8rem 1.2rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.ph-top{display:flex;align-items:center;gap:.6rem;padding:.3rem .4rem .8rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.ph-av{width:36px;height:36px;border-radius:50%;background:#0068ff;display:grid;place-items:center;font-size:1rem}
+.ph-top b{display:block;font-size:.9rem}.ph-top span{font-size:.72rem;color:#8fbfaa}
+.ph-body{display:grid;gap:.6rem;padding:.9rem .2rem 0}
+.msg{background:#fff;color:#0d1f16;border-radius:4px 16px 16px 16px;padding:.75rem .85rem;font-size:.84rem;line-height:1.5;max-width:92%;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.msg.in{opacity:1;transform:none}
+.msg b{display:block;color:#b45309;margin-bottom:.2rem}
+.msg .row{display:flex;justify-content:space-between;gap:.6rem;font-size:.8rem;color:#3f5248}
+.msg .lnk{display:inline-block;margin-top:.45rem;color:#0068ff;font-weight:600;font-size:.8rem}
+.msg.me{justify-self:end;background:#d9f2e6;border-radius:16px 4px 16px 16px}
+.msg small{display:block;font-size:.68rem;color:#6b7d73;margin-top:.3rem;text-align:right}
+.ph-note{text-align:center;font-size:.72rem;color:#8fbfaa;margin-top:.9rem}
+
 /* ═══ Case studies ═════════════════════════════════════════════════════════ */
 #work{background:var(--card);border-block:1px solid var(--line)}
 .case{display:grid;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
@@ -304,6 +328,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
     <a href="#top" class="logo" aria-label="Bac Ngo, home"><span class="logo-mark" aria-hidden="true">▲</span>Bac Ngo</a>
     <nav class="menu" aria-label="Main">
       <a href="#services" data-vi="Dịch vụ">Services</a>
+      <a href="#alerts" data-vi="Cảnh báo">Alerts</a>
       <a href="#work" data-vi="Dự án">Work</a>
       <a href="#footprint" data-vi="Bản đồ">Map</a>
       <a href="#explorer" data-vi="Cây 3D">3D Tree</a>
@@ -421,6 +446,41 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
       <div class="step"><b>1</b><div><strong data-vi="Trao đổi phạm vi">Scoping call</strong><span data-vi="Bạn gửi khu vực, dữ liệu và hạn chót. Tôi xác nhận điều làm được.">You share the area, data and deadline. I confirm what's feasible.</span></div></div>
       <div class="step"><b>2</b><div><strong data-vi="Đề xuất">Proposal</strong><span data-vi="Phạm vi, tiến độ và chi phí cố định trước khi bắt đầu.">Fixed scope, timeline and price before work starts.</span></div></div>
       <div class="step"><b>3</b><div><strong data-vi="Bàn giao">Delivery</strong><span data-vi="Kết quả, script và tài liệu, kèm buổi hướng dẫn.">Results, scripts and documentation, with a handover session.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALERTS ═══════════════════════════════════════════════════════════════ -->
+<section class="sec" id="alerts">
+  <div class="wrap al-grid">
+    <div class="rv">
+      <span class="kicker" data-vi="Giám sát tự động">Automated monitoring</span>
+      <h2 class="h2" data-vi="Mất tán ở lô nào, <em>điện thoại báo ngay</em>">Canopy lost on a plot? <em>Your phone knows.</em></h2>
+      <p class="lead" data-vi="Vườn cây được vệ tinh theo dõi liên tục. Khi phát hiện mất tán hay mất rừng, cảnh báo kèm vị trí lô gửi thẳng vào Zalo, Telegram hoặc nhóm chat của đội hiện trường.">Your plantation is watched by satellite. When canopy or forest loss shows up, an alert with the plot location goes straight to Zalo, Telegram or your field team's group chat.</p>
+      <ol class="al-steps">
+        <li data-vi="Đăng ký ranh giới các lô cần theo dõi">Register the plots to watch</li>
+        <li data-vi="Vệ tinh quét định kỳ, đối chiếu với kỳ trước">Satellites revisit and compare with the last pass</li>
+        <li data-vi="Phát hiện mất tán, lọc báo động giả">Canopy loss detected, false alarms filtered out</li>
+        <li data-vi="Báo ngay vào Zalo, Telegram, nhóm chat">Instant alert to Zalo, Telegram or a group</li>
+      </ol>
+      <div class="al-chips"><span data-vi="Cảnh báo EUDR">EUDR alerts</span><span data-vi="Lấn chiếm, chặt phá">Encroachment &amp; logging</span><span data-vi="Cháy, gãy đổ">Fire &amp; storm damage</span><span data-vi="Nhật ký cảnh báo theo lô">Alert log per plot</span></div>
+      <a href="mailto:bacngo7877@gmail.com?subject=Forest-loss%20alerts%20for%20my%20plots" class="btn btn-lt" style="margin-top:2rem" data-vi="Đăng ký cảnh báo cho vườn của bạn →">Set Up Alerts for Your Plots →</a>
+    </div>
+    <div class="rv">
+      <div class="phone" aria-label="Example of an alert in a group chat">
+        <div class="ph-top"><span class="ph-av" aria-hidden="true">🛰️</span><div><b data-vi="Nhóm Giám sát vườn cây">Plantation monitoring group</b><span data-vi="Bot cảnh báo · 6 thành viên">Alert bot · 6 members</span></div></div>
+        <div class="ph-body" id="ph-body">
+          <div class="msg"><b data-vi="⚠️ Phát hiện mất tán">⚠️ Canopy loss detected</b>
+            <div class="row"><span data-vi="Lô">Plot</span><strong>DN-0421</strong></div>
+            <div class="row"><span data-vi="Diện tích">Area</span><strong>0,8 ha</strong></div>
+            <div class="row"><span data-vi="Phát hiện">Detected</span><strong>28/11</strong></div>
+            <div class="row"><span data-vi="Độ tin cậy">Confidence</span><strong data-vi="Cao">High</strong></div>
+            <span class="lnk" data-vi="📍 Xem vị trí trên bản đồ">📍 Open location on map</span><small>07:02</small></div>
+          <div class="msg me"><span data-vi="Đội 3 nhận, chiều nay ra kiểm tra.">Team 3 on it, checking this afternoon.</span><small>07:15</small></div>
+          <div class="msg"><b data-vi="✅ Đã xác minh">✅ Verified</b><span data-vi="Ảnh hiện trường đã lưu vào hồ sơ lô DN&#8209;0421.">Field photos saved to plot DN&#8209;0421's record.</span><small>15:40</small></div>
+        </div>
+      </div>
+      <p class="ph-note" data-vi="Ví dụ minh hoạ, số liệu không có thật">Illustrative example, not real data</p>
     </div>
   </div>
 </section>
@@ -684,6 +744,13 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
   /* ── Reveal on scroll ───────────────────────────────────────────────── */
   var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { if (reduced) el.classList.add('in'); else rv.observe(el); });
+
+  /* ── Alerts demo: messages arrive one by one ─────────────────────────── */
+  var msgs = document.querySelectorAll('#ph-body .msg');
+  new IntersectionObserver(function (es, o) {
+    if (!es[0].isIntersecting) return; o.disconnect();
+    msgs.forEach(function (m, i) { setTimeout(function () { m.classList.add('in'); }, reduced ? 0 : 400 + i * 1100); });
+  }, { threshold: 0.4 }).observe(document.getElementById('ph-body'));
 
   /* ── Lead form: posts to a Google Apps Script web app that logs the lead
         and notifies the owner on Telegram and Zalo. Bot tokens live in that
