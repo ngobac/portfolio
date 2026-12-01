@@ -263,6 +263,20 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
 .btn-ol{border:1.5px solid rgba(167,243,208,.35);color:#ecfdf5}
 .btn-ol:hover{border-color:#6ee7b7;color:#6ee7b7}
 .c-note{font-size:.82rem;color:#a7d3bf;text-align:center}
+.lead-form{display:grid;gap:.8rem}
+.lead-form label{display:grid;gap:.35rem;font-size:.82rem;font-weight:600;color:#d1fae5}
+.lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:.95rem;color:#ecfdf5;background:rgba(0,0,0,.22);border:1.5px solid rgba(167,243,208,.28);border-radius:12px;padding:.7rem .85rem;transition:border-color .2s}
+.lead-form select{background-color:#0f3424}
+.lead-form textarea{min-height:96px;resize:vertical}
+.lead-form input::placeholder,.lead-form textarea::placeholder{color:#8fbfaa}
+.lead-form input:focus-visible,.lead-form select:focus-visible,.lead-form textarea:focus-visible{outline:none;border-color:#6ee7b7}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-form .two{display:grid;gap:.8rem}
+@media(min-width:520px){.lead-form .two{grid-template-columns:1fr 1fr}}
+.form-msg{font-size:.88rem;min-height:1.2em;color:#a7f3d0}
+.form-msg.err{color:#fecaca}
+.alt-row{display:flex;gap:.6rem}
+.alt-row .btn{flex:1;padding:.65rem}
 
 footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
@@ -553,12 +567,32 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
     <div class="rv">
       <span class="kicker" data-vi="Liên hệ">Contact</span>
       <h2 class="h2" data-vi="Kể tôi nghe về <em>dự án của bạn</em>">Tell me about <em>your project</em></h2>
-      <p class="lead" data-vi="Gửi vài dòng: khu vực, dữ liệu đang có và hạn chót. Tôi sẽ phản hồi với hướng làm khả thi.">A few lines is enough: the area, the data you have and your deadline. I'll reply with a feasible way forward.</p>
+      <p class="lead" data-vi="Gửi vài dòng: khu vực, dữ liệu đang có và hạn chót. Tôi sẽ phản hồi sớm.">A few lines is enough: the area, the data you have and your deadline. I'll get back to you quickly.</p>
     </div>
     <div class="c-card rv">
-      <a class="btn btn-lt" href="mailto:bacngo7877@gmail.com?subject=Project%20inquiry&amp;body=Area%3A%0AData%20I%20have%3A%0ADeadline%3A%0AWhat%20I%20need%3A%0A" data-vi="✉️ Gửi email">✉️ Email Me</a>
-      <button class="btn btn-ol" type="button" onclick="openChat()" data-vi="💬 Chat trực tiếp">💬 Chat Now</button>
-      <a class="btn btn-ol" href="https://linkedin.com/in/bacngo7877" target="_blank" rel="noopener">LinkedIn</a>
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="two">
+          <label><span data-vi="Tên của bạn">Your name</span><input name="name" autocomplete="name" required maxlength="80" placeholder="Nguyễn Văn A"></label>
+          <label><span data-vi="Email / SĐT / Zalo">Email, phone or Zalo</span><input name="contact" autocomplete="email" required maxlength="120" placeholder="name@company.com"></label>
+        </div>
+        <label><span data-vi="Bạn cần gì?">What do you need?</span>
+          <select name="service">
+            <option value="EUDR" data-vi="Bản đồ tuân thủ EUDR">EUDR compliance mapping</option>
+            <option value="GIS data" data-vi="Chuẩn hoá, tự động hoá dữ liệu GIS">GIS data cleanup &amp; automation</option>
+            <option value="UAV & carbon" data-vi="UAV, sinh khối, carbon">Drone, biomass &amp; carbon</option>
+            <option value="AI tools" data-vi="Công cụ AI">AI tools</option>
+            <option value="Other" data-vi="Khác">Something else</option>
+          </select>
+        </label>
+        <label><span data-vi="Mô tả ngắn: khu vực, dữ liệu, hạn chót">Short note: area, data, deadline</span><textarea name="message" required maxlength="2000" data-vi-ph="Ví dụ: 1.200 lô cao su tiểu điền ở Bình Phước, cần hồ sơ EUDR trước tháng 3…" placeholder="e.g. 1,200 smallholder rubber plots, EUDR dossier needed by March…"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-lt" type="submit" data-vi="Gửi yêu cầu">Send Request</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="alt-row">
+        <button class="btn btn-ol" type="button" onclick="openChat()" data-vi="💬 Chat">💬 Chat</button>
+        <a class="btn btn-ol" href="https://linkedin.com/in/bacngo7877" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
       <p class="c-note" data-vi="bacngo7877@gmail.com · Đồng Nai, Việt Nam (UTC+7)">bacngo7877@gmail.com · Dong Nai, Vietnam (UTC+7)</p>
     </div>
   </div>
@@ -616,6 +650,7 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
   function setLang(lang) {
     vi.forEach(function (el) { el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en; });
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-vi-ph]').forEach(function (el) { if (!el.dataset.enPh) el.dataset.enPh = el.placeholder; el.placeholder = lang === 'vi' ? el.dataset.viPh : el.dataset.enPh; });
     document.querySelectorAll('.mk').forEach(function (m) { m.textContent = lang === 'vi' ? m.dataset.viT : m.dataset.enT; });
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
     try { localStorage.setItem('bn-lang', lang); } catch (e) {}
@@ -649,6 +684,35 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
   /* ── Reveal on scroll ───────────────────────────────────────────────── */
   var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { if (reduced) el.classList.add('in'); else rv.observe(el); });
+
+  /* ── Lead form: posts to a Google Apps Script web app that logs the lead
+        and notifies the owner on Telegram and Zalo. Bot tokens live in that
+        script, never in this page. With no endpoint set, it falls back to email. */
+  var LEAD_ENDPOINT = '';   // paste the Apps Script web app URL (…/exec) here
+  var form = document.getElementById('lead-form'), fmsg = document.getElementById('form-msg');
+  var t0 = Date.now();
+  function isVi() { return document.documentElement.lang === 'vi'; }
+  function say(en, v, err) { fmsg.textContent = isVi() ? v : en; fmsg.classList.toggle('err', !!err); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(form).entries());
+    if (!d.name.trim() || !d.contact.trim() || !d.message.trim()) { say('Please fill in your name, a contact and a short note.', 'Vui lòng nhập tên, cách liên hệ và mô tả ngắn.', true); return; }
+    if (d.website || Date.now() - t0 < 3000) { say('Thanks!', 'Cảm ơn bạn!'); return; }   // bot trap
+    d.lang = document.documentElement.lang; d.page = location.href;
+    var body = 'Name: ' + d.name + '\nContact: ' + d.contact + '\nService: ' + d.service + '\n\n' + d.message;
+    var mail = 'mailto:bacngo7877@gmail.com?subject=' + encodeURIComponent('Project inquiry: ' + d.service) + '&body=' + encodeURIComponent(body);
+    if (!LEAD_ENDPOINT) { location.href = mail; return; }
+    var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    say('Sending…', 'Đang gửi…');
+    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.error || 'failed');
+        form.reset(); say('Thanks! Your request has reached me. I will reply soon.', 'Cảm ơn bạn! Yêu cầu đã tới tôi, tôi sẽ phản hồi sớm.');
+      })
+      .catch(function () { say('Could not send right now. Opening email instead…', 'Chưa gửi được. Đang mở email thay thế…', true); setTimeout(function () { location.href = mail; }, 1200); })
+      .finally(function () { btn.disabled = false; });
+  });
 
   /* ── Footprint map: MapLibre globe, loaded only when the section approaches ── */
   var geoBox = document.getElementById('geo-map'), geoMsg = document.getElementById('geo-msg'), geoTip = document.getElementById('geo-tip');
