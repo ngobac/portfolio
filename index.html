@@ -313,6 +313,37 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
 .mbar .btn{flex:1;padding:.7rem}
 @media(min-width:768px){.mbar{display:none}}
 
+/* ═══ Mobile refinements ═══════════════════════════════════════════════════ */
+.xp-mobile{display:none}
+@media(max-width:767px){
+  body{padding-bottom:84px}
+  .sec{padding:4rem 0}
+  .lang button{padding:.55rem .75rem}
+  .svc .ask{padding:.7rem 0;min-height:44px}
+  .mini .go{display:inline-flex;align-items:center;min-height:44px}
+  .foot nav a{padding:.6rem 0}
+  /* project cards two-up, tighter */
+  .more{grid-template-columns:1fr 1fr;gap:.7rem}
+  .mini{padding:1rem;gap:.4rem}
+  .mini .ico{font-size:1.2rem}
+  .mini h4{font-size:.9rem}
+  .mini p{font-size:.8rem}
+  /* compact "how it works" flows */
+  .flow{padding:1.2rem;gap:.35rem}
+  .node{padding:.5rem .7rem;font-size:.85rem;gap:.6rem}
+  .arrow{height:8px;margin-left:1.1rem}
+  .case{padding:1.5rem 0;gap:1.4rem}
+  .pas div{grid-template-columns:1fr;gap:.15rem}
+  /* map: no clipped labels, no overlapping legend */
+  .mk{font-size:0;padding:.35rem;gap:0}
+  .geo-legend{display:none}
+  /* 3D explorer: open full screen instead of embedding WebGL on a phone */
+  .xp-frame{display:none}
+  .xp-mobile{display:flex;margin-top:2rem;flex-direction:column;align-items:center;gap:1rem;text-align:center;padding:2.2rem 1.4rem;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#e6f4ec,#d3e9dc);border:1px solid var(--line)}
+  .xp-mobile .tree{font-size:3.4rem;line-height:1}
+  .xp-mobile p{font-size:.92rem;color:var(--ink-2);max-width:20rem}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
@@ -542,7 +573,7 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
     <div class="rv">
       <span class="kicker" data-vi="Địa bàn">Where I work</span>
       <h2 class="h2" data-vi="Từ một lô đất ở Việt Nam <em>tới bên mua ở châu Âu</em>">From a plot in Vietnam <em>to a buyer in Europe</em></h2>
-      <p class="lead" data-vi="Bản đồ hành chính Việt Nam 2025 (34 tỉnh thành, 3.321 xã phường sau sáp nhập) dựng từ dữ liệu ranh giới chính thức, kèm nơi các dự án của tôi đi tới. Kéo để xoay địa cầu, giữ Ctrl và cuộn để phóng to.">Vietnam's 2025 administrative map (34 provinces, 3,321 communes after the merger), drawn from official boundary data, with the places my projects reach. Drag to spin the globe; hold Ctrl and scroll to zoom.</p>
+      <p class="lead" data-vi="Bản đồ hành chính Việt Nam 2025 (34 tỉnh thành, 3.321 xã phường sau sáp nhập) dựng từ dữ liệu ranh giới chính thức, kèm nơi các dự án của tôi đi tới. Kéo để xoay địa cầu; phóng to bằng Ctrl + cuộn chuột, hoặc hai ngón tay trên điện thoại.">Vietnam's 2025 administrative map (34 provinces, 3,321 communes after the merger), drawn from official boundary data, with the places my projects reach. Drag to spin the globe; zoom with Ctrl + scroll, or two fingers on a phone.</p>
     </div>
     <div class="geo rv">
       <div class="geo-box">
@@ -579,7 +610,12 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
       <a class="btn btn-sec" href="interactive-explorer.html" target="_blank" rel="noopener" data-vi="Mở toàn màn hình ↗">Open Full Screen ↗</a>
     </div>
     <div class="xp-frame rv">
-      <iframe title="Interactive 3D model of Pinus kesiya" src="interactive-explorer.html?embed=1" loading="lazy" allow="fullscreen"></iframe>
+      <iframe title="Interactive 3D model of Pinus kesiya" data-src="interactive-explorer.html?embed=1" loading="lazy" allow="fullscreen"></iframe>
+    </div>
+    <div class="xp-mobile rv">
+      <span class="tree" aria-hidden="true">🌲</span>
+      <p data-vi="Xoay cây, chạm vào rễ, thân, lá kim hay nón để xem cấu tạo. Mở toàn màn hình để thao tác dễ hơn trên điện thoại.">Rotate the tree and tap a root, the bark, a needle tuft or a cone. Opens full screen for easier touch control.</p>
+      <a class="btn btn-pri" href="interactive-explorer.html" data-vi="Mở mô hình 3D →">Open the 3D Model →</a>
     </div>
   </div>
 </section>
@@ -745,6 +781,10 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
   var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.rv').forEach(function (el) { if (reduced) el.classList.add('in'); else rv.observe(el); });
 
+  /* ── 3D explorer iframe: only loaded where it is shown (tablet and up) ── */
+  var xpFrame = document.querySelector('.xp-frame iframe');
+  if (xpFrame && matchMedia('(min-width: 768px)').matches) xpFrame.src = xpFrame.dataset.src;
+
   /* ── Alerts demo: messages arrive one by one ─────────────────────────── */
   var msgs = document.querySelectorAll('#ph-body .msg');
   new IntersectionObserver(function (es, o) {
@@ -864,7 +904,7 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
       // markers (HTML, so no glyph server is needed)
       var euEl = null;
       [[HOME, 'Dong Nai · home base', '', 'dongnai', 'Đồng Nai · nơi làm việc'], [[106.02, 12.49], 'Kratie · EUDR', '', 'kratie', 'Kratie · EUDR'], [[104.95, 17.45], 'Khammouane · land suitability', '', 'khammouane', 'Khammouane · thích nghi đất'], [EU, 'EU buyers', 'eu', 'world', 'Bên mua EU']].forEach(function (m) {
-        var el = document.createElement('button'); el.type = 'button'; el.className = 'mk ' + m[2]; el.dataset.enT = m[1]; el.dataset.viT = m[4]; el.textContent = document.documentElement.lang === 'vi' ? m[4] : m[1];
+        var el = document.createElement('button'); el.type = 'button'; el.setAttribute('aria-label', m[1]); el.title = m[1]; el.className = 'mk ' + m[2]; el.dataset.enT = m[1]; el.dataset.viT = m[4]; el.textContent = document.documentElement.lang === 'vi' ? m[4] : m[1];
         el.addEventListener('click', function () { go(m[3]); });
         new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat(m[0]).addTo(map);
         if (m[2] === 'eu') euEl = el;
