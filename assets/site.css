@@ -134,3 +134,4 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 .nogl[data-stage="4"] .sky{background:#dfe6d8 url(still/4.webp) 72% 50%/cover}
 .c-note a{display:inline-block;padding:10px 2px}.c-note button{min-height:44px}
 .c-who{margin:28px 0 0;max-width:440px}.c-who img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}.c-who figcaption{margin-top:12px;color:var(--soft);font-size:15px}@media(max-width:1000px){.c-who{display:none}}
+.duo.one{grid-template-columns:1fr}.duo.one img{height:210px}.case-img{display:block;width:100%;height:auto;aspect-ratio:1.08;object-fit:cover;object-position:50% 60%;border-radius:24px}@media(max-width:760px){.duo.one img{height:130px}}@media(max-height:560px) and (min-width:600px){.duo.one img{height:88px}}
