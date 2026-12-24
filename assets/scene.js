@@ -218,7 +218,7 @@ void main(){
   const lc=V(LOT.x,5.4,LOT.z);
   const A=[[0,V(7,12.4,45),V(-7,6.6,-4),40],[1,V(LOT.x+1,39,LOT.z+25),lc.clone(),40],[2,lossP.clone().add(V(4.5,13,15)),lossP.clone(),38],[2.5,lossP.clone().add(V(.5,3,3)),lossP.clone(),44]];
   const B=[[2.5,V(6,84,92),V(0,14,0),44],[3,mobile?V(5,33,60):V(9,33,58),mobile?V(-1,10,-6):V(-3.5,11.5,-6),42],[3.5,V(3,27,34),V(-3,14,-6),42]],
-    M4=[[3.5,V(mx+3,9.5,27),V(mx,1,-6),42],[4,V(mx+.3,2.35,14.6),V(mx+.3,1.45,0),42]];
+    M4=[[3.5,V(mx+3,9.5,31),V(mx,1,-6),42],[4,V(mx+.3,2.7,17.8),V(mx+.3,1.75,0),42]];
   const ca=V(0,0,0),ct=V(0,0,0);
   function pose(K,p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],c=K[i+1],t=clamp((p-a[0])/(c[0]-a[0])),e=t*t*(3-2*t);ca.lerpVectors(a[1],c[1],e);ct.lerpVectors(a[2],c[2],e);return mix(a[3],c[3],e)}
   let W=1,Hh=1;const size=f=>{const w0=canvas.clientWidth,h0=canvas.clientHeight;if(f!==true&&w0===W&&h0===Hh)return;W=w0;Hh=h0;R.setPixelRatio(dpr);R.setSize(W,Hh,false);cam.aspect=W/Hh;uPx.value=dpr*(mobile?1.5:1.55)};size();addEventListener('resize',size);
@@ -230,9 +230,9 @@ void main(){
     go('scan',p>.62?1.15:-.1,.42);go('loss',p>1.55&&st.scan>.8?1:0,.9);go('sweep',p>2.62&&p<3.5?(mobile?4:9):-122,p>=3.5?400:26);
     uMist.value=.10*(1-smooth(.1,.9,p));uScan.value=st.scan;uLoss.value=st.loss;uSweep.value=st.sweep;
     const inWood=p>=2.5&&p<3.5,inMud=p>=3.5,fov=pose(inMud?M4:inWood?B:A,p),tall=W/Hh<.8;
-    cam.position.copy(ca);const dd=ca.distanceTo(ct)*.05;cam.position.x+=st.mx*dd+(p<1?Math.sin(time*.07)*1.1*(1-p):0);cam.position.y-=st.my*dd*.5;
+    if(inMud){const f=tall?1.62:Math.max(1,1.62/(W/Hh));ca.sub(ct).multiplyScalar(f).add(ct)}cam.position.copy(ca);const dd=ca.distanceTo(ct)*.05;cam.position.x+=st.mx*dd+(p<1?Math.sin(time*.07)*1.1*(1-p):0);cam.position.y-=st.my*dd*.5;
     cam.fov=tall?fov*(inMud?1.12:1.22):fov;cam.lookAt(ct);
-    const side=smooth(.25,.9,p),ox=tall?0:-.17*side*W,oy=tall?mix(-.17,.19,side)*Hh:0;cam.setViewOffset(W,Hh,ox,oy,W,Hh);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    const side=smooth(.25,.9,p),ox=tall?0:-.17*side*W,oy=tall?mix(-.17,inMud?.205:.19,side)*Hh:0;cam.setViewOffset(W,Hh,ox,oy,W,Hh);cam.updateProjectionMatrix();cam.updateMatrixWorld();
     let dir=0;if(inMud){dir=mang.tick(time,snap);R.render(mang.scene,cam)}
     else if(!inWood){const sx=clamp(st.scan,0,1),a=smooth(.35,.85,p)*(1-smooth(1.35,1.8,p));sat.visible=a>.01;
       sat.position.set(LOT.x+(sx-.5)*LOT.s*.42-(tall?4.4:1.2),mix(34,18.5,a),LOT.z+(tall?4.6:3.6)+(1-a)*-12);sat.rotation.set(.25,-.45+Math.sin(time*.3)*.06,.12);sat.scale.setScalar(tall?.62:.74);
@@ -241,7 +241,7 @@ void main(){
       curtain.visible=on&&p<3.45;setTri(curtain,V(x+.6,y-1,drone.position.z),V(x,gy(x,-48),-48),V(x,gy(x,34),34));
       const ma=smooth(-2,mobile?4:8,st.sweep)*(1-smooth(3.15,3.35,p));lines.material.opacity=ma*.9;lines.visible=ma>.01;R.render(wood,cam)}
     onFrame({p,veil:.93*(1-smooth(.03,.24,Math.min(Math.abs(p-2.5),Math.abs(p-3.5)))),loss:st.loss*(1-smooth(2.05,2.25,p)),lossAt:p<2.5?proj(lossP):null,
-      marks:inWood?marks.map(t=>({...proj(t.top),h:t.h})):[],tideUp:dir>=0,mud:inMud?{a:smooth(3.8,3.97,p),agb:proj(mang.labels.agb),bgb:proj(mang.labels.bgb),tide:proj(mang.labels.tide)}:null,markA:lines.visible&&inWood?lines.material.opacity:0});
+      marks:inWood?marks.map(t=>({...proj(t.top),h:t.h})):[],tideUp:dir>=0,mud:inMud?{a:smooth(3.8,3.97,p),...Object.fromEntries(Object.entries(mang.labels).map(([k,v])=>[k,proj(v)]))}:null,markA:lines.visible&&inWood?lines.material.opacity:0});
   }
   await pause();R.compile(wood,cam);await pause();R.compile(mang.scene,cam);await pause();
   draw(0,.016,0,{x:0,y:0},true);
