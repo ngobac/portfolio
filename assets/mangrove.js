@@ -3,7 +3,10 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   const S=new T.Scene();S.add(skyMesh());
   const uTide={value:.3},FOG=`vec3 vd=w-cameraPosition;float dist=length(vd);vd/=dist;float f=1.-exp(-pow(dist*.0165,2.));`,
     HAZE=`mix(c,sky(vec3(vd.x,max(vd.y,0.),vd.z)),clamp(f,0.,1.))`;
-  const my=(x,z)=>Math.sin(x*.55+z*.2)*.06+Math.sin(x*1.7-z*.9)*.03-.95*Math.exp(-Math.pow((x-14.5-Math.sin(z*.13)*2.2)/2.1,2))+Math.max(0,-z-14)*.012;
+  const X=2.4,WX=X+(mobile?6.0:7.0),S0=WX+1.5,S1=WX+9.5,ss=t=>(t=Math.min(1,Math.max(0,t)),t*t*(3-2*t)),
+    my=(x,z)=>{const k=ss((x-S0-Math.sin(z*.13)*.9)/(S1-S0));return Math.sin(x*.55+z*.2)*.06+Math.sin(x*1.7-z*.9)*.03-1.6*k+Math.max(0,-z-14)*.012*(1-ss((x-WX+3)/3))};
+  const f1=v=>v.toFixed(3),GND=`float gnd(float x,float z){return sin(x*.55+z*.2)*.06+sin(x*1.7-z*.9)*.03-1.6*smoothstep(${f1(S0)},${f1(S1)},x-sin(z*.13)*.9);}
+    float swell(float x,float z){return smoothstep(${f1(WX+1)},${f1(WX+6)},x)*(.055*sin(x*1.15+z*.10+sin(z*.31)*.8+uTime*.95)+.022*sin(x*2.3-z*.22+uTime*1.5));}`;
   const TOP=`float tide(vec2 p){return uTide+.018*sin(p.x*2.1+uTime*1.1)+.014*sin(p.y*2.7-uTime*.9+p.x);}`;
 
   /* geometry builder: 0 bark, 1 leaves, 2 root below ground */
@@ -61,7 +64,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
       gl_FragColor=vec4(${HAZE},1.);}`});
 
   /* ---- three species on the cut ---- */
-  const r2=rng(31),X=2.4,MX=X-4.35,SX=X-.75,RX=X+2.75,WX=X+(mobile?6.4:7.65),PL=X+(mobile?4.1:4.55),ZB=-19.5,Ht=5.3,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
+  const r2=rng(31),MX=X-4.35,SX=X-.75,RX=X+2.75,PL=X+(mobile?3.95:4.35),Ht=5.3,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
     put=(b,x,z,sp)=>{const g=b.done();g.translate(x,my(x,z),z);const m=new T.Mesh(g,mats[sp]);m.frustumCulled=false;S.add(m)},
     flatMesh=(b,sp)=>{const m=new T.Mesh(b.done(),mats[sp]);m.frustumCulled=false;S.add(m)},
     inst=(geo,list,sp=0)=>{const m=new T.InstancedMesh(geo,wood(true,sp),list.length);m.frustumCulled=false;list.forEach((t,i)=>{D.position.set(t[0],my(t[0],t[1])-.04,t[1]);D.rotation.set(t[4]||0,t[3]||0,t[5]||0);D.scale.setScalar(t[2]);D.updateMatrix();m.setMatrixAt(i,D.matrix)});S.add(m)},
@@ -98,24 +101,23 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     const u=B();l.forEach((p,i)=>{if(i%2===0||!mobile)under(u,RX+p.x,my(RX+p.x,0)+.03,r2,.75+r2()*1.0,.030+r2()*.012)});for(let i=0;i<4;i++)under(u,RX+(r2()-.5)*1.0,my(RX,0),r2,1.5+r2()*.5,.045);flatMesh(u,0)}
 
   // soft wave barrier, running away from the viewer so its section is open: two rows of bamboo driven deep, bundles of branches stacked between them
-  {const G=.60,H=1.85,N=10,mod=(seed,front)=>{const b=B(),r=rng(seed);
+  {const G=.60,H=1.85,N=10,mod=(seed,front,lite)=>{const b=B(),r=rng(seed);
       for(const x of[-G,G]){for(let i=0;i<N;i++){const z=-(i+.5)*2/N+(front&&!i?.10:0),h=H+(r()-.4)*.26,q=(r()-.5)*.05;b.tube(V(x,-.3,z),V(x+q,h,z),.062,.054,8,.1);b.ball(V(x+q,h,z),.052,.1);
           if(front&&!i){b.tube(V(x,-1.25,.09),V(x,-.0,.09),.056,.064,9,2);b.tube(V(x,-1.55,.09),V(x,-1.25,.09),.004,.056,9,2)}}
         for(const y of[.55,1.35]){const o=x*1.17;b.tube(V(o,y,.04),V(o,y+(r()-.5)*.03,-2.04),.042,.040,7,.1);if(front)b.ball(V(o,y,.05),.042,.1)}}
-      for(let row=0;row<4;row++)for(const c of[-1,1]){const cx=c*.262+(row%2?.012:-.012),cy=.21+row*.415,R=.168,n=mobile?8:12;      // tied bundles, seen end on
-        for(let k=0;k<n;k++){const d=R*Math.sqrt((k+.4)/n),a=k*2.4+row,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d,w=.026+r()*.018,z0=front?.02+r()*.12:0,e=(r()-.5)*.07;b.tube(V(x,y,z0),V(x+e,y+(r()-.5)*.05,-2.05),w,w*.8,5,.03);if(front)b.ball(V(x,y,z0),w*1.02,.1)}
-        for(const z of[-.02,-1.3])for(let k=0;k<8;k++){const a=k*.785,a2=a+.785,p=R+.052;b.tube(V(cx+Math.cos(a)*p,cy+Math.sin(a)*p,z),V(cx+Math.cos(a2)*p,cy+Math.sin(a2)*p,z),.017,.017,5,.4)}
+      for(let row=0;row<4;row++)for(const c of[-1,1]){const cx=c*.262+(row%2?.012:-.012),cy=.21+row*.415,R=.168,n=lite?3:mobile?8:12;      // tied bundles, seen end on
+        for(let k=0;k<n;k++){const d=R*Math.sqrt((k+.4)/n),a=k*2.4+row,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d,w=lite?.07:.026+r()*.018,z0=front?.02+r()*.12:0,e=(r()-.5)*.07;b.tube(V(x,y,z0),V(x+e,y+(r()-.5)*.05,-2.05),w,w*.8,5,.03);if(front)b.ball(V(x,y,z0),w*1.02,.1)}
+        if(!lite)for(const z of[-.02,-1.3])for(let k=0;k<8;k++){const a=k*.785,a2=a+.785,p=R+.052;b.tube(V(cx+Math.cos(a)*p,cy+Math.sin(a)*p,z),V(cx+Math.cos(a2)*p,cy+Math.sin(a2)*p,z),.017,.017,5,.4)}
         for(let k=0;k<(mobile?2:5);k++){const z=-r()*1.9,y=cy+(r()-.5)*.2;b.path([V(cx,y,z),V(cx+c*(.3+r()*.16),y+.05+r()*.16,z-.25-r()*.2)],.010,.003,3,0)}}
       for(const z of[-.10,-1.1])b.tube(V(-G*1.32,H-.17,z),V(G*1.32,H-.17,z),.040,.040,7,.1);return b.done()};
-    // U-shaped: open section at the cut, closed at the back, sheltering only the newly planted plot
-    const L=[];for(let z=-2;z>ZB;z-=2)L.push([WX,z,1,0]);for(let x=WX;x>PL-.9;x-=2)L.push([x,ZB-.6,1,Math.PI/2]);for(let z=-3.4;z>ZB;z-=2)L.push([PL-.9,z,1,0]);
-    inst(mod(3,1),[[WX,0,1,0]],1);inst(mod(10,0),L)}
+    // one line on the seaward edge: open section at the cut, running out of sight; the landward side leans on the old forest
+    const L=[[],[]];for(let z=-2;z>-72;z-=2)L[z<-15?1:0].push([WX,z,1,0]);inst(mod(3,1),[[WX,0,1,0]],1);inst(mod(10,0),L[0]);inst(mod(10,0,1),L[1])}
 
   // the plot: young Avicennia in rows, each tied to crossed bamboo stakes
   {const b=B(),r=rng(3);b.path([V(0,-.05,0),V(.015,.4,.01),V(0,.78,0)],.016,.009,5);for(let i=0;i<9;i++)b.card(V((r()-.5)*.20,.48+r()*.42,(r()-.5)*.20),.13,V(r()-.5,.8,r()-.5).normalize(),r);
     for(let i=0;i<3;i++){const a=i*2.09+.5;b.tube(V(Math.cos(a)*.24,-.1,Math.sin(a)*.24),V(-Math.cos(a)*.10,.74,-Math.sin(a)*.10),.017,.014,5,.1)}
     b.tube(V(-.05,.50,0),V(.05,.53,0),.034,.034,6,.4);
-    const L=[],u=B();for(let x=PL+.35;x<WX-.75;x+=.78)for(let z=-.38;z>ZB+.8;z-=1.12){L.push([x+(r()-.5)*.12,z+(z<-1?(r()-.5)*.14:0),.85+r()*.35,r()*6]);if(z===-.38){const xx=L[L.length-1][0],y=my(xx,0);for(let k=0;k<3;k++)anchor(u,V(xx+(k-1)*.03,y-.02,.08),.26+r()*.16,.011);feeder(u,V(xx,y-.06,.08),.10,6)}}
+    const L=[],u=B();for(let x=X+1.35;x<WX-.75;x+=.62)for(let z=-.38;z>-48;z-=1.12){if(z>-4.2&&x<PL+.3)continue;L.push([x+(r()-.5)*.12,z+(z<-1?(r()-.5)*.14:0),.85+r()*.35,r()*6]);if(z===-.38){const xx=L[L.length-1][0],y=my(xx,0);for(let k=0;k<3;k++)anchor(u,V(xx+(k-1)*.03,y-.02,.08),.26+r()*.16,.011);feeder(u,V(xx,y-.06,.08),.10,6)}}
     inst(b.done(),L,1);flatMesh(u,1)}
 
   // plot pole, half-metre bands
@@ -123,8 +125,8 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
 
   /* stand behind, planted rows, pencil roots */
   const far=[1,2].map(s=>{const b=B();tree(b,s*9,5.4,{prop:1,seg:4,side:5,r:.15,limbs:9,limb:3,cards:mobile?8:12,leaf:.50,roots:9,rseg:5,rside:3});return b.done()}),F=[[],[]];
-  for(let i=0,n=mobile?90:210;i<n;i++){const z=-24-Math.pow(r2(),1.3)*52,x=(r2()-.5)*(46-z*1.5);if(Math.abs(x-14.5-Math.sin(z*.13)*2.2)<3.4||x>PL-2&&z>-30||x>WX+1&&z>-52)continue;F[i%2].push([x,z,.8+r2()*.65,r2()*6])}
-  for(const[x,z,s]of[[-5.2,-3.4,1],[-9.5,-6,1.12],[-3.4,-11,1.05],[-12,-13,1.1],[1.6,-9,1],[-1.2,-17,1.1],[4.2,-15,1.05]])F[0].push([x,z,s,x]);
+  for(let i=0,n=mobile?90:210;i<n;i++){const z=-24-Math.pow(r2(),1.3)*52,x=X-1.6-r2()*(24-z*.72);F[i%2].push([x,z,.8+r2()*.65,r2()*6])}
+  for(const[x,z,s]of[[-5.2,-3.4,1],[-9.5,-6,1.12],[-3.4,-11,1.05],[-12,-13,1.1],[1.0,-8.5,1.05],[-1.8,-15,1.1],[1.4,-14,1.1],[.9,-20,1.15]])F[0].push([x,z,s,x]);
   far.forEach((g,i)=>inst(g,F[i]));
 
   /* mud, cut face, water */
@@ -136,23 +138,32 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     vec3 rf=reflect(vd,n);float fr=pow(1.-max(-vd.y,0.),4.);float wet=smoothstep(.62,.40,a);c=mix(c,sky(vec3(rf.x,abs(rf.y),rf.z)),clamp(.12+fr*.75,0.,1.)*wet);
     c*=mix(1.,.72,smoothstep(.07,-.02,w.y-uTide));gl_FragColor=vec4(${HAZE},1.);}`}));mud.frustumCulled=false;S.add(mud);
   const n=mobile?260:520,strip=(top,bot,z)=>{const p=[],ix=[];for(let i=0;i<=n;i++){const x=-60+i*124/n;p.push(x,top(x),z,x,bot(x),z);if(i<n){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);return g};
-  const face=new T.Mesh(strip(x=>my(x,0),()=>-30,0),new T.ShaderMaterial({side:T.DoubleSide,uniforms:base({}),vertexShader:flat.replace('varying vec3 w;','varying vec3 w;varying float d;').replace('w=position;',`w=position;d=(sin(w.x*.55)*.06+sin(w.x*1.7)*.03-.95*exp(-pow((w.x-14.5)/2.1,2.)))-w.y;`),
+  const face=new T.Mesh(strip(x=>my(x,0),()=>-30,0),new T.ShaderMaterial({side:T.DoubleSide,uniforms:base({}),vertexShader:flat.replace('varying vec3 w;','varying vec3 w;varying float d;').replace('w=position;',`w=position;d=gnd(w.x,0.)-w.y;`).replace('void main',`uniform float uTime;${GND}void main`),
     fragmentShader:'varying vec3 w;varying float d;'+GL+`void main(){float a=fbm(w.xy*vec2(1.1,2.6)),b=vn(w.xy*vec2(8.,14.)),gr=vn(w.xy*46.);
       vec3 c=mix(vec3(.40,.315,.235),vec3(.285,.265,.245),smoothstep(.05,.55,d+a*.25));c=mix(c,vec3(.215,.225,.225),smoothstep(.9,2.6,d+a*.5));c=mix(c,vec3(.13,.145,.15),smoothstep(2.6,6.,d));
       c*=.80+.26*a+.16*b+.12*gr;float st=smoothstep(.47,.5,abs(fract((w.y+a*.35)*1.15)-.5));c*=1.-.13*st;
       vec2 sg=w.xy*vec2(5.,7.),si=floor(sg),sf=fract(sg)-.5-(vec2(hash(si+3.),hash(si+9.))-.5)*.6;float sh=step(.93,hash(si))*smoothstep(.13,.08,length(sf*vec2(.75,1.5)))*smoothstep(.3,.8,d);c=mix(c,vec3(.74,.70,.62),sh*.65);
       c+=vec3(.30,.23,.14)*smoothstep(.05,.0,d);gl_FragColor=vec4(c,1.);}`}));face.frustumCulled=false;S.add(face);
-  const wg=new T.PlaneGeometry(190,96,1,1);wg.rotateX(-Math.PI/2);wg.translate(2,0,-48.01);
-  const water=new T.Mesh(wg,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:base({uTide}),vertexShader:'uniform float uTide;varying vec3 w;void main(){w=position;w.y=uTide;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
-    fragmentShader:'varying vec3 w;'+GL+`void main(){${FOG}float s=1./(1.+dist*dist*.006);vec2 q=w.xz*vec2(1.5,3.2)+vec2(uTime*.22,uTime*.3);float h=vn(q)+.5*vn(q*2.7-uTime*.35),hx=vn(q+vec2(.12,0.))+.5*vn((q+vec2(.12,0.))*2.7-uTime*.35),hz=vn(q+vec2(0.,.12))+.5*vn((q+vec2(0.,.12))*2.7-uTime*.35);
-      vec3 n=normalize(vec3((h-hx)*1.1*s,1.,(h-hz)*1.1*s)),rf=reflect(vd,n);float fr=.06+.94*pow(1.-max(dot(-vd,n),0.),4.);vec3 c=mix(vec3(.30,.42,.37),sky(vec3(rf.x,abs(rf.y),rf.z)),clamp(fr,0.,1.));
-      c+=vec3(1.,.85,.55)*pow(max(dot(rf,uSun),0.),90.)*.8;gl_FragColor=vec4(${HAZE},mix(.52,.94,clamp(fr*1.3,0.,1.)));}`}));water.frustumCulled=false;water.renderOrder=2;S.add(water);
-  const wf=new T.Mesh(strip(()=>1,()=>0,.012),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:base({uTide}),vertexShader:'uniform float uTide,uTime;varying vec3 w;varying float t;void main(){w=position;t=uTide+.018*sin(w.x*2.1+uTime*1.1);float g=sin(w.x*.55)*.06+sin(w.x*1.7)*.03-.95*exp(-pow((w.x-14.5)/2.1,2.));w.y=mix(min(g,t),max(t,g-.001),position.y);if(t<g)w.y=g-.01;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+  const wg=new T.PlaneGeometry(300,170,mobile?180:270,mobile?30:50);wg.rotateX(-Math.PI/2);wg.translate(40,0,-85.01);
+  const water=new T.Mesh(wg,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:base({uTide}),vertexShader:'uniform float uTide,uTime;varying vec3 w;'+GND+'void main(){w=position;w.y=uTide+swell(w.x,w.z);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+    fragmentShader:'uniform float uTide;varying vec3 w;'+GL+GND+`void main(){${FOG}float sea=smoothstep(${f1(WX+.6)},${f1(WX+4)},w.x);f=mix(f,1.-exp(-pow(dist*.0066,2.)),sea);float s=1./(1.+dist*dist*.006);vec2 q=w.xz*vec2(1.5,3.2)+vec2(uTime*.22,uTime*.3);float h=vn(q)+.5*vn(q*2.7-uTime*.35),hx=vn(q+vec2(.12,0.))+.5*vn((q+vec2(.12,0.))*2.7-uTime*.35),hz=vn(q+vec2(0.,.12))+.5*vn((q+vec2(0.,.12))*2.7-uTime*.35);
+      float ph=w.x*1.15+w.z*.10+sin(w.z*.31)*.8+uTime*.95,sw=smoothstep(110.,20.,dist)*sea;vec3 n=normalize(vec3((h-hx)*1.1*s-cos(ph)*.17*sw,1.,(h-hz)*1.1*s)),rf=reflect(vd,n);float fr=.06+.94*pow(1.-max(dot(-vd,n),0.),4.);vec3 c=mix(mix(vec3(.30,.42,.37),vec3(.22,.43,.43),sea),sky(vec3(rf.x,abs(rf.y),rf.z))*mix(1.,.86,sea),clamp(fr*mix(1.,.72,sea),0.,1.));
+      c+=vec3(1.,.85,.55)*pow(max(dot(rf,uSun),0.),90.)*.8;
+      float dep=uTide-gnd(w.x,w.z),nz=vn(w.xz*vec2(1.1,2.6)+uTime*.12),crest=pow(.5+.5*sin(ph-.5),7.)*smoothstep(.42,.74,vn(w.xz*vec2(.5,.35)+vec2(uTime*.2,0.)))*sw,lap=smoothstep(.20,.03,dep+.05*sin(ph*2.))*smoothstep(-.04,.02,dep)*sea;
+      float fo=clamp(crest*.55*(.5+nz)+lap*smoothstep(.25,.65,nz)*.8,0.,.85);c=mix(c,vec3(.97,.985,.97),fo);gl_FragColor=vec4(${HAZE},max(mix(mix(.52,.80,sea*smoothstep(.0,.7,dep)),.96,clamp(fr*1.3,0.,1.)),fo));}`}));water.frustumCulled=false;water.renderOrder=2;S.add(water);
+  const wf=new T.Mesh(strip(()=>1,()=>0,.012),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:base({uTide}),vertexShader:'uniform float uTide,uTime;varying vec3 w;varying float t;'+GND+'void main(){w=position;t=uTide+.018*sin(w.x*2.1+uTime*1.1)+swell(w.x,0.);float g=gnd(w.x,0.);w.y=mix(min(g,t),max(t,g-.001),position.y);if(t<g)w.y=g-.01;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
     fragmentShader:'varying vec3 w;varying float t;void main(){float e=smoothstep(.035,.012,t-w.y);gl_FragColor=vec4(mix(vec3(.25,.46,.44),vec3(.90,.97,.93),e),mix(.42,.95,e));}'}));wf.frustumCulled=false;wf.renderOrder=3;S.add(wf);
 
+  /* wind farm on the horizon, rotors turning */
+  const tm=new T.ShaderMaterial({uniforms:base({}),vertexShader:'varying vec3 w,n;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*q;}',
+    fragmentShader:'varying vec3 w,n;'+GL+'void main(){vec3 vd=normalize(w-cameraPosition),c=mix(vec3(.47,.56,.59),vec3(.80,.85,.85),.5+.5*dot(normalize(n),uSun));gl_FragColor=vec4(mix(c,sky(vec3(vd.x,max(vd.y,0.),vd.z)),.14+.28*smoothstep(110.,190.,length(w-cameraPosition))),1.);}'}),rotors=[];
+  {const k=mobile?1.5:1,tw=B(),ro=B();tw.tube(V(0,-1,0),V(0,11,0),.30*k,.17*k,8);tw.tube(V(0,11.1,-.7),V(0,11.1,.45),.24*k,.22*k,8);ro.ball(V(0,0,0),.30*k,0);
+    for(let i=0;i<3;i++){const a=i*2.0944,p=t=>V(Math.sin(a)*t,Math.cos(a)*t,0);ro.tube(p(.2),p(1.5),.12*k,.24*k,5);ro.tube(p(1.5),p(6.2),.24*k,.05*k,5)}
+    const tg=tw.done(),rg=ro.done();[[13,-112],[23,-108],[33.5,-112],[44,-107],[55,-111],[21,-146],[35,-149],[49,-145],[63,-149],[77,-146]].forEach(([x,z],i)=>{const a=new T.Mesh(tg,tm),b=new T.Mesh(rg,tm);a.position.set(x,0,z);b.position.set(x,11.1,z+.6);b.rotation.z=i*1.7;b.userData=[i*1.7,.75+(i*37%10)*.035];a.frustumCulled=b.frustumCulled=false;S.add(a,b);rotors.push(b)})}
+
   /* brackets: biomass above and below ground */
-  const bx=X+(mobile?8.95:9.05),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
+  const bx=X+(mobile?8.95:10.15),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
   seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
-  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X-2.55,0,.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-1.15,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
-    tick(time,still){const a=time*.33-1.2,t=still?-.12:.30+.45*Math.sin(a);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}
+  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X-2.55,0,.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-.75,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
+    tick(time,still){const a=time*.33-1.2,t=still?-.10:.14+.42*Math.sin(a);for(const b of rotors)b.rotation.z=b.userData[0]-(still?0:time*b.userData[1]);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}

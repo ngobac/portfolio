@@ -101,10 +101,10 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
       loadAsset('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css' }),
       loadAsset('script', { src: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js' }),
       fetch('data/visited-provinces.json').then(function (r) { return r.ok ? r.json() : { provinces: [] }; }).catch(function () { return { provinces: [] }; })
-    ]).then(function (res) { buildMap(res[2].provinces || []); })
+    ]).then(function (res) { buildMap(res[2].provinces || [], res[2].places || []); })
       .catch(function () { geoMsg.innerHTML = '<span>Map could not load on this network.</span>'; });
   }
-  function buildMap(visited) {
+  function buildMap(visited, places) {
     if (!window.maplibregl || !maplibregl.supported || (maplibregl.supported && !maplibregl.supported())) { /* v5 has no supported(); fall through */ }
     var map;
     try {
@@ -119,7 +119,7 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
         },
         center: VIEWS.world.center, zoom: VIEWS.world.zoom,
         cooperativeGestures: true, maxPitch: 70,
-        attributionControl: { compact: true, customAttribution: 'Vietnam 2025 administrative boundaries · Natural Earth' }
+        attributionControl: { compact: true, customAttribution: 'Vietnam 2025 administrative boundaries · Natural Earth · GeoNames' }
       });
     } catch (e) { geoMsg.innerHTML = '<span>Your browser cannot display WebGL maps.</span>'; return; }
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -145,7 +145,10 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
         'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#34d399', '#a7e3c5'], 'fill-opacity': 0.75 } });
       map.addLayer({ id: 'dn-line', type: 'line', source: 'dn', minzoom: 7, paint: { 'line-color': '#065f46', 'line-width': 0.7 } });
       map.addLayer({ id: 'arc', type: 'line', source: 'arc', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#e8920c', 'line-width': 2.5, 'line-dasharray': [0, 4, 3] } });
+      map.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: places.map(function (q) { return { type: 'Feature', properties: { name: q[2] }, geometry: { type: 'Point', coordinates: [q[0], q[1]] } }; }) } });
+      map.addLayer({ id: 'places', type: 'circle', source: 'places', minzoom: 3.2, paint: { 'circle-color': '#ffd166', 'circle-stroke-color': '#0b2a1d', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3.5, 2.4, 5, 4, 8, 7], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3.5, 0.8, 6, 1.5], 'circle-pitch-alignment': 'viewport' } });
       if (visited.length > 1) document.getElementById('lg-visited').hidden = false;
+      if (places.length) document.getElementById('lg-places').hidden = false;
 
       // animated dashes along the supply-chain arc
       if (!reduced) {
@@ -169,10 +172,12 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
       var hov = { vn: null, dn: null };
       function setHover(src, id) { if (hov[src] !== null) map.setFeatureState({ source: src, id: hov[src] }, { hover: false }); hov[src] = id; if (id !== null) map.setFeatureState({ source: src, id: id }, { hover: true }); }
       map.on('mousemove', function (e) {
-        var f = map.queryRenderedFeatures(e.point, { layers: ['dn-fill', 'vn-fill'] })[0];
+        var near = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], town = map.queryRenderedFeatures(near, { layers: ['places'] })[0];
+        var f = town || map.queryRenderedFeatures(e.point, { layers: ['dn-fill', 'vn-fill'] })[0];
         if (!f) { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; map.getCanvas().style.cursor = ''; return; }
         var p = f.properties;
-        if (f.layer.id === 'dn-fill') { setHover('vn', null); setHover('dn', f.id); geoTip.innerHTML = p.ten_xa + '<small>' + p.loai + ' · Đồng Nai</small>'; }
+        if (town) { setHover('vn', null); setHover('dn', null); geoTip.innerHTML = p.name + '<small>' + (document.documentElement.lang === 'vi' ? 'đã đi' : 'travelled') + '</small>'; }
+        else if (f.layer.id === 'dn-fill') { setHover('vn', null); setHover('dn', f.id); geoTip.innerHTML = p.ten_xa + '<small>' + p.loai + ' · Đồng Nai</small>'; }
         else { setHover('dn', null); setHover('vn', f.id); geoTip.innerHTML = p.ten_tinh + '<small>' + p.loai + (visited.indexOf(p.ma_tinh) >= 0 ? (document.documentElement.lang === 'vi' ? ' · đã đi' : ' · travelled') : '') + '</small>'; }
         geoTip.style.transform = 'translate(' + (e.point.x + 14) + 'px,' + (e.point.y + 12) + 'px)'; geoTip.style.opacity = 1;
       });
