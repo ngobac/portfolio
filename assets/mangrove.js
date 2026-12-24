@@ -86,7 +86,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
 
   // 2. Sonneratia caseolaris: open crown with hanging twigs, stout conical breathing roots, tall and widely spaced, on thick deep cables
   {const b=B(),l=tree(b,23,6.4,{...big,prop:0,r:.19,flare:1.9,lean:.15,limbs:Math.round(19*q),cards:mobile?28:54,leaf:mobile?.29:.25,lo:.32,hi:.86,spread:.37,up:[.42,.9],droop:.11,hang:1,tape:1.3});
-    const r=rng(4);l.tips.forEach((p,i)=>{if(i%2)b.ball(V(p.x+(r()-.5)*.2,p.y+.02,p.z+.22),.085,.3);else if(i%4===0)b.ball(V(p.x+(r()-.5)*.2,p.y+.05,p.z+.24),.07,.4)});put(b,SX,-.5,2);
+    const r=rng(4);l.tips.forEach((p,i)=>{if(i%2)b.ball(V(p.x+(r()-.5)*.2,p.y+.02,p.z+.22),.085,.3);else if(i%4===0){const f=V(p.x+(r()-.5)*.2,p.y+.05,p.z+.24);b.ball(f,.03,.3);for(let j=0;j<16;j++){const a=j*2.4,e=.35+j%4*.22;b.tube(f,f.clone().add(V(Math.cos(a)*Math.sin(e)*.13,Math.cos(e)*.13,Math.sin(a)*Math.sin(e)*.13)),.005,.004,3,.4)}}});put(b,SX,-.5,2);
     const u=B(),cone=(x,y,h,w)=>{const g=my(x,0),e=(r2()-.5)*.10;u.path([V(x,y,.08),V(x,g+.01,.04)],w*.8,w,7,2);u.path([V(x,g-.05,-.10),V(x+e*.35,g+h*.45,-.10),V(x+e*.8,g+h*.85,-.10),V(x+e,g+h,-.10)],w*1.08,w*.16,9,0)};
     for(const[d,l]of[[-1,1.85],[1,2.0]]){const f=cable(u,SX+d*.14,d,l,.46,.105);for(let t=.22,i=0;t<1;t+=(.30+r2()*.10)/l,i++){const p=f(t);cone(p.x,p.y,.42+r2()*.36,.040+r2()*.012);feeder(u,V(p.x,p.y+.22,.09),.085,7);if(i%2)feeder(u,V(p.x,p.y+.36,.09),.07,5)}
       for(const t of[.30,.58,.86])anchor(u,f(t),1.0+r2()*.6,.042)}
@@ -136,4 +136,4 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
   return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X+2.2,0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
-    tick(time,still){const a=time*.33-1.2,t=still?.10:.36+.40*Math.sin(a);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}
+    tick(time,still){const a=time*.33-1.2,t=still?-.12:.30+.45*Math.sin(a);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}

@@ -47,7 +47,7 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
   }
   document.querySelectorAll('[data-svc]').forEach(function (a) { a.addEventListener('click', function () { form.elements.service.value = a.dataset.svc; }); });
   form.addEventListener('input', function (e) { if (e.target.value.trim()) e.target.removeAttribute('aria-invalid'); });
-  document.addEventListener('langchange', function () { if (fmsg.classList.contains('err')) say('', ''); });
+  addEventListener('langchange', function () { if (fmsg.classList.contains('err')) say('', ''); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = Object.fromEntries(new FormData(form).entries()), bad = null;
@@ -131,6 +131,9 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
       map.addSource('arc', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: greatCircle(HOME, EU, 96) } } });
       map.addLayer({ id: 'world-fill', type: 'fill', source: 'world', paint: { 'fill-color': '#f6f3e7' } });
       map.addLayer({ id: 'world-line', type: 'line', source: 'world', paint: { 'line-color': '#cbc3b1', 'line-width': 0.6 } });
+      // the world outline is coarser than the province data: cover the gaps along Vietnam's land border
+      map.addSource('seam', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: {"type":"MultiLineString","coordinates":[[[104.33,10.49],[105.2,10.89],[106.25,10.96],[105.81,11.57],[107.49,12.34],[107.61,13.54],[107.38,14.2]],[[107.38,14.2],[107.56,15.2],[107.31,15.91],[106.56,16.6],[105.93,17.49],[105.09,18.67],[103.9,19.27],[104.18,19.62],[104.82,19.89],[104.44,20.76],[103.2,20.77],[102.75,21.68],[102.17,22.46]],[[102.17,22.46],[102.71,22.71],[103.5,22.7],[104.48,22.82],[105.33,23.35],[105.81,22.98],[106.73,22.79],[106.57,22.22],[107.04,21.81],[108.05,21.55]]]} } });
+      map.addLayer({ id: 'seam', type: 'line', source: 'seam', layout: { 'line-join': 'round' }, paint: { 'line-color': '#f6f3e7', 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 3, 6, 8, 192] } });
       var isVisited = ['in', ['get', 'ma_tinh'], ['literal', visited]];
       map.addLayer({ id: 'vn-fill', type: 'fill', source: 'vn', paint: {
         'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#86d9b0', ['==', ['get', 'ma_tinh'], '75'], '#0b7a50', isVisited, '#6ccf9e', '#bfe6cf'],
