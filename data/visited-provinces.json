@@ -1,4 +1,19 @@
 {
   "about": "Province codes (ma_tinh, 2025) highlighted as 'travelled' on the home page map. Province level only: no coordinates or routes are published.",
-  "provinces": ["75"]
+  "provinces": [
+    "01",
+    "46",
+    "48",
+    "52",
+    "56",
+    "68",
+    "75",
+    "79",
+    "80",
+    "82",
+    "86",
+    "91",
+    "92",
+    "96"
+  ]
 }

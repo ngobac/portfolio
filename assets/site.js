@@ -173,7 +173,7 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
         if (!f) { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; map.getCanvas().style.cursor = ''; return; }
         var p = f.properties;
         if (f.layer.id === 'dn-fill') { setHover('vn', null); setHover('dn', f.id); geoTip.innerHTML = p.ten_xa + '<small>' + p.loai + ' · Đồng Nai</small>'; }
-        else { setHover('dn', null); setHover('vn', f.id); geoTip.innerHTML = p.ten_tinh + '<small>' + p.loai + (visited.indexOf(p.ma_tinh) >= 0 ? ' · đã đi' : '') + '</small>'; }
+        else { setHover('dn', null); setHover('vn', f.id); geoTip.innerHTML = p.ten_tinh + '<small>' + p.loai + (visited.indexOf(p.ma_tinh) >= 0 ? (document.documentElement.lang === 'vi' ? ' · đã đi' : ' · travelled') : '') + '</small>'; }
         geoTip.style.transform = 'translate(' + (e.point.x + 14) + 'px,' + (e.point.y + 12) + 'px)'; geoTip.style.opacity = 1;
       });
       map.on('mouseout', function () { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; });

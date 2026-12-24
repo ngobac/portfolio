@@ -61,7 +61,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
       gl_FragColor=vec4(${HAZE},1.);}`});
 
   /* ---- three species on the cut ---- */
-  const r2=rng(31),X=2.4,MX=X-4.15,SX=X-.35,RX=X+6.2,WX=X+2.85,LEAN=.20,Ht=5.7,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
+  const r2=rng(31),X=2.4,MX=X-4.35,SX=X-.75,RX=X+2.75,WX=X+(mobile?6.4:7.65),PL=X+(mobile?4.1:4.55),ZB=-19.5,Ht=5.3,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
     put=(b,x,z,sp)=>{const g=b.done();g.translate(x,my(x,z),z);const m=new T.Mesh(g,mats[sp]);m.frustumCulled=false;S.add(m)},
     flatMesh=(b,sp)=>{const m=new T.Mesh(b.done(),mats[sp]);m.frustumCulled=false;S.add(m)},
     inst=(geo,list,sp=0)=>{const m=new T.InstancedMesh(geo,wood(true,sp),list.length);m.frustumCulled=false;list.forEach((t,i)=>{D.position.set(t[0],my(t[0],t[1])-.04,t[1]);D.rotation.set(t[4]||0,t[3]||0,t[5]||0);D.scale.setScalar(t[2]);D.updateMatrix();m.setMatrixAt(i,D.matrix)});S.add(m)},
@@ -77,7 +77,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
 
   // 1. Avicennia alba, the seaward pioneer: forked low, slender pencil roots in dense lines above shallow cable roots
   {const b=B(),o={...big,prop:0,flare:1.7,limb:5,hang:0,limbs:Math.round(17*q),cards:mobile?30:58,leaf:mobile?.27:.235,lo:.30,spread:.37,up:[.5,1]};
-    tree(b,5,4.7,{...o,r:.135,lean:-.55,tape:1.3});tree(b,11,4.1,{...o,r:.10,lean:.95,flare:0,limbs:Math.round(12*q)});put(b,MX,-.42,1);
+    tree(b,5,4.5,{...o,r:.13,lean:-.55,tape:1.3});tree(b,11,3.9,{...o,r:.10,lean:.95,flare:0,limbs:Math.round(12*q)});put(b,MX,-.42,1);
     const u=B(),pencil=(x,y,h)=>{u.path([V(x,y,.08),V(x+(r2()-.5)*.02,my(x,0)+.01,.05)],.013,.012,5,2);u.path([V(x,my(x,0)-.03,-.05),V(x+(r2()-.5)*.03,my(x,0)+h,-.05)],.0135,.005,6,0)};
     for(const[d,l]of[[-1,2.5],[1,2.15]]){const f=cable(u,MX+d*.10,d,l,.24,.062);for(let t=.10;t<1;t+=(.095+r2()*.05)/l){const p=f(t);pencil(p.x,p.y,.13+r2()*.17);if(r2()<.8)feeder(u,V(p.x,p.y+.10,.08),.055,5)}
       for(const t of[.22,.42,.62,.84])anchor(u,f(t+r2()*.06),.62+r2()*.45,.024)}
@@ -85,7 +85,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     const pb=B();pb.path([V(0,-.03,0),V(.008,.13,0),V(0,.25,0)],.0135,.005,5);const L=[];for(let i=0;i<13;i++){const a=Math.PI+.10+i/12*(Math.PI-.2),l=2.0+r2()*1.1;for(let t=.35;t<l;t+=.11+r2()*.05){const x=MX+Math.cos(a+Math.sin(t*2+i)*.06)*t+(r2()-.5)*.05,z=-.42+Math.sin(a)*t+(r2()-.5)*.05;if(z<-.1)L.push([x,z,.55+r2()*.75,0])}}inst(pb.done(),L,1)}
 
   // 2. Sonneratia caseolaris: open crown with hanging twigs, stout conical breathing roots, tall and widely spaced, on thick deep cables
-  {const b=B(),l=tree(b,23,6.4,{...big,prop:0,r:.19,flare:1.9,lean:.15,limbs:Math.round(19*q),cards:mobile?28:54,leaf:mobile?.29:.25,lo:.32,hi:.86,spread:.37,up:[.42,.9],droop:.11,hang:1,tape:1.3});
+  {const b=B(),l=tree(b,23,6.0,{...big,prop:0,r:.19,flare:1.9,lean:.15,limbs:Math.round(19*q),cards:mobile?28:54,leaf:mobile?.29:.25,lo:.32,hi:.86,spread:.37,up:[.42,.9],droop:.11,hang:1,tape:1.3});
     const r=rng(4);l.tips.forEach((p,i)=>{if(i%2)b.ball(V(p.x+(r()-.5)*.2,p.y+.02,p.z+.22),.085,.3);else if(i%4===0){const f=V(p.x+(r()-.5)*.2,p.y+.05,p.z+.24);b.ball(f,.03,.3);for(let j=0;j<16;j++){const a=j*2.4,e=.35+j%4*.22;b.tube(f,f.clone().add(V(Math.cos(a)*Math.sin(e)*.13,Math.cos(e)*.13,Math.sin(a)*Math.sin(e)*.13)),.005,.004,3,.48)}}});put(b,SX,-.5,2);
     const u=B(),cone=(x,y,h,w)=>{const g=my(x,0),e=(r2()-.5)*.10;u.path([V(x,y,.08),V(x,g+.01,.04)],w*.8,w,7,2);u.path([V(x,g-.05,-.10),V(x+e*.35,g+h*.45,-.10),V(x+e*.8,g+h*.85,-.10),V(x+e,g+h,-.10)],w*1.08,w*.16,9,0)};
     for(const[d,l]of[[-1,1.85],[1,2.0]]){const f=cable(u,SX+d*.14,d,l,.46,.105);for(let t=.22,i=0;t<1;t+=(.30+r2()*.10)/l,i++){const p=f(t);cone(p.x,p.y,.42+r2()*.36,.040+r2()*.012);feeder(u,V(p.x,p.y+.22,.09),.085,7);if(i%2)feeder(u,V(p.x,p.y+.36,.09),.07,5)}
@@ -107,19 +107,25 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
         for(const z of[-.02,-1.3])for(let k=0;k<8;k++){const a=k*.785,a2=a+.785,p=R+.052;b.tube(V(cx+Math.cos(a)*p,cy+Math.sin(a)*p,z),V(cx+Math.cos(a2)*p,cy+Math.sin(a2)*p,z),.017,.017,5,.4)}
         for(let k=0;k<(mobile?2:5);k++){const z=-r()*1.9,y=cy+(r()-.5)*.2;b.path([V(cx,y,z),V(cx+c*(.3+r()*.16),y+.05+r()*.16,z-.25-r()*.2)],.010,.003,3,0)}}
       for(const z of[-.10,-1.1])b.tube(V(-G*1.32,H-.17,z),V(G*1.32,H-.17,z),.040,.040,7,.1);return b.done()};
-    const run=Math.atan(LEAN),L=[];for(let i=1;i<(mobile?9:13);i++)L.push([WX+LEAN*Math.cos(run)*2*i,-2*Math.cos(run)*i,1,-run]);
-    inst(mod(3,1),[[WX,0,1,-run]],1);inst(mod(10,0),L)}
+    // U-shaped: open section at the cut, closed at the back, sheltering only the newly planted plot
+    const L=[];for(let z=-2;z>ZB;z-=2)L.push([WX,z,1,0]);for(let x=WX;x>PL-.9;x-=2)L.push([x,ZB-.6,1,Math.PI/2]);for(let z=-3.4;z>ZB;z-=2)L.push([PL-.9,z,1,0]);
+    inst(mod(3,1),[[WX,0,1,0]],1);inst(mod(10,0),L)}
+
+  // the plot: young Avicennia in rows, each tied to crossed bamboo stakes
+  {const b=B(),r=rng(3);b.path([V(0,-.05,0),V(.015,.4,.01),V(0,.78,0)],.016,.009,5);for(let i=0;i<9;i++)b.card(V((r()-.5)*.20,.48+r()*.42,(r()-.5)*.20),.13,V(r()-.5,.8,r()-.5).normalize(),r);
+    for(let i=0;i<3;i++){const a=i*2.09+.5;b.tube(V(Math.cos(a)*.24,-.1,Math.sin(a)*.24),V(-Math.cos(a)*.10,.74,-Math.sin(a)*.10),.017,.014,5,.1)}
+    b.tube(V(-.05,.50,0),V(.05,.53,0),.034,.034,6,.4);
+    const L=[],u=B();for(let x=PL+.35;x<WX-.75;x+=.78)for(let z=-.38;z>ZB+.8;z-=1.12){L.push([x+(r()-.5)*.12,z+(z<-1?(r()-.5)*.14:0),.85+r()*.35,r()*6]);if(z===-.38){const xx=L[L.length-1][0],y=my(xx,0);for(let k=0;k<3;k++)anchor(u,V(xx+(k-1)*.03,y-.02,.08),.26+r()*.16,.011);feeder(u,V(xx,y-.06,.08),.10,6)}}
+    inst(b.done(),L,1);flatMesh(u,1)}
 
   // plot pole, half-metre bands
-  {const b=B();for(let i=0;i<5;i++)b.tube(V(0,i*.4-.1,0),V(0,i*.4+.3,0),.026,.026,8,i%2?.2:.48);put(b,X-2.05,-.6,0)}
+  {const b=B();for(let i=0;i<5;i++)b.tube(V(0,i*.4-.1,0),V(0,i*.4+.3,0),.026,.026,8,i%2?.2:.48);put(b,X-2.55,-.6,0)}
 
   /* stand behind, planted rows, pencil roots */
   const far=[1,2].map(s=>{const b=B();tree(b,s*9,5.4,{prop:1,seg:4,side:5,r:.15,limbs:9,limb:3,cards:mobile?8:12,leaf:.50,roots:9,rseg:5,rside:3});return b.done()}),F=[[],[]];
-  for(let i=0,n=mobile?90:210;i<n;i++){const z=-24-Math.pow(r2(),1.3)*52,x=(r2()-.5)*(46-z*1.5);if(Math.abs(x-14.5-Math.sin(z*.13)*2.2)<3.4)continue;F[i%2].push([x,z,.8+r2()*.65,r2()*6])}
-  for(const[x,z,s]of[[-5.2,-3.4,1],[-9.5,-6,1.12],[-3.4,-11,1.05],[-12,-13,1.1],[17,-6,1.05],[20,-11,1.15],[7,-19,1],[12.5,-9,1]])F[0].push([x,z,s,x]);
+  for(let i=0,n=mobile?90:210;i<n;i++){const z=-24-Math.pow(r2(),1.3)*52,x=(r2()-.5)*(46-z*1.5);if(Math.abs(x-14.5-Math.sin(z*.13)*2.2)<3.4||x>PL-2&&z>-30||x>WX+1&&z>-52)continue;F[i%2].push([x,z,.8+r2()*.65,r2()*6])}
+  for(const[x,z,s]of[[-5.2,-3.4,1],[-9.5,-6,1.12],[-3.4,-11,1.05],[-12,-13,1.1],[1.6,-9,1],[-1.2,-17,1.1],[4.2,-15,1.05]])F[0].push([x,z,s,x]);
   far.forEach((g,i)=>inst(g,F[i]));
-  const sb=B(),r5=rng(3);sb.path([V(0,-.05,0),V(.02,.45,.01),V(0,.82,0)],.017,.010,5);for(let i=0;i<5;i++)sb.card(V((r5()-.5)*.16,.66+r5()*.3,(r5()-.5)*.16),.17,V(r5()-.5,.8,r5()-.5).normalize(),r5);
-  const rows=[];for(let a=0;a<(mobile?13:22);a++)for(let b=0;b<(mobile?9:13);b++){const x=-6.5+a*1.15+(r2()-.5)*.18,z=-3.6-b*1.55+(r2()-.5)*.18;if(Math.hypot(x-MX,z+.4)<3.2||Math.hypot(x-SX,z+.5)<3.1||Math.hypot(x-RX,z+1.35)<2.7||z>-3.4||x>WX+LEAN*-z-1.2||my(x,z)<-.3||x<-3&&z<-8)continue;rows.push([x,z,.75+r2()*.55,r2()*6])}inst(sb.done(),rows);
 
   /* mud, cut face, water */
   const mg=new T.PlaneGeometry(190,96,mobile?150:300,mobile?70:130);mg.rotateX(-Math.PI/2);mg.translate(2,0,-48);{const p=mg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,my(p.getX(i),p.getZ(i)))}
@@ -145,8 +151,8 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     fragmentShader:'varying vec3 w;varying float t;void main(){float e=smoothstep(.035,.012,t-w.y);gl_FragColor=vec4(mix(vec3(.25,.46,.44),vec3(.90,.97,.93),e),mix(.42,.95,e));}'}));wf.frustumCulled=false;wf.renderOrder=3;S.add(wf);
 
   /* brackets: biomass above and below ground */
-  const bx=X+(mobile?8.1:8.4),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
+  const bx=X+(mobile?8.95:9.05),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
   seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
-  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X-1.95,0,.3),wall:V(WX,2.15,.1),sp4:V(WX,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
+  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X-2.55,0,.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-1.15,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
     tick(time,still){const a=time*.33-1.2,t=still?-.12:.30+.45*Math.sin(a);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}

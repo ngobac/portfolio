@@ -154,3 +154,4 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 .plant .plant-r{margin-top:14px}
 @media(min-width:761px){.mk[data-k=wall]{display:none}}@media(max-width:760px){.sp-w{display:none!important}}
 @media(max-height:760px) and (min-width:761px){.sp i{display:none}.sp b{font-size:15px}.sp span{font-size:12px}}
+.sp u{text-decoration:none}
