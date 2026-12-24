@@ -152,3 +152,5 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 .alt-row{display:grid!important;grid-template-columns:repeat(3,1fr)}.alt-row .btn,.mbar .btn{padding-inline:8px}.mbar .btn-pri{flex:1.6}
 @media(max-width:760px){.plant .nums{grid-template-columns:1fr 1fr;gap:22px 16px}.plant-r{font-size:17px}}
 .plant .plant-r{margin-top:14px}
+@media(min-width:761px){.mk[data-k=wall]{display:none}}@media(max-width:760px){.sp-w{display:none!important}}
+@media(max-height:760px) and (min-width:761px){.sp i{display:none}.sp b{font-size:15px}.sp span{font-size:12px}}

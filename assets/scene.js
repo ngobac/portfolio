@@ -218,7 +218,7 @@ void main(){
   const lc=V(LOT.x,5.4,LOT.z);
   const A=[[0,V(7,12.4,45),V(-7,6.6,-4),40],[1,V(LOT.x+1,39,LOT.z+25),lc.clone(),40],[2,lossP.clone().add(V(4.5,13,15)),lossP.clone(),38],[2.5,lossP.clone().add(V(.5,3,3)),lossP.clone(),44]];
   const B=[[2.5,V(6,84,92),V(0,14,0),44],[3,mobile?V(5,33,60):V(9,33,58),mobile?V(-1,10,-6):V(-3.5,11.5,-6),42],[3.5,V(3,27,34),V(-3,14,-6),42]],
-    M4=[[3.5,V(mx+3,9.5,31),V(mx,1,-6),42],[4,V(mx+.3,2.7,17.8),V(mx+.3,1.75,0),42]];
+    M4=[[3.5,V(mx+3,9.5,31),V(mx,1,-6),42],[4,V(mx+.8,2.9,19.2),V(mx+.8,1.75,0),42]];
   const ca=V(0,0,0),ct=V(0,0,0);
   function pose(K,p){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],c=K[i+1],t=clamp((p-a[0])/(c[0]-a[0])),e=t*t*(3-2*t);ca.lerpVectors(a[1],c[1],e);ct.lerpVectors(a[2],c[2],e);return mix(a[3],c[3],e)}
   let W=1,Hh=1;const size=f=>{const w0=canvas.clientWidth,h0=canvas.clientHeight;if(f!==true&&w0===W&&h0===Hh)return;W=w0;Hh=h0;R.setPixelRatio(dpr);R.setSize(W,Hh,false);cam.aspect=W/Hh;uPx.value=dpr*(mobile?1.5:1.55)};size();addEventListener('resize',size);
