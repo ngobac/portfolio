@@ -7,7 +7,7 @@
 <meta name="description" content="Ngo Van Bac, GIS and remote sensing specialist (MSc Forestry). EUDR deforestation-risk mapping, UAV biomass and carbon, GIS automation and AI tools for agriculture and forestry.">
 <link rel="canonical" href="https://ngobac.github.io/portfolio/">
 <meta name="author" content="Ngo Van Bac">
-<meta name="theme-color" content="#f6faf7">
+<meta name="theme-color" content="#f3f1e6">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ngobac.github.io/portfolio/">
 <meta property="og:title" content="Bac Ngo | GIS, Remote Sensing &amp; AI for Forestry and EUDR">
@@ -34,443 +34,128 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="images/profile.webp">
 
-<style>
-/* ═══ Tokens ═══════════════════════════════════════════════════════════════ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f6faf7; --bg-2:#eef5f0; --card:#ffffff; --ink:#0d1f16; --ink-2:#3f5248; --ink-3:#5d7066;
-  --line:#dde8e1; --line-2:#c9d9cf;
-  --brand:#047857; --brand-2:#059669; --brand-soft:#e3f4ec; --brand-ink:#064e3b;
-  --forest:#0b2a1d; --forest-2:#123828;
-  --radius:18px; --shadow:0 1px 2px rgba(13,31,22,.04),0 8px 24px -12px rgba(13,31,22,.12);
-  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --max:1200px;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px;border-radius:6px}
-::selection{background:#bbf0d6}
-section[id]{scroll-margin-top:76px}
-h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.15}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
-@media(min-width:768px){.wrap{padding:0 2rem}}
-.sec{padding:5.5rem 0}
-@media(min-width:1024px){.sec{padding:7rem 0}}
-.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;margin-top:.6rem}
-.h2 em,.h1 em{font-style:italic;color:var(--brand)}
-.lead{font-size:1.07rem;color:var(--ink-2);max-width:44rem;margin-top:1rem}
-.skip{position:absolute;left:1rem;top:-60px;z-index:200;background:var(--brand);color:#fff;font-weight:600;padding:.6rem 1rem;border-radius:10px;transition:top .2s}
-.skip:focus{top:1rem}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.85rem 1.4rem;border-radius:999px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
-.btn:active{transform:translateY(1px)}
-.btn-pri{background:var(--brand);color:#fff;box-shadow:0 8px 20px -10px rgba(4,120,87,.7)}
-.btn-pri:hover{background:var(--brand-ink)}
-.btn-sec{border:1.5px solid var(--line-2);color:var(--ink);background:var(--card)}
-.btn-sec:hover{border-color:var(--brand-2);color:var(--brand)}
-.btn-sm{padding:.55rem 1rem;font-size:.85rem}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-
-/* ═══ Header ═══════════════════════════════════════════════════════════════ */
-.hdr{position:sticky;top:0;z-index:90;transition:background-color .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
-.hdr.stuck{background:rgba(246,250,247,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.hdr-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--forest);display:grid;place-items:center;color:#34d399;font-size:1rem}
-.menu{display:none;align-items:center;gap:1.6rem}
-@media(min-width:960px){.menu{display:flex}}
-.menu a{font-size:.92rem;font-weight:500;color:var(--ink-2);transition:color .2s}
-.menu a:hover,.menu a.here{color:var(--brand)}
-.hdr-side{display:flex;align-items:center;gap:.6rem}
-.lang{display:flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--card)}
-.lang button{font-size:.75rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;color:var(--ink-3);transition:background-color .2s,color .2s}
-.lang button[aria-pressed="true"]{background:var(--forest);color:#fff}
-.hdr .btn-pri{display:none}
-@media(min-width:640px){.hdr .btn-pri{display:inline-flex}}
-.burger{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;background:var(--card)}
-@media(min-width:960px){.burger{display:none}}
-.drawer{position:fixed;inset:68px 0 auto 0;z-index:89;background:var(--card);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.25rem;box-shadow:var(--shadow);display:grid}
-.drawer[hidden]{display:none}
-.drawer a{padding:.9rem 0;border-bottom:1px solid var(--line);font-weight:600}
-.drawer a:last-child{border:0}
-
-/* ═══ Hero ═════════════════════════════════════════════════════════════════ */
-.hero{position:relative;overflow:hidden;padding:3.5rem 0 4.5rem;margin-top:-68px;padding-top:calc(68px + 3.5rem)}
-@media(min-width:1024px){.hero{padding-top:calc(68px + 5rem);padding-bottom:6rem}}
-#contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.hero-grid{position:relative;z-index:1;display:grid;gap:3rem;align-items:center}
-@media(min-width:1024px){.hero-grid{grid-template-columns:1.25fr .9fr;gap:4rem}}
-.avail{display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);border:1px solid #c4e8d6;padding:.4rem .85rem;border-radius:999px}
-.dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-.h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:1.2rem 0 1.3rem}
-.hero-sub{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--ink-2);max-width:37rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.5rem;margin-top:2.5rem;max-width:38rem}
-@media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
-.fact b{display:block;font-size:1.45rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.fact span{display:block;font-size:.78rem;color:var(--ink-3);line-height:1.4;margin-top:.15rem}
-.portrait{position:relative;max-width:420px;margin:0 auto;width:100%}
-.portrait-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--bg-2);box-shadow:0 30px 60px -30px rgba(11,42,29,.45);border:6px solid #fff}
-.portrait-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.portrait-card{position:absolute;left:-1rem;right:-1rem;bottom:-1.4rem;margin:0 auto;max-width:330px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;box-shadow:var(--shadow)}
-.portrait-card b{display:block;font-size:.98rem}
-.portrait-card span{font-size:.8rem;color:var(--ink-3)}
-.chip-f{position:absolute;display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
-.chip-f.c1{top:8%;left:-6%}.chip-f.c2{top:38%;right:-8%;animation-delay:1.2s}.chip-f.c3{top:66%;left:-9%;animation-delay:2.4s}
-@media(max-width:480px){.chip-f.c1{left:0}.chip-f.c2{right:0}.chip-f.c3{left:0}}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-/* ═══ Tools strip ══════════════════════════════════════════════════════════ */
-.tools{padding:2.2rem 0;border-block:1px solid var(--line);background:var(--card)}
-.tools-in{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
-.tools-in p{font-size:.8rem;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-right:.6rem}
-.tools-in span{font-size:.9rem;font-weight:600;color:var(--ink-2)}
-.tools-in i{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
-
-/* ═══ Services ═════════════════════════════════════════════════════════════ */
-.svc-grid{display:grid;gap:1.25rem;margin-top:3rem}
-@media(min-width:760px){.svc-grid{grid-template-columns:1fr 1fr}}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow);transition:border-color .2s,transform .2s,box-shadow .2s}
-.svc:hover{border-color:#a7dcc3;transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(4,120,87,.35)}
-.svc-top{display:flex;align-items:center;gap:.9rem}
-.svc-ico{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.4rem;flex-shrink:0}
-.svc h3{font-size:1.22rem;font-weight:700}
-.svc .for{font-size:.82rem;color:var(--brand-ink);font-weight:600}
-.svc p{color:var(--ink-2);font-size:.95rem}
-.svc ul{list-style:none;display:grid;gap:.45rem}
-.svc li{display:flex;gap:.6rem;font-size:.9rem;color:var(--ink-2)}
-.svc li::before{content:"✓";color:var(--brand-2);font-weight:800;flex-shrink:0}
-.svc .ask{margin-top:auto;align-self:flex-start;font-weight:600;font-size:.9rem;color:var(--brand);display:inline-flex;gap:.35rem;align-items:center}
-.svc .ask:hover{text-decoration:underline;text-underline-offset:3px}
-.steps{display:grid;gap:1rem;margin-top:1.5rem}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg-2);border-radius:14px;padding:1.1rem 1.2rem}
-.step b{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
-.step strong{display:block;font-size:.95rem}
-.step span{font-size:.86rem;color:var(--ink-2)}
-
-/* ═══ Alerts ══════════════════════════════════════════════════════════════ */
-#alerts{background:var(--forest);color:#ecfdf5;overflow:hidden;position:relative}
-#alerts .kicker{color:#6ee7b7}#alerts .h2 em{color:#6ee7b7}#alerts .lead{color:#c6e9d8}
-.al-grid{display:grid;gap:3rem;align-items:center}
-@media(min-width:960px){.al-grid{grid-template-columns:1.1fr .9fr;gap:4rem}}
-.al-steps{list-style:none;display:grid;gap:.7rem;margin-top:2rem;counter-reset:s}
-.al-steps li{display:flex;gap:.9rem;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(167,243,208,.18);border-radius:14px;padding:.85rem 1rem;font-size:.95rem}
-.al-steps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:#34d399;color:#05261a;font-weight:800;font-size:.85rem;display:grid;place-items:center;flex-shrink:0}
-.al-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.al-chips span{font-size:.8rem;font-weight:600;color:#a7f3d0;border:1px solid rgba(167,243,208,.3);padding:.3rem .75rem;border-radius:999px}
-.phone{max-width:360px;margin:0 auto;background:#0a1f15;border:8px solid #1c3a2b;border-radius:36px;padding:1rem .8rem 1.2rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.ph-top{display:flex;align-items:center;gap:.6rem;padding:.3rem .4rem .8rem;border-bottom:1px solid rgba(255,255,255,.08)}
-.ph-av{width:36px;height:36px;border-radius:50%;background:#0068ff;display:grid;place-items:center;font-size:1rem}
-.ph-top b{display:block;font-size:.9rem}.ph-top span{font-size:.72rem;color:#8fbfaa}
-.ph-body{display:grid;gap:.6rem;padding:.9rem .2rem 0}
-.msg{background:#fff;color:#0d1f16;border-radius:4px 16px 16px 16px;padding:.75rem .85rem;font-size:.84rem;line-height:1.5;max-width:92%;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
-.msg.in{opacity:1;transform:none}
-.msg b{display:block;color:#b45309;margin-bottom:.2rem}
-.msg .row{display:flex;justify-content:space-between;gap:.6rem;font-size:.8rem;color:#3f5248}
-.msg .lnk{display:inline-block;margin-top:.45rem;color:#0068ff;font-weight:600;font-size:.8rem}
-.msg.me{justify-self:end;background:#d9f2e6;border-radius:16px 4px 16px 16px}
-.msg small{display:block;font-size:.68rem;color:#6b7d73;margin-top:.3rem;text-align:right}
-.ph-note{text-align:center;font-size:.72rem;color:#8fbfaa;margin-top:.9rem}
-
-/* ═══ Case studies ═════════════════════════════════════════════════════════ */
-#work{background:var(--card);border-block:1px solid var(--line)}
-.case{display:grid;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
-.case:first-of-type{border-top:0}
-@media(min-width:960px){.case{grid-template-columns:1fr 1fr;gap:3.5rem}.case.flip .case-vis{order:2}}
-.case-vis{border-radius:var(--radius);overflow:hidden;background:var(--forest);position:relative}
-.case-vis img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.flow{padding:2rem;display:grid;gap:.6rem;color:#d1fae5;height:100%;align-content:center;background:radial-gradient(120% 90% at 0% 0%,#1d5a3f 0%,var(--forest) 60%)}
-.flow-t{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6ee7b7;margin-bottom:.4rem}
-.node{display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.06);border:1px solid rgba(110,231,183,.22);border-radius:12px;padding:.7rem .9rem;font-size:.9rem}
-.node em{font-style:normal;font-size:.75rem;color:#a7f3d0;margin-left:auto;font-family:var(--mono)}
-.arrow{width:2px;height:14px;background:rgba(110,231,183,.45);margin-left:1.3rem}
-.case-n{font-size:.8rem;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase}
-.case h3{font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:800;margin:.5rem 0 1.2rem}
-.pas{display:grid;gap:.9rem}
-.pas div{display:grid;grid-template-columns:92px 1fr;gap:.8rem}
-.pas dt{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding-top:.15rem}
-.pas dd{color:var(--ink-2);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
-.tag{font-size:.75rem;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);padding:.25rem .65rem;border-radius:999px}
-.more-h{font-size:1.25rem;font-weight:800;margin:3.5rem 0 1.2rem}
-.more{display:grid;gap:1rem}
-@media(min-width:640px){.more{grid-template-columns:1fr 1fr}}
-@media(min-width:1024px){.more{grid-template-columns:repeat(4,1fr)}}
-.mini{border:1px solid var(--line);border-radius:16px;padding:1.3rem;background:var(--bg);display:flex;flex-direction:column;gap:.55rem;transition:border-color .2s,background-color .2s}
-.mini:hover{border-color:#a7dcc3;background:#fff}
-.mini .ico{font-size:1.4rem}
-.mini h4{font-size:1rem;font-weight:700;line-height:1.3}
-.mini p{font-size:.86rem;color:var(--ink-2);flex:1}
-.mini .tags{margin-top:.3rem}
-.mini .go{font-size:.85rem;font-weight:600;color:var(--brand);margin-top:.2rem}
-.mini .go:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* ═══ Footprint map ══════════════════════════════════════════════════════════ */
-.geo{display:grid;gap:1.25rem;margin-top:2.5rem}
-@media(min-width:1024px){.geo{grid-template-columns:1fr 300px}}
-.geo-box{position:relative;height:620px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#e8f2ec 55%,#dbe9e1 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
-@media(max-width:640px){.geo-box{height:480px}}
-#geo-map{position:absolute;inset:0}
-.geo-msg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.6rem;text-align:center;padding:1.5rem;color:var(--ink-2);font-size:.92rem}
-.geo-msg[hidden]{display:none}
-.geo-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(13,31,22,.9);color:#fff;font-size:.8rem;font-weight:600;padding:.35rem .65rem;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
-.geo-tip small{display:block;font-weight:400;opacity:.75}
-.geo-legend{position:absolute;left:.9rem;bottom:.9rem;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font-size:.75rem;color:var(--ink-2);display:grid;gap:.3rem}
-.geo-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4rem;vertical-align:-2px}
-.geo-side{display:grid;gap:.6rem;align-content:start}
-.geo-side button{display:flex;gap:.75rem;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;transition:border-color .2s,background-color .2s,box-shadow .2s}
-.geo-side button:hover{border-color:#a7dcc3}
-.geo-side button[aria-pressed="true"]{border-color:var(--brand-2);background:var(--brand-soft);box-shadow:var(--shadow)}
-.geo-side .e{font-size:1.25rem;line-height:1.2}
-.geo-side b{display:block;font-size:.92rem}
-.geo-side span{display:block;font-size:.8rem;color:var(--ink-2);line-height:1.45}
-.mk{display:flex;align-items:center;gap:.4rem;font:600 .72rem/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line-2);padding:.3rem .55rem .3rem .35rem;border-radius:999px;box-shadow:0 4px 12px -4px rgba(13,31,22,.3);white-space:nowrap;cursor:pointer}
-.mk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px rgba(5,150,105,.25)}
-.mk.eu::before{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
-.maplibregl-ctrl-attrib{font-size:10px!important}
-
-/* ═══ Explorer ═════════════════════════════════════════════════════════════ */
-.xp-head{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:space-between}
-.xp-frame{margin-top:2.5rem;height:700px;border-radius:22px}
-@media(max-width:1023px){.xp-frame{height:1120px}}
-.xp-frame iframe{width:100%;height:100%;border:0;display:block}
-
-/* ═══ Gallery ══════════════════════════════════════════════════════════════ */
-.gal{display:grid;gap:.9rem;margin-top:3rem;grid-template-columns:repeat(2,1fr)}
-@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}.gal figure:nth-child(6){grid-column:span 2}}
-.gal figure{position:relative;border-radius:16px;overflow:hidden;background:var(--bg-2);aspect-ratio:4/3}
-@media(min-width:900px){.gal figure{aspect-ratio:auto}}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .9rem .8rem;background:linear-gradient(transparent,rgba(5,20,13,.82));color:#fff}
-.gal figcaption b{display:block;font-size:.9rem}
-.gal figcaption span{font-size:.78rem;opacity:.85}
-
-/* ═══ About ════════════════════════════════════════════════════════════════ */
-.about{display:grid;gap:3rem}
-@media(min-width:960px){.about{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
-.about p{color:var(--ink-2);margin-top:1rem}
-.about p strong{color:var(--ink)}
-.tl{list-style:none;display:grid;gap:0;border-left:2px solid var(--line-2);margin-left:.5rem}
-.tl li{position:relative;padding:0 0 1.6rem 1.5rem}
-.tl li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brand-2)}
-.tl b{display:block;font-size:1rem}
-.tl span{display:block;font-size:.9rem;color:var(--ink-2)}
-.ai-note{margin-top:1.5rem;background:var(--brand-soft);border:1px solid #c4e8d6;border-radius:16px;padding:1.2rem 1.3rem;font-size:.93rem;color:var(--brand-ink)}
-
-/* ═══ Contact ══════════════════════════════════════════════════════════════ */
-#contact{background:var(--forest);color:#ecfdf5;position:relative;overflow:hidden}
-#contact::before{content:"";position:absolute;inset:-40% -10% auto auto;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.18),transparent 65%)}
-.contact{position:relative;display:grid;gap:2.5rem;align-items:center}
-@media(min-width:960px){.contact{grid-template-columns:1.2fr .8fr}}
-#contact .kicker{color:#6ee7b7}
-#contact .h2 em{color:#6ee7b7}
-#contact .lead{color:#c6e9d8}
-.c-card{background:rgba(255,255,255,.06);border:1px solid rgba(167,243,208,.2);border-radius:var(--radius);padding:1.6rem;display:grid;gap:.75rem}
-.c-card .btn{width:100%}
-.btn-lt{background:#34d399;color:#05261a}
-.btn-lt:hover{background:#6ee7b7}
-.btn-ol{border:1.5px solid rgba(167,243,208,.35);color:#ecfdf5}
-.btn-ol:hover{border-color:#6ee7b7;color:#6ee7b7}
-.c-note{font-size:.82rem;color:#a7d3bf;text-align:center}
-.lead-form{display:grid;gap:.8rem}
-.lead-form label{display:grid;gap:.35rem;font-size:.82rem;font-weight:600;color:#d1fae5}
-.lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:.95rem;color:#ecfdf5;background:rgba(0,0,0,.22);border:1.5px solid rgba(167,243,208,.28);border-radius:12px;padding:.7rem .85rem;transition:border-color .2s}
-.lead-form select{background-color:#0f3424}
-.lead-form textarea{min-height:96px;resize:vertical}
-.lead-form input::placeholder,.lead-form textarea::placeholder{color:#8fbfaa}
-.lead-form input:focus-visible,.lead-form select:focus-visible,.lead-form textarea:focus-visible{outline:none;border-color:#6ee7b7}
-.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.lead-form .two{display:grid;gap:.8rem}
-@media(min-width:520px){.lead-form .two{grid-template-columns:1fr 1fr}}
-.form-msg{font-size:.88rem;min-height:1.2em;color:#a7f3d0}
-.form-msg.err{color:#fecaca}
-.alt-row{display:flex;gap:.6rem}
-.alt-row .btn{flex:1;padding:.65rem}
-
-footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
-.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
-.foot nav{display:flex;flex-wrap:wrap;gap:1.2rem}
-.foot a:hover{color:#6ee7b7}
-
-/* mobile action bar */
-.mbar{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:80;display:flex;gap:.5rem;padding:.5rem;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -12px rgba(11,42,29,.35);transform:translateY(140%);transition:transform .35s}
-.mbar.show{transform:none}
-.mbar .btn{flex:1;padding:.7rem}
-@media(min-width:768px){.mbar{display:none}}
-
-/* ═══ Mobile refinements ═══════════════════════════════════════════════════ */
-.xp-mobile{display:none}
-@media(max-width:767px){
-  body{padding-bottom:84px}
-  .sec{padding:4rem 0}
-  .lang button{padding:.55rem .75rem}
-  .svc .ask{padding:.7rem 0;min-height:44px}
-  .mini .go{display:inline-flex;align-items:center;min-height:44px}
-  .foot nav a{padding:.6rem 0}
-  /* project cards two-up, tighter */
-  .more{grid-template-columns:1fr 1fr;gap:.7rem}
-  .mini{padding:1rem;gap:.4rem}
-  .mini .ico{font-size:1.2rem}
-  .mini h4{font-size:.9rem}
-  .mini p{font-size:.8rem}
-  /* compact "how it works" flows */
-  .flow{padding:1.2rem;gap:.35rem}
-  .node{padding:.5rem .7rem;font-size:.85rem;gap:.6rem}
-  .arrow{height:8px;margin-left:1.1rem}
-  .case{padding:1.5rem 0;gap:1.4rem}
-  .pas div{grid-template-columns:1fr;gap:.15rem}
-  /* map: no clipped labels, no overlapping legend */
-  .mk{font-size:0;padding:.35rem;gap:0}
-  .geo-legend{display:none}
-  /* 3D explorer: open full screen instead of embedding WebGL on a phone */
-  .xp-frame{display:none}
-  .xp-mobile{display:flex;margin-top:2rem;flex-direction:column;align-items:center;gap:1rem;text-align:center;padding:2.2rem 1.4rem;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#e6f4ec,#d3e9dc);border:1px solid var(--line)}
-  .xp-mobile .tree{font-size:3.4rem;line-height:1}
-  .xp-mobile p{font-size:.92rem;color:var(--ink-2);max-width:20rem}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-}
-</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#services" data-vi="Đến nội dung chính">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-sat" viewBox="0 0 24 24"><path d="M9 9l6 6M7.5 10.5l3-3 6 6-3 3zM3 8l5-5 3 3-5 5zM13 18l5-5 3 3-5 5zM5 15a5 5 0 0 0 4 4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+<symbol id="i-uav" viewBox="0 0 24 24"><path d="M9 10h6v4H9zM9 10L6 7M15 10l3-3M9 14l-3 3M15 14l3 3"/><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6M12 3l5 6h-3l4 6H6l4-6H7zM8 21h8"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1.5M15 13v1.5M2 13v2M22 13v2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-mount" viewBox="0 0 24 24"><path d="M2 20l7-13 4 7 3-5 6 11zM7 11l2 2 2-2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5-3 7 0s4 3 6 0 4-3 7 0M2 16c3-3 5-3 7 0s4 3 6 0 4-3 7 0"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/></symbol>
+<symbol id="i-change" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 5l7-1 9 2-1 13-8 1-7-2zM11 4l0 16M4 12l15 1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
 
-<!-- ═══ HEADER ══════════════════════════════════════════════════════════════ -->
 <header class="hdr" id="hdr">
-  <div class="wrap hdr-in">
-    <a href="#top" class="logo" aria-label="Bac Ngo, home"><span class="logo-mark" aria-hidden="true">▲</span>Bac Ngo</a>
-    <nav class="menu" aria-label="Main">
-      <a href="#services" data-vi="Dịch vụ">Services</a>
-      <a href="#alerts" data-vi="Cảnh báo">Alerts</a>
-      <a href="#work" data-vi="Dự án">Work</a>
-      <a href="#footprint" data-vi="Bản đồ">Map</a>
-      <a href="#explorer" data-vi="Cây 3D">3D Tree</a>
-      <a href="#about" data-vi="Giới thiệu">About</a>
-    </nav>
-    <div class="hdr-side">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      </div>
-      <a href="#contact" class="btn btn-pri btn-sm" data-vi="Liên hệ">Start a Project</a>
-      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
-    </div>
-  </div>
+  <a class="logo" href="#hero" aria-label="Ngô Văn Bắc"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b2a1d"/><path d="M5 23l7-10 4 5 4-7 7 12z" fill="#8fd6ac"/><circle cx="23" cy="9" r="2.6" fill="#ffd98f"/></svg><span>Ngô Văn Bắc</span></a>
+  <nav class="menu" aria-label="Main"><a href="#services" data-vi="Dịch vụ">Services</a><a href="#work" data-vi="Dự án">Work</a><a href="#footprint" data-vi="Bản đồ">Map</a><a href="#explorer" data-vi="Cây 3D">3D tree</a><a href="#about" data-vi="Giới thiệu">About</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="vi" aria-pressed="false">VI</button><button type="button" data-set-lang="en" aria-pressed="true">EN</button></div>
+  <a class="btn" href="#contact" data-vi="Liên hệ">Contact</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<div class="drawer" id="drawer" hidden>
-  <a href="#services" data-vi="Dịch vụ">Services</a>
-  <a href="#work" data-vi="Dự án">Work</a>
-  <a href="#footprint" data-vi="Bản đồ">Map</a>
-  <a href="#explorer" data-vi="Cây 3D">3D Tree</a>
-  <a href="#about" data-vi="Giới thiệu">About</a>
-  <a href="#contact" data-vi="Liên hệ">Contact</a>
-</div>
+<nav class="drawer" id="drawer" aria-label="Mobile" hidden><a href="#services" data-vi="Dịch vụ">Services</a><a href="#work" data-vi="Dự án">Work</a><a href="#footprint" data-vi="Bản đồ">Map</a><a href="#explorer" data-vi="Cây 3D">3D tree</a><a href="#about" data-vi="Giới thiệu">About</a><a href="#contact" data-vi="Liên hệ">Contact</a></nav>
 
-<main id="top">
-<!-- ═══ HERO ════════════════════════════════════════════════════════════════ -->
-<section class="hero">
-  <canvas id="contours" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="avail"><span class="dot" aria-hidden="true"></span><span data-vi="Đang nhận dự án tư vấn &amp; freelance">Available for consulting &amp; freelance projects</span></span>
-      <h1 class="h1" data-vi="Biến dữ liệu rừng và vườn cây thành <em>quyết định</em>.">Plantation and forest data, turned into <em>decisions</em>.</h1>
-      <p class="hero-sub" data-vi="Tôi là Ngô Văn Bắc, chuyên viên GIS &amp; Viễn thám, Thạc sĩ Lâm học. Tôi giúp doanh nghiệp cao su, nhà xuất khẩu và dự án lâm nghiệp lập bản đồ tuân thủ EUDR, ước tính sinh khối và carbon bằng UAV, chuẩn hoá dữ liệu GIS và xây công cụ AI dùng được ngay.">I'm Bac Ngo, a GIS &amp; remote sensing specialist with an MSc in Forestry. I help plantations, exporters and forestry projects with EUDR compliance mapping, drone-based biomass and carbon estimates, clean GIS data and AI tools teams actually use.</p>
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-pri" data-vi="Trao đổi về dự án →">Discuss Your Project →</a>
-        <a href="#work" class="btn btn-sec" data-vi="Xem dự án tiêu biểu">See Case Studies</a>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>5+</b><span data-vi="năm GIS &amp; lâm nghiệp">years in GIS &amp; forestry</span></div>
-        <div class="fact"><b data-vi="ThS">MSc</b><span data-vi="Lâm học, ĐH Nông Lâm TP.HCM">Forestry, Nong Lam University</span></div>
-        <div class="fact"><b>3</b><span data-vi="quốc gia: Việt Nam, Campuchia, Lào">countries: Vietnam, Cambodia, Laos</span></div>
-        <div class="fact"><b>EUDR</b><span data-vi="chuỗi cung ứng cao su">rubber supply chains</span></div>
-      </div>
-    </div>
-    <div class="portrait rv">
-      <div class="portrait-img"><img src="images/profile.jpg" alt="Ngo Van Bac demonstrating a survey drone at a training session" width="800" height="1000" fetchpriority="high"></div>
-      <span class="chip-f c1">🛰️ <span data-vi="Viễn thám">Remote sensing</span></span>
-      <span class="chip-f c2">🤖 <span data-vi="AI agent">AI agents</span></span>
-      <span class="chip-f c3">🌿 EUDR &amp; carbon</span>
-      <div class="portrait-card"><b>Ngô Văn Bắc</b><span data-vi="Chuyên viên GIS &amp; Viễn thám · Donaruco">GIS &amp; Remote Sensing Specialist · Donaruco</span></div>
-    </div>
-  </div>
-</section>
+<main>
+<section class="stage" id="hero"><div class="pin">
+ <div class="intro"><h1 data-vi="Từ quỹ đạo xuống tới từng gốc cây">From orbit down to every single tree</h1>
+ <p data-vi="Bản đồ EUDR, cảnh báo mất tán và đo sinh khối bằng vệ tinh, drone cho doanh nghiệp cao su, nhà xuất khẩu và dự án lâm nghiệp.">EUDR plot maps, canopy-loss alerts and drone biomass surveys for rubber companies, exporters and forestry projects.</p>
+ <div class="cta"><a class="btn" href="#contact" data-vi="Trao đổi dự án">Discuss a project</a><a class="btn alt" href="#eudr" data-vi="Xem tôi làm gì">See the work</a></div>
+ <ul class="facts"><li data-vi="<b>5+</b> năm GIS &amp; lâm nghiệp"><b>5+</b> years in GIS and forestry</li><li data-vi="<b>ThS</b> Lâm học"><b>MSc</b> Forestry</li><li data-vi="<b>Việt Nam</b>, Campuchia, Lào"><b>Vietnam</b>, Cambodia, Laos</li></ul></div>
+ <figure class="who"><img src="images/profile.webp" width="600" height="750" fetchpriority="high" alt="Ngô Văn Bắc cầm drone trong một buổi hướng dẫn"><figcaption><b>Ngô Văn Bắc</b><span data-vi="Chuyên viên GIS &amp; Viễn thám, Donaruco">GIS &amp; Remote Sensing Specialist, Donaruco</span></figcaption></figure>
+</div></section>
 
-<!-- ═══ DOMAINS ═══════════════════════════════════════════════════════════ -->
-<div class="tools">
-  <div class="wrap tools-in">
-    <p data-vi="Lĩnh vực">Fields I work in</p>
-    <span data-vi="Cao su">Rubber</span><i></i><span data-vi="Lâm nghiệp">Forestry</span><i></i><span data-vi="Rừng ngập mặn">Mangroves</span><i></i><span data-vi="Carbon &amp; khí nhà kính">Carbon &amp; GHG</span><i></i><span>EUDR</span><i></i><span data-vi="Chứng chỉ rừng">Forest certification</span><i></i><span data-vi="Chuyển đổi số">Digital transformation</span>
-  </div>
-</div>
+<section class="stage" id="eudr"><div class="pin"><div class="panel"><h2 data-vi="Kiểm từng lô, đủ bằng chứng cho bên mua EU">Every plot checked, with evidence for your EU buyer</h2>
+ <p data-vi="Từng lô được đối chiếu với mốc 31/12/2020, đóng gói để bên mua thẩm định được.">Each plot is checked against the 31 December 2020 cutoff and packaged so your buyer can verify it.</p>
+ <ul><li><svg><use href="#i-ok"/></svg><span data-vi="Đại điền và tiểu điền">Large estates and smallholders</span></li><li><svg><use href="#i-ok"/></svg><span data-vi="Cao su trên đất nông nghiệp, đất lâm nghiệp">Rubber on farmland and forest land</span></li><li><svg><use href="#i-ok"/></svg><span data-vi="Ranh giới lô chuẩn và hồ sơ thẩm định">Clean plot boundaries and a due-diligence dossier</span></li></ul>
+ <a class="go" href="#contact" data-vi="Hỏi về bản đồ EUDR">Ask about EUDR maps</a><small class="note" data-vi="Hình dựng minh hoạ, số liệu không có thật">Illustrative rendering, not real data</small></div></div></section>
 
-<!-- ═══ SERVICES ════════════════════════════════════════════════════════════ -->
+<section class="stage" id="alerts"><div class="pin"><div class="panel"><h2 data-vi="Mất tán ở lô nào, điện thoại báo ngay">Canopy lost on a plot? You get the alert</h2>
+ <p data-vi="Vườn cây được vệ tinh theo dõi. Cảnh báo kèm vị trí lô gửi thẳng vào Zalo, Telegram hoặc nhóm chat của đội hiện trường.">Your plantation is watched by satellite. Alerts with the plot location go to Zalo, Telegram or your field team's group.</p>
+ <div class="inmsg"></div>
+ <a class="go" href="#contact" data-vi="Đăng ký cảnh báo cho vườn của bạn">Set up alerts for your plots</a></div></div></section>
+
+<section class="stage" id="biomass"><div class="pin"><div class="panel"><h2 data-vi="Một chuyến&nbsp;bay, đo từng cây trong cả lô">One flight, every tree in the block measured</h2>
+ <p data-vi="Dữ liệu drone phủ toàn khu vực, ô mẫu thực địa dùng để hiệu chỉnh. Bạn nhận chiều cao, sinh khối và carbon theo từng lô.">Drone data covers the whole area; field plots calibrate it. You get height, biomass and carbon for every plot.</p>
+ <ul><li><svg><use href="#i-ok"/></svg><span data-vi="Ảnh trực giao và mô hình chiều cao tán">Orthomosaic and canopy height model</span></li><li><svg><use href="#i-ok"/></svg><span data-vi="Sinh khối, carbon theo lô">Biomass and carbon per plot</span></li></ul>
+ <a class="go" href="#contact" data-vi="Hỏi về bay khảo sát">Ask about a survey flight</a><small class="note" data-vi="Hình dựng minh hoạ, số liệu không có thật">Illustrative rendering, not real data</small></div></div></section>
+
+<section class="stage" id="ground"><div class="pin"><div class="panel"><h2 data-vi="Và tôi từng lội bùn để có dữ liệu đúng">I have waded through mud to get the data right</h2>
+ <p data-vi="3 năm trong các dự án rừng ngập mặn: canh con nước thuỷ triều để vào ô mẫu, đo sinh khối cả trên lẫn dưới mặt đất.">Three years on mangrove projects: timing the tide to reach the plots, measuring biomass both above and below ground.</p>
+ <div class="duo"><img src="images/mangrove.webp" width="960" height="955" alt="Ngô Văn Bắc đứng giữa bãi trồng rừng ngập mặn, quần áo dính bùn" loading="lazy"><img src="images/field-work.webp" width="1400" height="932" alt="Lội bùn kéo thước đo trong rừng ngập mặn" loading="lazy"></div>
+ <a class="go" href="#work" data-vi="Xem các dự án">See the projects</a></div></div></section>
+
+<div class="body" id="body">
 <section class="sec" id="services">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker" data-vi="Dịch vụ">Services</span>
       <h2 class="h2" data-vi="Tôi có thể <em>giúp gì</em> cho bạn">What I can <em>do for you</em></h2>
       <p class="lead" data-vi="Làm việc theo dự án, phạm vi và chi phí chốt trước. Trao đổi bằng tiếng Việt hoặc tiếng Anh, làm việc từ xa được.">Project-based work with scope and price agreed upfront. Vietnamese or English, remote-friendly.</p>
     </div>
     <div class="svc-grid">
       <article class="svc rv" id="svc-eudr">
-        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🌍</span><div><h3 data-vi="Bản đồ tuân thủ EUDR">EUDR compliance mapping</h3><div class="for" data-vi="Cho: doanh nghiệp cao su, cà phê, gỗ xuất khẩu sang EU">For rubber, coffee and timber exporters to the EU</div></div></div>
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3 data-vi="Bản đồ tuân thủ EUDR">EUDR compliance mapping</h3><div class="for" data-vi="Cho: doanh nghiệp cao su, cà phê, gỗ xuất khẩu sang EU">For rubber, coffee and timber exporters to the EU</div></div></div>
         <p data-vi="Kiểm tra từng lô theo mốc 31/12/2020, đóng gói bằng chứng để bên mua thẩm định được.">Plot-by-plot checks against the 31 December 2020 cutoff, packaged so your buyer can verify them.</p>
-        <div class="tags" style="margin-top:0"><span class="tag" data-vi="Đại điền">Large estates</span><span class="tag" data-vi="Tiểu điền">Smallholders</span><span class="tag" data-vi="Cao su trên đất nông nghiệp">Rubber on farmland</span><span class="tag" data-vi="Cao su trên đất lâm nghiệp">Rubber on forest land</span></div>
+        <div class="tags"><span class="tag" data-vi="Đại điền">Large estates</span><span class="tag" data-vi="Tiểu điền">Smallholders</span><span class="tag" data-vi="Cao su trên đất nông nghiệp">Rubber on farmland</span><span class="tag" data-vi="Cao su trên đất lâm nghiệp">Rubber on forest land</span></div>
         <ul>
           <li data-vi="Ranh giới lô GeoJSON đã kiểm lỗi">Validated GeoJSON plot boundaries</li>
           <li data-vi="Link bằng chứng Global Forest Watch cho mỗi lô">Global Forest Watch evidence link per plot</li>
           <li data-vi="Báo cáo rủi ro và hồ sơ thẩm định">Risk summary and due-diligence dossier</li>
         </ul>
-        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=EUDR%20compliance%20mapping" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=EUDR%20compliance%20mapping" data-vi="Hỏi về dịch vụ này">Ask about this</a>
       </article>
       <article class="svc rv" id="svc-gis">
-        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🗂️</span><div><h3 data-vi="Chuẩn hoá &amp; tự động hoá dữ liệu GIS">GIS data cleanup &amp; automation</h3><div class="for" data-vi="Cho: công ty có hàng nghìn lô với dữ liệu lộn xộn">For companies with thousands of messy plot records</div></div></div>
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3 data-vi="Chuẩn hoá &amp; tự động hoá dữ liệu GIS">GIS data cleanup &amp; automation</h3><div class="for" data-vi="Cho: công ty có hàng nghìn lô với dữ liệu lộn xộn">For companies with thousands of messy plot records</div></div></div>
         <p data-vi="Sửa topology, hệ toạ độ, thuộc tính; rồi viết script để dữ liệu luôn sạch.">Fix topology, coordinate systems and attributes, then script the repeat work so it stays clean.</p>
         <ul>
           <li data-vi="Geodatabase sạch, chuẩn hoá">Clean, standardised geodatabase</li>
           <li data-vi="Công cụ tự động hoá bàn giao để dùng lại">Automation tools you keep</li>
           <li data-vi="Biểu mẫu di động cho đội hiện trường">Mobile forms for field teams</li>
         </ul>
-        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=GIS%20data%20cleanup%20and%20automation" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=GIS%20data%20cleanup%20and%20automation" data-vi="Hỏi về dịch vụ này">Ask about this</a>
       </article>
       <article class="svc rv" id="svc-uav">
-        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🚁</span><div><h3 data-vi="UAV, sinh khối &amp; carbon">Drone mapping, biomass &amp; carbon</h3><div class="for" data-vi="Cho: dự án lâm nghiệp, carbon, chứng chỉ rừng">For forestry, carbon and certification projects</div></div></div>
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-uav"/></svg></span><div><h3 data-vi="UAV, sinh khối &amp; carbon">Drone mapping, biomass &amp; carbon</h3><div class="for" data-vi="Cho: dự án lâm nghiệp, carbon, chứng chỉ rừng">For forestry, carbon and certification projects</div></div></div>
         <p data-vi="Từ lập kế hoạch bay tới mô hình chiều cao tán và trữ lượng carbon; kiểm kê khí nhà kính cấp tổ chức.">From flight planning to canopy height models and carbon stock, plus organisational GHG inventories.</p>
         <ul>
           <li data-vi="Ảnh trực giao và mô hình chiều cao tán">Orthomosaic and canopy height model</li>
           <li data-vi="Ước tính sinh khối, carbon theo lô">Biomass and carbon estimates per plot</li>
           <li data-vi="Kiểm kê KNK theo NĐ 06/2022">GHG inventory under Decree 06/2022</li>
         </ul>
-        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=Drone%20mapping%2C%20biomass%20and%20carbon" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=Drone%20mapping%2C%20biomass%20and%20carbon" data-vi="Hỏi về dịch vụ này">Ask about this</a>
       </article>
       <article class="svc rv" id="svc-ai">
-        <div class="svc-top"><span class="svc-ico" aria-hidden="true">🤖</span><div><h3 data-vi="Công cụ AI cho nông nghiệp">AI tools for agriculture</h3><div class="for" data-vi="Cho: doanh nghiệp muốn đưa AI vào vận hành">For agri companies putting AI to work</div></div></div>
+        <div class="svc-top"><span class="svc-ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-agent"/></svg></span><div><h3 data-vi="Công cụ AI cho nông nghiệp">AI tools for agriculture</h3><div class="for" data-vi="Cho: doanh nghiệp muốn đưa AI vào vận hành">For agri companies putting AI to work</div></div></div>
         <p data-vi="Chatbot trả lời dựa trên tài liệu và bản đồ của chính bạn, mô hình nhận diện bệnh cây, ứng dụng giám sát Earth Engine.">Chatbots grounded in your own documents and maps, crop-health image models, Earth Engine monitoring apps.</p>
         <ul>
           <li data-vi="Chatbot trả lời từ tài liệu và dữ liệu GIS của bạn">Chatbot that answers from your documents and GIS data</li>
           <li data-vi="Nguyên mẫu nhận diện bệnh cây">Plant disease recognition prototype</li>
           <li data-vi="Dashboard hoặc ứng dụng Earth Engine">Monitoring dashboard or Earth Engine app</li>
         </ul>
-        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=AI%20tools%20for%20agriculture" data-vi="Hỏi về dịch vụ này →">Ask about this →</a>
+        <a class="ask" href="mailto:bacngo7877@gmail.com?subject=AI%20tools%20for%20agriculture" data-vi="Hỏi về dịch vụ này">Ask about this</a>
       </article>
     </div>
     <div class="steps rv">
@@ -481,51 +166,14 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
   </div>
 </section>
 
-<!-- ═══ ALERTS ═══════════════════════════════════════════════════════════════ -->
-<section class="sec" id="alerts">
-  <div class="wrap al-grid">
-    <div class="rv">
-      <span class="kicker" data-vi="Giám sát tự động">Automated monitoring</span>
-      <h2 class="h2" data-vi="Mất tán ở lô nào, <em>điện thoại báo ngay</em>">Canopy lost on a plot? <em>Your phone knows.</em></h2>
-      <p class="lead" data-vi="Vườn cây được vệ tinh theo dõi liên tục. Khi phát hiện mất tán hay mất rừng, cảnh báo kèm vị trí lô gửi thẳng vào Zalo, Telegram hoặc nhóm chat của đội hiện trường.">Your plantation is watched by satellite. When canopy or forest loss shows up, an alert with the plot location goes straight to Zalo, Telegram or your field team's group chat.</p>
-      <ol class="al-steps">
-        <li data-vi="Đăng ký ranh giới các lô cần theo dõi">Register the plots to watch</li>
-        <li data-vi="Vệ tinh quét định kỳ, đối chiếu với kỳ trước">Satellites revisit and compare with the last pass</li>
-        <li data-vi="Phát hiện mất tán, lọc báo động giả">Canopy loss detected, false alarms filtered out</li>
-        <li data-vi="Báo ngay vào Zalo, Telegram, nhóm chat">Instant alert to Zalo, Telegram or a group</li>
-      </ol>
-      <div class="al-chips"><span data-vi="Cảnh báo EUDR">EUDR alerts</span><span data-vi="Lấn chiếm, chặt phá">Encroachment &amp; logging</span><span data-vi="Cháy, gãy đổ">Fire &amp; storm damage</span><span data-vi="Nhật ký cảnh báo theo lô">Alert log per plot</span></div>
-      <a href="mailto:bacngo7877@gmail.com?subject=Forest-loss%20alerts%20for%20my%20plots" class="btn btn-lt" style="margin-top:2rem" data-vi="Đăng ký cảnh báo cho vườn của bạn →">Set Up Alerts for Your Plots →</a>
-    </div>
-    <div class="rv">
-      <div class="phone" aria-label="Example of an alert in a group chat">
-        <div class="ph-top"><span class="ph-av" aria-hidden="true">🛰️</span><div><b data-vi="Nhóm Giám sát vườn cây">Plantation monitoring group</b><span data-vi="Bot cảnh báo · 6 thành viên">Alert bot · 6 members</span></div></div>
-        <div class="ph-body" id="ph-body">
-          <div class="msg"><b data-vi="⚠️ Phát hiện mất tán">⚠️ Canopy loss detected</b>
-            <div class="row"><span data-vi="Lô">Plot</span><strong>DN-0421</strong></div>
-            <div class="row"><span data-vi="Diện tích">Area</span><strong>0,8 ha</strong></div>
-            <div class="row"><span data-vi="Phát hiện">Detected</span><strong>28/11</strong></div>
-            <div class="row"><span data-vi="Độ tin cậy">Confidence</span><strong data-vi="Cao">High</strong></div>
-            <span class="lnk" data-vi="📍 Xem vị trí trên bản đồ">📍 Open location on map</span><small>07:02</small></div>
-          <div class="msg me"><span data-vi="Đội 3 nhận, chiều nay ra kiểm tra.">Team 3 on it, checking this afternoon.</span><small>07:15</small></div>
-          <div class="msg"><b data-vi="✅ Đã xác minh">✅ Verified</b><span data-vi="Ảnh hiện trường đã lưu vào hồ sơ lô DN&#8209;0421.">Field photos saved to plot DN&#8209;0421's record.</span><small>15:40</small></div>
-        </div>
-      </div>
-      <p class="ph-note" data-vi="Ví dụ minh hoạ, số liệu không có thật">Illustrative example, not real data</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CASE STUDIES ════════════════════════════════════════════════════════ -->
 <section class="sec" id="work">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker" data-vi="Dự án tiêu biểu">Case studies</span>
       <h2 class="h2" data-vi="Việc thật, <em>kết quả thật</em>">Real work, <em>real outcomes</em></h2>
       <p class="lead" data-vi="Thông tin khách hàng được giữ ở mức chung.">Client details are kept general.</p>
     </div>
     <article class="case rv">
-      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">📍 <span data-vi="Thu thập, chuẩn hoá ranh giới lô">Collect and fix plot boundaries</span></div><div class="arrow"></div><div class="node">🛰️ <span data-vi="Kiểm tra mất rừng từ 31/12/2020">Check forest loss since 31 Dec 2020</span></div><div class="arrow"></div><div class="node">⚖️ <span data-vi="Rà soát loại đất, tính hợp pháp">Screen land status and legality</span></div><div class="arrow"></div><div class="node">📑 <span data-vi="Hồ sơ bằng chứng theo từng lô">Evidence dossier per plot</span></div></div></div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node"><svg aria-hidden="true"><use href="#i-pin"/></svg> <span data-vi="Thu thập, chuẩn hoá ranh giới lô">Collect and fix plot boundaries</span></div><div class="node"><svg aria-hidden="true"><use href="#i-sat"/></svg> <span data-vi="Kiểm tra mất rừng từ 31/12/2020">Check forest loss since 31 Dec 2020</span></div><div class="node"><svg aria-hidden="true"><use href="#i-scale"/></svg> <span data-vi="Rà soát loại đất, tính hợp pháp">Screen land status and legality</span></div><div class="node"><svg aria-hidden="true"><use href="#i-file"/></svg> <span data-vi="Hồ sơ bằng chứng theo từng lô">Evidence dossier per plot</span></div></div></div>
       <div>
         <span class="case-n" data-vi="01 · EUDR">01 · EUDR</span>
         <h3 data-vi="Tuân thủ EUDR cho mọi loại vườn cao su">EUDR compliance for every kind of rubber plot</h3>
@@ -533,15 +181,15 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
       </div>
     </article>
     <article class="case flip rv">
-      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">📥 <span data-vi="Tải lên danh sách lô">Upload plots</span></div><div class="arrow"></div><div class="node">🤖 <span data-vi="Agent đối chiếu mất rừng và quy định">Agent checks forest loss and the rules</span></div><div class="arrow"></div><div class="node">✅ <span data-vi="Kết luận kèm bằng chứng cho từng lô">Verdict with evidence, per plot</span></div></div></div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node"><svg aria-hidden="true"><use href="#i-upload"/></svg> <span data-vi="Tải lên danh sách lô">Upload plots</span></div><div class="node"><svg aria-hidden="true"><use href="#i-agent"/></svg> <span data-vi="Agent đối chiếu mất rừng và quy định">Agent checks forest loss and the rules</span></div><div class="node"><svg aria-hidden="true"><use href="#i-ok"/></svg> <span data-vi="Kết luận kèm bằng chứng cho từng lô">Verdict with evidence, per plot</span></div></div></div>
       <div>
         <span class="case-n" data-vi="02 · AI">02 · AI</span>
         <h3 data-vi="Agent AI kiểm tra tuân thủ EUDR">An AI agent that checks EUDR compliance</h3>
-        <dl class="pas"><div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Kiểm tra thủ công chậm và khó truy vết.">Manual checks were slow and hard to audit.</dd></div><div><dt data-vi="Cách làm">How</dt><dd data-vi="Trợ lý tự chạy kiểm tra và giải thích từng kết quả.">An assistant that runs the checks and explains each result.</dd></div><div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Rút việc rà soát từ hàng giờ xuống vài phút; đang mở rộng thành trợ lý GIS – nông nghiệp.">Hours of review cut to minutes; now growing into a GIS and agriculture assistant.</dd></div></dl>
+        <dl class="pas"><div><dt data-vi="Vấn đề">Problem</dt><dd data-vi="Kiểm tra thủ công chậm và khó truy vết.">Manual checks were slow and hard to audit.</dd></div><div><dt data-vi="Cách làm">How</dt><dd data-vi="Trợ lý tự chạy kiểm tra và giải thích từng kết quả.">An assistant that runs the checks and explains each result.</dd></div><div><dt data-vi="Kết quả">Outcome</dt><dd data-vi="Mỗi lô có kết luận kèm bằng chứng; đang mở rộng thành trợ lý GIS – nông nghiệp.">A verdict with evidence for every plot; now growing into a GIS and agriculture assistant.</dd></div></dl>
       </div>
     </article>
     <article class="case rv">
-      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node">🗺️ <span data-vi="Lập kế hoạch bay và ô mẫu mặt đất">Plan the flight and ground plots</span></div><div class="arrow"></div><div class="node">🚁 <span data-vi="Bay chụp ảnh đa phổ">Capture multispectral imagery</span></div><div class="arrow"></div><div class="node">🏔️ <span data-vi="Dựng mô hình địa hình và chiều cao tán">Build terrain and canopy height models</span></div><div class="arrow"></div><div class="node">🌲 <span data-vi="Tách cây, đo chiều cao và tán">Detect trees, measure height and crown</span></div><div class="arrow"></div><div class="node">⚖️ <span data-vi="Ước tính sinh khối và carbon">Estimate biomass and carbon</span></div></div></div>
+      <div class="case-vis"><div class="flow"><div class="flow-t" data-vi="Quy trình">How it works</div><div class="node"><svg aria-hidden="true"><use href="#i-map"/></svg> <span data-vi="Lập kế hoạch bay và ô mẫu mặt đất">Plan the flight and ground plots</span></div><div class="node"><svg aria-hidden="true"><use href="#i-uav"/></svg> <span data-vi="Bay chụp ảnh đa phổ">Capture multispectral imagery</span></div><div class="node"><svg aria-hidden="true"><use href="#i-mount"/></svg> <span data-vi="Dựng mô hình địa hình và chiều cao tán">Build terrain and canopy height models</span></div><div class="node"><svg aria-hidden="true"><use href="#i-tree"/></svg> <span data-vi="Tách cây, đo chiều cao và tán">Detect trees, measure height and crown</span></div><div class="node"><svg aria-hidden="true"><use href="#i-scale"/></svg> <span data-vi="Ước tính sinh khối và carbon">Estimate biomass and carbon</span></div></div></div>
       <div>
         <span class="case-n" data-vi="03 · UAV">03 · UAV</span>
         <h3 data-vi="Ước tính sinh khối, carbon cây từ ảnh UAV">Tree biomass and carbon from drone imagery</h3>
@@ -551,27 +199,25 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
 
     <h3 class="more-h rv" data-vi="Dự án khác">More projects</h3>
     <div class="more">
-      <div class="mini rv"><span class="ico" aria-hidden="true">🧭</span><h4 data-vi="QGIS + agent AI">QGIS + AI agent</h4><p data-vi="Thực hiện tác vụ GIS bằng câu lệnh tự nhiên.">GIS tasks run from plain-language requests.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🛰️</span><h4 data-vi="Giải đoán ảnh (SCP)">Image classification (SCP)</h4><p data-vi="Phân loại lớp phủ từ ảnh vệ tinh trên QGIS.">Land-cover mapping from satellite imagery in QGIS.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🔗</span><h4 data-vi="Link GFW cho mọi lô">GFW link for every plot</h4><p data-vi="Tự động tạo bằng chứng mất rừng, mỗi lô một link.">Automated deforestation evidence, one link per plot.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🌊</span><h4 data-vi="Phục hồi rừng ngập mặn">Mangrove restoration</h4><p data-vi="3 năm điều phối trồng rừng và đo carbon.">3 years of planting coordination and carbon measurement.</p><a class="go" href="https://www.google.com/maps/d/viewer?mid=1s3i6MG4bDs86jnbfUwoo11YOdqeJe9jb" target="_blank" rel="noopener" data-vi="Xem bản đồ ↗">View map ↗</a></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🍃</span><h4 data-vi="Nhận diện bệnh cây cao su">Rubber disease recognition</h4><p data-vi="Mô hình ảnh nhận diện bệnh lá, phân loại mủ.">Image models for leaf disease and latex grading.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">✅</span><h4 data-vi="Bản đồ PEFC FM / VFCS">PEFC FM / VFCS mapping</h4><p data-vi="Xác định vùng đủ điều kiện chứng chỉ rừng.">Areas eligible for forest certification.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">⛰️</span><h4 data-vi="Thích nghi đất, Lào">Land suitability, Laos</h4><p data-vi="Đánh giá thích nghi cao su tỉnh Khammouane.">Rubber suitability for Khammouane province.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🌡️</span><h4 data-vi="Kiểm kê khí nhà kính">GHG inventory</h4><p data-vi="Kiểm kê cấp tổ chức theo NĐ 06/2022.">Organisational inventory under Decree 06/2022.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🌳</span><h4 data-vi="Phát hiện biến động rừng">Forest change detection</h4><p data-vi="Cảnh báo sớm mất rừng theo lô.">Early warning of forest loss by concession.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">📐</span><h4 data-vi="CSDL GIS vườn cây">Plantation GIS database</h4><p data-vi="Chuẩn hoá dữ liệu lô cho toàn công ty.">Clean, standardised plot data for a whole company.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">⚙️</span><h4 data-vi="Nền tảng số nội bộ">Internal digital platforms</h4><p data-vi="Sản lượng mủ, cân IoT, nhà máy, tiền lương.">Latex yield, IoT weighing, factory and payroll tools.</p></div>
-      <div class="mini rv"><span class="ico" aria-hidden="true">🗺️</span><h4 data-vi="Ứng dụng bản đồ trực tuyến">Live map apps</h4><p data-vi="So sánh ảnh vệ tinh với mất rừng, và một cảnh bản đồ 3D, đang chạy online.">Satellite vs forest-loss comparison and a 3D scene, both running online.</p><a class="go" href="https://ee-bacngo7877.projects.earthengine.app/view/ngobacqlkt" target="_blank" rel="noopener">Earth Engine ↗</a><a class="go" href="https://arcg.is/1HjPD12" target="_blank" rel="noopener" data-vi="Cảnh 3D ArcGIS ↗">ArcGIS 3D scene ↗</a></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-compass"/></svg></span><h4 data-vi="QGIS + agent AI">QGIS + AI agent</h4><p data-vi="Thực hiện tác vụ GIS bằng câu lệnh tự nhiên.">GIS tasks run from plain-language requests.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-sat"/></svg></span><h4 data-vi="Giải đoán ảnh (SCP)">Image classification (SCP)</h4><p data-vi="Phân loại lớp phủ từ ảnh vệ tinh trên QGIS.">Land-cover mapping from satellite imagery in QGIS.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-link"/></svg></span><h4 data-vi="Link GFW cho mọi lô">GFW link for every plot</h4><p data-vi="Tự động tạo bằng chứng mất rừng, mỗi lô một link.">Automated deforestation evidence, one link per plot.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-wave"/></svg></span><h4 data-vi="Phục hồi rừng ngập mặn">Mangrove restoration</h4><p data-vi="3 năm điều phối trồng rừng và đo carbon.">3 years of planting coordination and carbon measurement.</p><a class="go" href="https://www.google.com/maps/d/viewer?mid=1s3i6MG4bDs86jnbfUwoo11YOdqeJe9jb" target="_blank" rel="noopener" data-vi="Xem bản đồ">View map</a></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><h4 data-vi="Nhận diện bệnh cây cao su">Rubber disease recognition</h4><p data-vi="Mô hình ảnh nhận diện bệnh lá, phân loại mủ.">Image models for leaf disease and latex grading.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-ok"/></svg></span><h4 data-vi="Bản đồ PEFC FM / VFCS">PEFC FM / VFCS mapping</h4><p data-vi="Xác định vùng đủ điều kiện chứng chỉ rừng.">Areas eligible for forest certification.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-mount"/></svg></span><h4 data-vi="Thích nghi đất, Lào">Land suitability, Laos</h4><p data-vi="Đánh giá thích nghi cao su tỉnh Khammouane.">Rubber suitability for Khammouane province.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-thermo"/></svg></span><h4 data-vi="Kiểm kê khí nhà kính">GHG inventory</h4><p data-vi="Kiểm kê cấp tổ chức theo NĐ 06/2022.">Organisational inventory under Decree 06/2022.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-change"/></svg></span><h4 data-vi="Phát hiện biến động rừng">Forest change detection</h4><p data-vi="Cảnh báo sớm mất rừng theo lô.">Early warning of forest loss by concession.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><h4 data-vi="CSDL GIS vườn cây">Plantation GIS database</h4><p data-vi="Chuẩn hoá dữ liệu lô cho toàn công ty.">Clean, standardised plot data for a whole company.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><h4 data-vi="Nền tảng số nội bộ">Internal digital platforms</h4><p data-vi="Sản lượng mủ, cân IoT, nhà máy, tiền lương.">Latex yield, IoT weighing, factory and payroll tools.</p></div>
+      <div class="mini rv"><span class="ico" aria-hidden="true"><svg aria-hidden="true"><use href="#i-map"/></svg></span><h4 data-vi="Ứng dụng bản đồ trực tuyến">Live map apps</h4><p data-vi="So sánh ảnh vệ tinh với mất rừng, và một cảnh bản đồ 3D, đang chạy online.">Satellite vs forest-loss comparison and a 3D scene, both running online.</p><a class="go" href="https://ee-bacngo7877.projects.earthengine.app/view/ngobacqlkt" target="_blank" rel="noopener">Earth Engine</a><a class="go" href="https://arcg.is/1HjPD12" target="_blank" rel="noopener" data-vi="Cảnh 3D ArcGIS">ArcGIS 3D scene</a></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ FOOTPRINT MAP ═════════════════════════════════════════════════════ -->
 <section class="sec" id="footprint">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker" data-vi="Địa bàn">Where I work</span>
       <h2 class="h2" data-vi="Từ một lô đất ở Việt Nam <em>tới bên mua ở châu Âu</em>">From a plot in Vietnam <em>to a buyer in Europe</em></h2>
       <p class="lead" data-vi="Bản đồ hành chính Việt Nam 2025 (34 tỉnh thành, 3.321 xã phường sau sáp nhập) dựng từ dữ liệu ranh giới chính thức, kèm nơi các dự án của tôi đi tới. Kéo để xoay địa cầu; phóng to bằng Ctrl + cuộn chuột, hoặc hai ngón tay trên điện thoại.">Vietnam's 2025 administrative map (34 provinces, 3,321 communes after the merger), drawn from official boundary data, with the places my projects reach. Drag to spin the globe; zoom with Ctrl + scroll, or two fingers on a phone.</p>
     </div>
@@ -588,61 +234,55 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
         </div>
       </div>
       <div class="geo-side" role="group" aria-label="Map views">
-        <button type="button" data-view="world" aria-pressed="true"><span class="e" aria-hidden="true">🌍</span><span><b data-vi="Chuỗi cung ứng EUDR">EUDR supply chain</b><span data-vi="Mủ cao su Việt Nam tới thị trường EU">Vietnamese rubber to EU buyers</span></span></button>
-        <button type="button" data-view="vietnam" aria-pressed="false"><span class="e" aria-hidden="true">🇻🇳</span><span><b data-vi="Việt Nam 2025">Vietnam, 2025</b><span data-vi="34 tỉnh thành, gồm Hoàng Sa và Trường Sa">34 provinces, incl. Hoang Sa and Truong Sa</span></span></button>
-        <button type="button" data-view="dongnai" aria-pressed="false"><span class="e" aria-hidden="true">🏠</span><span><b data-vi="Đồng Nai">Dong Nai</b><span data-vi="Nơi làm việc · 95 xã phường">Home base · 95 communes</span></span></button>
-        <button type="button" data-view="kratie" aria-pressed="false"><span class="e" aria-hidden="true">🇰🇭</span><span><b>Kratie, Cambodia</b><span data-vi="Hồ sơ EUDR cho vườn cao su">EUDR dossier for a rubber estate</span></span></button>
-        <button type="button" data-view="khammouane" aria-pressed="false"><span class="e" aria-hidden="true">🇱🇦</span><span><b>Khammouane, Laos</b><span data-vi="Đánh giá thích nghi đất trồng cao su">Rubber land suitability</span></span></button>
+        <button type="button" data-view="world" aria-pressed="true"><span class="e" aria-hidden="true"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span><b data-vi="Chuỗi cung ứng EUDR">EUDR supply chain</b><span data-vi="Mủ cao su Việt Nam tới thị trường EU">Vietnamese rubber to EU buyers</span></span></button>
+        <button type="button" data-view="vietnam" aria-pressed="false"><span class="e" aria-hidden="true"><svg aria-hidden="true"><use href="#i-map"/></svg></span><span><b data-vi="Việt Nam 2025">Vietnam, 2025</b><span data-vi="34 tỉnh thành, gồm Hoàng Sa và Trường Sa">34 provinces, incl. Hoang Sa and Truong Sa</span></span></button>
+        <button type="button" data-view="dongnai" aria-pressed="false"><span class="e" aria-hidden="true"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span><b data-vi="Đồng Nai">Dong Nai</b><span data-vi="Nơi làm việc · 95 xã phường">Home base · 95 communes</span></span></button>
+        <button type="button" data-view="kratie" aria-pressed="false"><span class="e" aria-hidden="true"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Kratie, Cambodia</b><span data-vi="Hồ sơ EUDR cho vườn cao su">EUDR dossier for a rubber estate</span></span></button>
+        <button type="button" data-view="khammouane" aria-pressed="false"><span class="e" aria-hidden="true"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Khammouane, Laos</b><span data-vi="Đánh giá thích nghi đất trồng cao su">Rubber land suitability</span></span></button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 3D EXPLORER ═════════════════════════════════════════════════════════ -->
 <section class="sec" id="explorer">
   <div class="wrap">
     <div class="xp-head rv">
       <div>
-        <span class="kicker" data-vi="Tương tác 3D">Interactive 3D</span>
         <h2 class="h2" data-vi="Khám phá <em>cây thông ba lá</em>">Explore a <em>three-needle pine</em></h2>
-        <p class="lead" data-vi="Mô hình three.js dựng theo hình thái thật của Pinus kesiya, viết cùng trợ lý AI. Kéo để xoay, nhấp vào rễ, thân, chùm lá hay nón để xem cấu tạo và lý do tiến hoá.">A three.js model of <i>Pinus kesiya</i> built with AI-assisted coding. Drag to rotate, click a root, the bark, a needle tuft or a cone to see how it works. Panel text is in Vietnamese.</p>
+        <p class="lead" data-vi="Mô hình dựng theo hình thái thật của Pinus kesiya. Kéo để xoay, nhấp vào rễ, thân, chùm lá hay nón để xem cấu tạo và lý do tiến hoá.">A model of <i>Pinus kesiya</i> built from its real morphology. Drag to rotate, click a root, the bark, a needle tuft or a cone to see how it works. Panel text is in Vietnamese.</p>
       </div>
-      <a class="btn btn-sec" href="interactive-explorer.html" target="_blank" rel="noopener" data-vi="Mở toàn màn hình ↗">Open Full Screen ↗</a>
+      <a class="btn btn-sec" href="interactive-explorer.html" target="_blank" rel="noopener" data-vi="Mở toàn màn hình">Open Full Screen</a>
     </div>
     <div class="xp-frame rv">
       <iframe title="Interactive 3D model of Pinus kesiya" data-src="interactive-explorer.html?embed=1" loading="lazy" allow="fullscreen"></iframe>
     </div>
     <div class="xp-mobile rv">
-      <span class="tree" aria-hidden="true">🌲</span>
+      <span class="tree" aria-hidden="true"><svg aria-hidden="true"><use href="#i-tree"/></svg></span>
       <p data-vi="Xoay cây, chạm vào rễ, thân, lá kim hay nón để xem cấu tạo. Mở toàn màn hình để thao tác dễ hơn trên điện thoại.">Rotate the tree and tap a root, the bark, a needle tuft or a cone. Opens full screen for easier touch control.</p>
-      <a class="btn btn-pri" href="interactive-explorer.html" data-vi="Mở mô hình 3D →">Open the 3D Model →</a>
+      <a class="btn btn-pri" href="interactive-explorer.html" data-vi="Mở mô hình 3D">Open the 3D Model</a>
     </div>
   </div>
 </section>
 
-<!-- ═══ FIELD GALLERY ═══════════════════════════════════════════════════════ -->
 <section class="sec" id="field">
   <div class="wrap">
     <div class="rv">
-      <span class="kicker" data-vi="Hiện trường">In the field</span>
       <h2 class="h2" data-vi="Không chỉ <em>ngồi trước máy tính</em>">Not just <em>behind a screen</em></h2>
     </div>
     <div class="gal">
-      <figure class="rv"><img src="images/field-work.jpg" alt="Forest field survey" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b data-vi="Điều tra rừng thực địa">Forest field survey</b><span data-vi="Ô tiêu chuẩn sinh khối và carbon">Biomass and carbon plots</span></figcaption></figure>
-      <figure class="rv"><img src="images/drone-work.jpg" alt="Operating a Mavic drone in rocky terrain" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Bay Mavic 3M">Mavic 3M operations</b><span data-vi="Thu ảnh đa phổ, địa hình đá">Multispectral capture, rocky terrain</span></figcaption></figure>
-      <figure class="rv"><img src="images/gis-work.jpg" alt="Drone image collection over a swamp" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Lập bản đồ đất ngập nước">Wetland mapping</b><span data-vi="Thu ảnh trên vùng đầm lầy">Aerial capture over swamp</span></figcaption></figure>
-      <figure class="rv"><img src="images/lab-analysis.jpg" alt="Master of Forestry graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Thạc sĩ Lâm học">Master of Forestry</b><span data-vi="ĐH Nông Lâm TP.HCM">Nong Lam University</span></figcaption></figure>
-      <figure class="rv"><img src="images/team.jpg" alt="Forest Resource Management engineering graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Kỹ sư Quản lý tài nguyên rừng">Forest Resource Management Engineer</b><span data-vi="Tốt nghiệp đại học">Bachelor's graduation</span></figcaption></figure>
-      <figure class="rv"><img src="images/mangrove.jpg" alt="Mangrove planting and monitoring" width="1200" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Trồng và giám sát rừng ngập mặn">Mangrove planting &amp; monitoring</b><span data-vi="Thu thập dữ liệu, lấy mẫu tại chỗ">On-site data collection and sampling</span></figcaption></figure>
+      <figure class="rv"><img src="images/field-work.webp" alt="Forest field survey" width="1200" height="900" loading="lazy" decoding="async"><figcaption><b data-vi="Điều tra rừng thực địa">Forest field survey</b><span data-vi="Ô tiêu chuẩn sinh khối và carbon">Biomass and carbon plots</span></figcaption></figure>
+      <figure class="rv"><img src="images/drone-work.webp" alt="Operating a Mavic drone in rocky terrain" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Bay Mavic 3M">Mavic 3M operations</b><span data-vi="Thu ảnh đa phổ, địa hình đá">Multispectral capture, rocky terrain</span></figcaption></figure>
+      <figure class="rv"><img src="images/gis-work.webp" alt="Drone image collection over a swamp" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Lập bản đồ đất ngập nước">Wetland mapping</b><span data-vi="Thu ảnh trên vùng đầm lầy">Aerial capture over swamp</span></figcaption></figure>
+      <figure class="rv"><img src="images/lab-analysis.webp" alt="Master of Forestry graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Thạc sĩ Lâm học">Master of Forestry</b><span data-vi="ĐH Nông Lâm TP.HCM">Nong Lam University</span></figcaption></figure>
+      <figure class="rv"><img src="images/team.webp" alt="Forest Resource Management engineering graduation" width="800" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Kỹ sư Quản lý tài nguyên rừng">Forest Resource Management Engineer</b><span data-vi="Tốt nghiệp đại học">Bachelor's graduation</span></figcaption></figure>
+      <figure class="rv"><img src="images/mangrove.webp" alt="Mangrove planting and monitoring" width="1200" height="600" loading="lazy" decoding="async"><figcaption><b data-vi="Trồng và giám sát rừng ngập mặn">Mangrove planting &amp; monitoring</b><span data-vi="Thu thập dữ liệu, lấy mẫu tại chỗ">On-site data collection and sampling</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ═══ ABOUT ═══════════════════════════════════════════════════════════════ -->
-<section class="sec" id="about" style="background:var(--card);border-top:1px solid var(--line)">
+<section class="sec" id="about" >
   <div class="wrap about">
     <div class="rv">
-      <span class="kicker" data-vi="Giới thiệu">About</span>
       <h2 class="h2" data-vi="Kỹ sư lâm nghiệp <em>viết code cùng AI</em>">A forester who <em>builds with AI</em></h2>
       <p data-vi="Tôi là <strong>chuyên viên GIS &amp; Viễn thám</strong> tại Đội Khoa học Công nghệ, Tổng Công ty Cao su Đồng Nai (Donaruco), đồng thời phụ trách R&amp;D và chuyển đổi số.">I'm a <strong>GIS &amp; Remote Sensing Specialist</strong> in the Science &amp; Technology team at Dong Nai Rubber Corporation (Donaruco), where I also lead R&amp;D and digital transformation.</p>
       <p data-vi="Công việc hằng ngày: chuẩn hoá CSDL GIS các lô cao su, phân tích rủi ro phá rừng theo EUDR, tự động hoá giám sát nông nghiệp bằng viễn thám và xây chatbot, công cụ AI nội bộ.">Day to day I standardise the GIS database for rubber plots, screen deforestation risk under EUDR, automate crop monitoring with remote sensing, and build AI tools and chatbots for our teams.</p>
@@ -657,13 +297,11 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
   </div>
 </section>
 
-<!-- ═══ CONTACT ═════════════════════════════════════════════════════════════ -->
 <section class="sec" id="contact">
   <div class="wrap contact">
     <div class="rv">
-      <span class="kicker" data-vi="Liên hệ">Contact</span>
       <h2 class="h2" data-vi="Kể tôi nghe về <em>dự án của bạn</em>">Tell me about <em>your project</em></h2>
-      <p class="lead" data-vi="Gửi vài dòng: khu vực, dữ liệu đang có và hạn chót. Tôi sẽ phản hồi sớm.">A few lines is enough: the area, the data you have and your deadline. I'll get back to you quickly.</p>
+      <p class="lead" data-vi="Gửi vài dòng: khu vực, dữ liệu đang có và hạn chót. Tôi sẽ phản hồi sớm.">A few lines is enough: the area, the data you have and your deadline. I'll get back to you quickly.</p><figure class="c-who"><img src="images/drone-work.webp" alt="" loading="lazy"><figcaption data-vi="Bạn trao đổi trực tiếp với tôi, người làm bản đồ và đi thực địa.">You talk directly to me, the person who makes the maps and does the fieldwork.</figcaption></figure>
     </div>
     <div class="c-card rv">
       <form class="lead-form" id="lead-form" novalidate>
@@ -686,15 +324,15 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
         <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
       </form>
       <div class="alt-row">
-        <button class="btn btn-ol" type="button" onclick="openChat()" data-vi="💬 Chat">💬 Chat</button>
+        <button class="btn btn-ol" type="button" onclick="openChat()" >Chat</button>
         <a class="btn btn-ol" href="https://linkedin.com/in/bacngo7877" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <p class="c-note" data-vi="bacngo7877@gmail.com · Đồng Nai, Việt Nam (UTC+7)">bacngo7877@gmail.com · Dong Nai, Vietnam (UTC+7)</p>
+      <p class="c-note"><a href="mailto:bacngo7877@gmail.com?subject=Project%20inquiry">bacngo7877@gmail.com</a> <button type="button" id="copy" data-vi="Chép email">Copy email</button><br><span data-vi="Đồng Nai, Việt Nam (UTC+7)">Dong Nai, Vietnam (UTC+7)</span></p>
     </div>
   </div>
 </section>
+</div>
 </main>
-
 <footer>
   <div class="wrap foot">
     <span>© 2026 Ngô Văn Bắc</span>
@@ -703,12 +341,14 @@ footer{background:#071a12;color:#9bbfae;padding:2rem 0;font-size:.85rem}
     </nav>
   </div>
 </footer>
-
 <div class="mbar" id="mbar" aria-label="Quick contact">
   <a class="btn btn-pri" href="mailto:bacngo7877@gmail.com?subject=Project%20inquiry" data-vi="Gửi email">Email</a>
-  <button class="btn btn-sec" type="button" onclick="openChat()" data-vi="Chat">Chat</button>
+  <button class="btn alt" type="button" onclick="openChat()" data-vi="Chat">Chat</button>
 </div>
-
+<div class="rail" id="rail"><a href="#eudr"><svg><use href="#i-sat"/></svg><span data-vi="Vệ tinh">Satellite</span></a><a href="#alerts"><svg><use href="#i-bell"/></svg><span data-vi="Cảnh báo">Alert</span></a><a href="#biomass"><svg><use href="#i-uav"/></svg><span>Drone</span></a><a href="#ground"><svg><use href="#i-wave"/></svg><span data-vi="Ngập mặn">Mangrove</span></a></div>
+<div id="tag"><svg fill="none" stroke="#fff" stroke-width="2.5"><path d="M0 90L70 20H92"/><circle cx="0" cy="90" r="6" fill="#c2371a"/></svg><div class="msg" id="msg"><b data-vi="Phát hiện mất tán">Canopy loss detected</b><div><span data-vi="Lô">Plot</span><span>DN-0421</span></div><div><span data-vi="Diện tích">Area</span><span data-vi="0,8 ha">0.8 ha</span></div><div><span data-vi="Độ tin cậy">Confidence</span><span data-vi="Cao">High</span></div><small data-vi="Ví dụ minh hoạ, số liệu không có thật">Illustrative example, not real data</small></div></div>
+<div class="mk"></div><div class="mk"></div><div class="mk"></div>
+<div class="mk mud" data-k="agb" data-vi="Sinh khối trên mặt đất">Above-ground biomass</div><div class="mk mud" data-k="bgb" data-vi="Sinh khối dưới mặt đất">Below-ground biomass</div><div class="mk mud tide" data-k="tide"><span data-vi="Triều đang lên">Tide rising</span><span data-vi="Triều đang rút" hidden>Tide falling</span></div>
 
 <!-- Tawk.to: loaded after the first interaction; hidden on phones until "Chat" is tapped -->
 <script>
@@ -734,244 +374,6 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
   setTimeout(loadTawk, 15000);
 })();
 </script>
-
-<script>
-(function () {
-  'use strict';
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ── Language: English is in the HTML, Vietnamese in data-vi ─────────── */
-  var vi = document.querySelectorAll('[data-vi]');
-  vi.forEach(function (el) { el.dataset.en = el.innerHTML; });
-  function setLang(lang) {
-    vi.forEach(function (el) { el.innerHTML = lang === 'vi' ? el.dataset.vi : el.dataset.en; });
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-vi-ph]').forEach(function (el) { if (!el.dataset.enPh) el.dataset.enPh = el.placeholder; el.placeholder = lang === 'vi' ? el.dataset.viPh : el.dataset.enPh; });
-    document.querySelectorAll('.mk').forEach(function (m) { m.textContent = lang === 'vi' ? m.dataset.viT : m.dataset.enT; });
-    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)); });
-    try { localStorage.setItem('bn-lang', lang); } catch (e) {}
-  }
-  document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
-  var saved = null; try { saved = localStorage.getItem('bn-lang'); } catch (e) {}
-  if (saved === 'vi' || (!saved && /^vi\b/i.test(navigator.language || ''))) setLang('vi');
-
-  /* ── Header state, mobile bar, active link ─────────────────────────── */
-  var hdr = document.getElementById('hdr'), mbar = document.getElementById('mbar');
-  var hero = document.querySelector('.hero');
-  new IntersectionObserver(function (es) {
-    var past = !es[0].isIntersecting;
-    mbar.classList.toggle('show', past);
-  }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
-  var sentinel = document.createElement('div'); sentinel.style.cssText = 'position:absolute;top:0;height:10px;width:1px';
-  document.body.prepend(sentinel);
-  new IntersectionObserver(function (es) { hdr.classList.toggle('stuck', !es[0].isIntersecting); }).observe(sentinel);
-  var links = {}; document.querySelectorAll('.menu a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { Object.keys(links).forEach(function (k) { links[k].classList.remove('here'); }); links[e.target.id].classList.add('here'); } });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
-
-  /* ── Mobile drawer ──────────────────────────────────────────────────── */
-  var burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
-  function setDrawer(open) { drawer.hidden = !open; burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); burger.textContent = open ? '✕' : '☰'; }
-  burger.addEventListener('click', function () { setDrawer(drawer.hidden); });
-  drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setDrawer(false); }); });
-
-  /* ── Reveal on scroll ───────────────────────────────────────────────── */
-  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv').forEach(function (el) { if (reduced) el.classList.add('in'); else rv.observe(el); });
-
-  /* ── 3D explorer iframe: only loaded where it is shown (tablet and up) ── */
-  var xpFrame = document.querySelector('.xp-frame iframe');
-  if (xpFrame && matchMedia('(min-width: 768px)').matches) xpFrame.src = xpFrame.dataset.src;
-
-  /* ── Alerts demo: messages arrive one by one ─────────────────────────── */
-  var msgs = document.querySelectorAll('#ph-body .msg');
-  new IntersectionObserver(function (es, o) {
-    if (!es[0].isIntersecting) return; o.disconnect();
-    msgs.forEach(function (m, i) { setTimeout(function () { m.classList.add('in'); }, reduced ? 0 : 400 + i * 1100); });
-  }, { threshold: 0.4 }).observe(document.getElementById('ph-body'));
-
-  /* ── Lead form: posts to a Google Apps Script web app that logs the lead
-        and notifies the owner on Telegram and Zalo. Bot tokens live in that
-        script, never in this page. With no endpoint set, it falls back to email. */
-  var LEAD_ENDPOINT = '';   // paste the Apps Script web app URL (…/exec) here
-  var form = document.getElementById('lead-form'), fmsg = document.getElementById('form-msg');
-  var t0 = Date.now();
-  function isVi() { return document.documentElement.lang === 'vi'; }
-  function say(en, v, err) { fmsg.textContent = isVi() ? v : en; fmsg.classList.toggle('err', !!err); }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var d = Object.fromEntries(new FormData(form).entries());
-    if (!d.name.trim() || !d.contact.trim() || !d.message.trim()) { say('Please fill in your name, a contact and a short note.', 'Vui lòng nhập tên, cách liên hệ và mô tả ngắn.', true); return; }
-    if (d.website || Date.now() - t0 < 3000) { say('Thanks!', 'Cảm ơn bạn!'); return; }   // bot trap
-    d.lang = document.documentElement.lang; d.page = location.href;
-    var body = 'Name: ' + d.name + '\nContact: ' + d.contact + '\nService: ' + d.service + '\n\n' + d.message;
-    var mail = 'mailto:bacngo7877@gmail.com?subject=' + encodeURIComponent('Project inquiry: ' + d.service) + '&body=' + encodeURIComponent(body);
-    if (!LEAD_ENDPOINT) { location.href = mail; return; }
-    var btn = form.querySelector('[type=submit]'); btn.disabled = true;
-    say('Sending…', 'Đang gửi…');
-    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.error || 'failed');
-        form.reset(); say('Thanks! Your request has reached me. I will reply soon.', 'Cảm ơn bạn! Yêu cầu đã tới tôi, tôi sẽ phản hồi sớm.');
-      })
-      .catch(function () { say('Could not send right now. Opening email instead…', 'Chưa gửi được. Đang mở email thay thế…', true); setTimeout(function () { location.href = mail; }, 1200); })
-      .finally(function () { btn.disabled = false; });
-  });
-
-  /* ── Footprint map: MapLibre globe, loaded only when the section approaches ── */
-  var geoBox = document.getElementById('geo-map'), geoMsg = document.getElementById('geo-msg'), geoTip = document.getElementById('geo-tip');
-  var VIEWS = {
-    world:      { center: [62, 30], zoom: 1.35, pitch: 0, bearing: 0 },
-    vietnam:    { center: [109.2, 14.8], zoom: innerWidth < 640 ? 4.0 : 4.65, pitch: 35, bearing: -6 },
-    dongnai:    { center: [107.18, 11.12], zoom: innerWidth < 640 ? 7.6 : 8.25, pitch: 52, bearing: -14 },
-    kratie:     { center: [106.02, 12.49], zoom: 7.2, pitch: 30, bearing: 0 },
-    khammouane: { center: [104.95, 17.45], zoom: 7.0, pitch: 30, bearing: 0 }
-  };
-  var HOME = [107.24, 10.93], EU = [4.48, 51.92];
-  function greatCircle(a, b, n) {
-    var r = Math.PI / 180, out = [];
-    var p1 = [a[0] * r, a[1] * r], p2 = [b[0] * r, b[1] * r];
-    var v1 = [Math.cos(p1[1]) * Math.cos(p1[0]), Math.cos(p1[1]) * Math.sin(p1[0]), Math.sin(p1[1])];
-    var v2 = [Math.cos(p2[1]) * Math.cos(p2[0]), Math.cos(p2[1]) * Math.sin(p2[0]), Math.sin(p2[1])];
-    var w = Math.acos(v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]);
-    for (var i = 0; i <= n; i++) {
-      var t = i / n, k1 = Math.sin((1 - t) * w) / Math.sin(w), k2 = Math.sin(t * w) / Math.sin(w);
-      var x = k1 * v1[0] + k2 * v2[0], y = k1 * v1[1] + k2 * v2[1], z = k1 * v1[2] + k2 * v2[2];
-      out.push([Math.atan2(y, x) / r, Math.atan2(z, Math.sqrt(x * x + y * y)) / r]);
-    }
-    return out;
-  }
-  function loadAsset(tag, attrs) { return new Promise(function (ok, no) { var el = document.createElement(tag); Object.assign(el, attrs); el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
-  var mapStarted = false;
-  function startMap() {
-    if (mapStarted) return; mapStarted = true;
-    Promise.all([
-      loadAsset('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css' }),
-      loadAsset('script', { src: 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js' }),
-      fetch('data/visited-provinces.json').then(function (r) { return r.ok ? r.json() : { provinces: [] }; }).catch(function () { return { provinces: [] }; })
-    ]).then(function (res) { buildMap(res[2].provinces || []); })
-      .catch(function () { geoMsg.innerHTML = '<span>Map could not load on this network.</span>'; });
-  }
-  function buildMap(visited) {
-    if (!window.maplibregl || !maplibregl.supported || (maplibregl.supported && !maplibregl.supported())) { /* v5 has no supported(); fall through */ }
-    var map;
-    try {
-      map = new maplibregl.Map({
-        container: geoBox,
-        style: {
-          version: 8,
-          projection: { type: 'globe' },
-          sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
-          sources: {},
-          layers: [{ id: 'ocean', type: 'background', paint: { 'background-color': '#cfe5ec' } }]
-        },
-        center: VIEWS.world.center, zoom: VIEWS.world.zoom,
-        cooperativeGestures: true, maxPitch: 70,
-        attributionControl: { compact: true, customAttribution: 'Vietnam 2025 administrative boundaries · Natural Earth' }
-      });
-    } catch (e) { geoMsg.innerHTML = '<span>Your browser cannot display WebGL maps.</span>'; return; }
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
-    map.on('load', function () {
-      geoMsg.hidden = true;
-      map.addSource('world', { type: 'geojson', data: 'data/world-110m.geojson' });
-      map.addSource('vn', { type: 'geojson', data: 'data/vn-provinces-2025.geojson', promoteId: 'ma_tinh' });
-      map.addSource('dn', { type: 'geojson', data: 'data/dongnai-communes-2025.geojson', promoteId: 'ma_xa' });
-      map.addSource('arc', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: greatCircle(HOME, EU, 96) } } });
-      map.addLayer({ id: 'world-fill', type: 'fill', source: 'world', paint: { 'fill-color': '#f5f2ea' } });
-      map.addLayer({ id: 'world-line', type: 'line', source: 'world', paint: { 'line-color': '#cbc3b1', 'line-width': 0.6 } });
-      var isVisited = ['in', ['get', 'ma_tinh'], ['literal', visited]];
-      map.addLayer({ id: 'vn-fill', type: 'fill', source: 'vn', paint: {
-        'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#86d9b0', ['==', ['get', 'ma_tinh'], '75'], '#059669', isVisited, '#6ccf9e', '#bfe6cf'],
-        'fill-opacity': 0.95 } });
-      map.addLayer({ id: 'vn-line', type: 'line', source: 'vn', paint: { 'line-color': '#047857', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.4, 7, 1.2] } });
-      map.addLayer({ id: 'dn-3d', type: 'fill-extrusion', source: 'vn', filter: ['==', ['get', 'ma_tinh'], '75'], minzoom: 4, maxzoom: 7.4,
-        paint: { 'fill-extrusion-color': '#059669', 'fill-extrusion-height': 22000, 'fill-extrusion-opacity': 0.85 } });
-      map.addLayer({ id: 'dn-fill', type: 'fill', source: 'dn', minzoom: 7, paint: {
-        'fill-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#34d399', '#a7e3c5'], 'fill-opacity': 0.75 } });
-      map.addLayer({ id: 'dn-line', type: 'line', source: 'dn', minzoom: 7, paint: { 'line-color': '#065f46', 'line-width': 0.7 } });
-      map.addLayer({ id: 'arc', type: 'line', source: 'arc', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#f59e0b', 'line-width': 2.5, 'line-dasharray': [0, 4, 3] } });
-      if (visited.length > 1) document.getElementById('lg-visited').hidden = false;
-
-      // animated dashes along the supply-chain arc
-      if (!reduced) {
-        var seq = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
-        var step = 0; setInterval(function () { if (!document.hidden && map.getLayer('arc')) { map.setPaintProperty('arc', 'line-dasharray', seq[step]); step = (step + 1) % seq.length; } }, 80);
-      }
-
-      // markers (HTML, so no glyph server is needed)
-      var euEl = null;
-      [[HOME, 'Dong Nai · home base', '', 'dongnai', 'Đồng Nai · nơi làm việc'], [[106.02, 12.49], 'Kratie · EUDR', '', 'kratie', 'Kratie · EUDR'], [[104.95, 17.45], 'Khammouane · land suitability', '', 'khammouane', 'Khammouane · thích nghi đất'], [EU, 'EU buyers', 'eu', 'world', 'Bên mua EU']].forEach(function (m) {
-        var el = document.createElement('button'); el.type = 'button'; el.setAttribute('aria-label', m[1]); el.title = m[1]; el.className = 'mk ' + m[2]; el.dataset.enT = m[1]; el.dataset.viT = m[4]; el.textContent = document.documentElement.lang === 'vi' ? m[4] : m[1];
-        el.addEventListener('click', function () { go(m[3]); });
-        new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat(m[0]).addTo(map);
-        if (m[2] === 'eu') euEl = el;
-      });
-      // the EU marker sits on the far side of the globe in regional views: hide it there
-      function euVis() { if (euEl) euEl.style.display = map.getZoom() > 2.6 ? 'none' : ''; }
-      map.on('zoom', euVis); euVis();
-
-      // hover: province, then commune when zoomed into Dong Nai
-      var hov = { vn: null, dn: null };
-      function setHover(src, id) { if (hov[src] !== null) map.setFeatureState({ source: src, id: hov[src] }, { hover: false }); hov[src] = id; if (id !== null) map.setFeatureState({ source: src, id: id }, { hover: true }); }
-      map.on('mousemove', function (e) {
-        var f = map.queryRenderedFeatures(e.point, { layers: ['dn-fill', 'vn-fill'] })[0];
-        if (!f) { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; map.getCanvas().style.cursor = ''; return; }
-        var p = f.properties;
-        if (f.layer.id === 'dn-fill') { setHover('vn', null); setHover('dn', f.id); geoTip.innerHTML = p.ten_xa + '<small>' + p.loai + ' · Đồng Nai</small>'; }
-        else { setHover('dn', null); setHover('vn', f.id); geoTip.innerHTML = p.ten_tinh + '<small>' + p.loai + (visited.indexOf(p.ma_tinh) >= 0 ? ' · đã đi' : '') + '</small>'; }
-        geoTip.style.transform = 'translate(' + (e.point.x + 14) + 'px,' + (e.point.y + 12) + 'px)'; geoTip.style.opacity = 1;
-      });
-      map.on('mouseout', function () { setHover('vn', null); setHover('dn', null); geoTip.style.opacity = 0; });
-
-      // first time the map is seen: fly from the world to Vietnam
-      if (!reduced) setTimeout(function () { if (!userMoved) go('vietnam', 5200); }, 1600);
-    });
-    var userMoved = false;
-    map.on('dragstart', function () { userMoved = true; });
-    var btns = document.querySelectorAll('.geo-side [data-view]');
-    function go(key, ms) {
-      var v = VIEWS[key]; userMoved = true;
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === key)); });
-      if (reduced) map.jumpTo(v); else map.flyTo(Object.assign({ duration: ms || 2600, essential: true }, v));
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.view); }); });
-  }
-  new IntersectionObserver(function (es) { if (es[0].isIntersecting) startMap(); }, { rootMargin: '400px 0px' }).observe(geoBox);
-
-  /* ── Hero contour lines: marching squares over smooth value noise ───── */
-  var cv = document.getElementById('contours');
-  function drawContours() {
-    var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = r.width * dpr; cv.height = r.height * dpr;
-    var g = cv.getContext('2d'); g.scale(dpr, dpr);
-    var W = r.width, H = r.height, cell = 14, nx = Math.ceil(W / cell) + 1, ny = Math.ceil(H / cell) + 1;
-    var seed = 7, P = []; for (var i = 0; i < 512; i++) { seed = (seed * 16807) % 2147483647; P.push(seed / 2147483647); }
-    function hash(x, y) { return P[((x * 73856093) ^ (y * 19349663)) & 511]; }
-    function smooth(t) { return t * t * (3 - 2 * t); }
-    function noise(x, y) { var x0 = Math.floor(x), y0 = Math.floor(y), fx = smooth(x - x0), fy = smooth(y - y0);
-      var a = hash(x0, y0), b = hash(x0 + 1, y0), c = hash(x0, y0 + 1), d = hash(x0 + 1, y0 + 1);
-      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
-    var F = [];
-    for (var y = 0; y < ny; y++) { F[y] = []; for (var x = 0; x < nx; x++) { var u = x * cell / 260, v = y * cell / 260; F[y][x] = noise(u, v) * 0.65 + noise(u * 2.1 + 9, v * 2.1 + 3) * 0.35; } }
-    for (var k = 1; k < 16; k++) {
-      var lv = k / 16; g.beginPath();
-      g.strokeStyle = k % 4 === 0 ? 'rgba(4,120,87,.22)' : 'rgba(4,120,87,.10)'; g.lineWidth = k % 4 === 0 ? 1.2 : 0.8;
-      for (y = 0; y < ny - 1; y++) for (x = 0; x < nx - 1; x++) {
-        var a = F[y][x], b = F[y][x + 1], c = F[y + 1][x + 1], d = F[y + 1][x], pts = [];
-        function e(p, q, x1, y1, x2, y2) { if ((p < lv) !== (q < lv)) { var t = (lv - p) / (q - p); pts.push([(x1 + (x2 - x1) * t) * cell, (y1 + (y2 - y1) * t) * cell]); } }
-        e(a, b, x, y, x + 1, y); e(b, c, x + 1, y, x + 1, y + 1); e(d, c, x, y + 1, x + 1, y + 1); e(a, d, x, y, x, y + 1);
-        if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); }
-        if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); }
-      }
-      g.stroke();
-    }
-  }
-  drawContours();
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawContours, 200); });
-})();
-</script>
+<script type="module" src="assets/site.js"></script>
 </body>
 </html>
