@@ -53,7 +53,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     fragmentShader:`uniform sampler2D map;uniform float uTide;uniform vec3 cB0,cB1,cL0,cL1,cR;varying float k,tone;varying vec3 w,n,o;varying vec2 u;`+GL+TOP+`void main(){vec3 N=normalize(n),al,c;float d;
       if(k>1.5){float s=vn(vec2(w.x*9.,w.y*22.));al=mix(cR*.80,min(cR*1.14+.03,vec3(1.)),s);d=.58+.38*max(dot(N,normalize(vec3(.4,.6,.7))),0.);c=al*d;gl_FragColor=vec4(c,1.);return;}
       if(k>.5){vec4 t=texture2D(map,u);if(t.a<.4)discard;al=mix(cL0,cL1,tone*.25+t.r*.8);}
-      else if(k>.35)al=vec3(.80,.16,.22);else if(k>.25)al=vec3(.50,.62,.26);else if(k>.15)al=mix(vec3(.98,.80,.10),vec3(.75,.12,.08),step(.86,fract(u.x*14.)));
+      else if(k>.35)al=vec3(.80,.16,.22);else if(k>.25)al=vec3(.50,.62,.26);else if(k>.15)al=mix(vec3(.98,.80,.10),vec3(.75,.12,.08),step(.86,fract(u.x*14.)));else if(k>.05){al=mix(vec3(.78,.61,.40),vec3(1.18,1.0,.74),vn(vec2(o.x*31.+o.z*17.,o.y*7.)));al*=mix(.50,1.,smoothstep(.10,.70,o.y));}
       else{float b=vn(vec2(o.x*14.+o.z*9.,o.y*26.)),b2=vn(vec2(o.x*4.,o.y*7.));al=mix(cB0,cB1,b*.6+b2*.4);float wet=smoothstep(1.5,.9,o.y+b*.25);al=mix(al,vec3(.27,.235,.19)*(.8+.5*b),wet*.72);}
       d=k>.5?max((dot(N,uSun)+.70)/1.70,0.)*.80:max((dot(N,uSun)+.2)/1.2,0.);${FOG}float back=pow(max(dot(vd,uSun),0.),3.);
       c=al*(vec3(1.70,1.42,1.02)*d+vec3(.62,.74,.75)*(.62+.38*N.y))+al*vec3(1.4,1.35,.5)*back*.4*step(.5,k);
@@ -97,6 +97,14 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   {const b=B(),l=tree(b,12,Ht,{...big,prop:1,r:.16,limbs:Math.round(19*q),cards:mobile?32:62,leaf:mobile?.27:.235,roots:mobile?13:18,under:1,spread:.34,tape:2.25});put(b,RX,-1.35,0);
     const u=B();l.forEach((p,i)=>{if(i%2===0||!mobile)under(u,RX+p.x,my(RX+p.x,0)+.03,r2,.75+r2()*1.0,.030+r2()*.012)});for(let i=0;i<4;i++)under(u,RX+(r2()-.5)*1.0,my(RX,0),r2,1.5+r2()*.5,.045);flatMesh(u,0)}
 
+  // soft wave barrier: two rows of bamboo driven into the mud, railed, with bundles of branches packed between them
+  {const WZ=x=>-4.3-x*.05,mod=seed=>{const b=B(),r=rng(seed),G=.30;
+      for(const z of[-G,G]){for(let i=0;i<11;i++){const x=(i+.5)*2/11-1+(r()-.5)*.05,h=1.0+r()*.32;b.tube(V(x,-.35,z),V(x+(r()-.5)*.07,h,z+(r()-.5)*.05),.036,.031,6,.1)}
+        for(const y of[.38,.80])b.tube(V(-1.04,y+(r()-.5)*.04,z*1.17),V(1.04,y+(r()-.5)*.04,z*1.17),.027,.024,5,.1)}
+      for(let i=0;i<(mobile?44:120);i++){const x=(r()-.5)*1.7,y=.05+r()*.80,z=(r()-.5)*G*1.5,l=.45+r()*.5,a=(r()-.5)*.5;b.tube(V(x-l,y-a*l*.35,z),V(x+l,y+a*l*.35,z+(r()-.5)*.15),.021,.007,3)}
+      for(const x of[-.5,.5])b.tube(V(x,.86,-G*1.2),V(x,.86,G*1.2),.022,.022,5,.1);return b.done()},M=[[],[]];
+    for(let x=-27,i=0;x<34;x+=2,i++)if(x<11.5||x>17.5)M[i%2].push([x,WZ(x),1,.05]);M.forEach((l,i)=>inst(mod(i*7+3),l))}
+
   // plot pole, half-metre bands
   {const b=B();for(let i=0;i<5;i++)b.tube(V(0,i*.4-.1,0),V(0,i*.4+.3,0),.026,.026,8,i%2?.2:.4);put(b,X-2.05,-.6,0)}
 
@@ -106,7 +114,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   for(const[x,z,s]of[[-5.2,-3.4,1],[-9.5,-6,1.12],[-3.4,-11,1.05],[-12,-13,1.1],[17,-6,1.05],[20,-11,1.15],[7,-19,1],[12.5,-9,1]])F[0].push([x,z,s,x]);
   far.forEach((g,i)=>inst(g,F[i]));
   const sb=B(),r5=rng(3);sb.path([V(0,-.05,0),V(.02,.45,.01),V(0,.82,0)],.017,.010,5);for(let i=0;i<5;i++)sb.card(V((r5()-.5)*.16,.66+r5()*.3,(r5()-.5)*.16),.17,V(r5()-.5,.8,r5()-.5).normalize(),r5);
-  const rows=[];for(let a=0;a<(mobile?13:22);a++)for(let b=0;b<(mobile?9:13);b++){const x=-6.5+a*1.15+(r2()-.5)*.18,z=-3.6-b*1.55+(r2()-.5)*.18;if(Math.hypot(x-MX,z+.4)<3.2||Math.hypot(x-SX,z+.5)<3.1||Math.hypot(x-RX,z+1.35)<2.7||z>-3.4||my(x,z)<-.3||x<-3&&z<-8)continue;rows.push([x,z,.75+r2()*.55,r2()*6])}inst(sb.done(),rows);
+  const rows=[];for(let a=0;a<(mobile?13:22);a++)for(let b=0;b<(mobile?9:13);b++){const x=-6.5+a*1.15+(r2()-.5)*.18,z=-5.7-b*1.55+(r2()-.5)*.18;if(Math.hypot(x-MX,z+.4)<3.2||Math.hypot(x-SX,z+.5)<3.1||Math.hypot(x-RX,z+1.35)<2.7||z>-5.6||my(x,z)<-.3||x<-3&&z<-8)continue;rows.push([x,z,.75+r2()*.55,r2()*6])}inst(sb.done(),rows);
 
   /* mud, cut face, water */
   const mg=new T.PlaneGeometry(190,96,mobile?150:300,mobile?70:130);mg.rotateX(-Math.PI/2);mg.translate(2,0,-48);{const p=mg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,my(p.getX(i),p.getZ(i)))}
@@ -135,5 +143,5 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   const bx=X+(mobile?6.5:6.9),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
   seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
-  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X+2.2,0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
+  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X+2.2,0,.3),wall:V(X-2.05,1.45,-4.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
     tick(time,still){const a=time*.33-1.2,t=still?-.12:.30+.45*Math.sin(a);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}
