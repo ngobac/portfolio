@@ -4,8 +4,8 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   const uTide={value:.3},FOG=`vec3 vd=w-cameraPosition;float dist=length(vd);vd/=dist;float f=1.-exp(-pow(dist*.0165,2.));`,
     HAZE=`mix(c,sky(vec3(vd.x,max(vd.y,0.),vd.z)),clamp(f,0.,1.))`;
   const X=2.4,WX=X+(mobile?6.0:7.0),S0=WX+1.5,S1=WX+9.5,ss=t=>(t=Math.min(1,Math.max(0,t)),t*t*(3-2*t)),
-    my=(x,z)=>{const k=ss((x-S0-Math.sin(z*.13)*.9)/(S1-S0));return Math.sin(x*.55+z*.2)*.06+Math.sin(x*1.7-z*.9)*.03-1.6*k+Math.max(0,-z-14)*.012*(1-ss((x-WX+3)/3))};
-  const f1=v=>v.toFixed(3),GND=`float gnd(float x,float z){return sin(x*.55+z*.2)*.06+sin(x*1.7-z*.9)*.03-1.6*smoothstep(${f1(S0)},${f1(S1)},x-sin(z*.13)*.9);}
+    my=(x,z)=>{const k=ss((x-S0-Math.sin(z*.13)*.9)/(S1-S0));return .072*Math.min(13,Math.max(0,WX-x))+Math.sin(x*.55+z*.2)*.06+Math.sin(x*1.7-z*.9)*.03-1.6*k+Math.max(0,-z-14)*.012*(1-ss((x-WX+3)/3))};
+  const f1=v=>v.toFixed(3),GND=`float gnd(float x,float z){return .072*clamp(${f1(WX)}-x,0.,13.)+sin(x*.55+z*.2)*.06+sin(x*1.7-z*.9)*.03-1.6*smoothstep(${f1(S0)},${f1(S1)},x-sin(z*.13)*.9);}
     float swell(float x,float z){return smoothstep(${f1(WX+1)},${f1(WX+6)},x)*(.055*sin(x*1.15+z*.10+sin(z*.31)*.8+uTime*.95)+.022*sin(x*2.3-z*.22+uTime*1.5));}`;
   const TOP=`float tide(vec2 p){return uTide+.018*sin(p.x*2.1+uTime*1.1)+.014*sin(p.y*2.7-uTime*.9+p.x);}`;
 
@@ -64,7 +64,7 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
       gl_FragColor=vec4(${HAZE},1.);}`});
 
   /* ---- three species on the cut ---- */
-  const r2=rng(31),MX=X-4.35,SX=X-.75,RX=X+2.75,PL=X+(mobile?3.95:4.35),Ht=5.3,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
+  const r2=rng(31),RX=X-4.12,SX=X-1.0,MX=X+2.35,PL=X+(mobile?3.95:4.45),Ht=5.3,mats=[0,1,2].map(i=>wood(false,i)),D=new T.Object3D(),
     put=(b,x,z,sp)=>{const g=b.done();g.translate(x,my(x,z),z);const m=new T.Mesh(g,mats[sp]);m.frustumCulled=false;S.add(m)},
     flatMesh=(b,sp)=>{const m=new T.Mesh(b.done(),mats[sp]);m.frustumCulled=false;S.add(m)},
     inst=(geo,list,sp=0)=>{const m=new T.InstancedMesh(geo,wood(true,sp),list.length);m.frustumCulled=false;list.forEach((t,i)=>{D.position.set(t[0],my(t[0],t[1])-.04,t[1]);D.rotation.set(t[4]||0,t[3]||0,t[5]||0);D.scale.setScalar(t[2]);D.updateMatrix();m.setMatrixAt(i,D.matrix)});S.add(m)},
@@ -82,16 +82,16 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   {const b=B(),o={...big,prop:0,flare:1.7,limb:5,hang:0,limbs:Math.round(17*q),cards:mobile?30:58,leaf:mobile?.27:.235,lo:.30,spread:.37,up:[.5,1]};
     tree(b,5,4.5,{...o,r:.13,lean:-.55,tape:1.3});tree(b,11,3.9,{...o,r:.10,lean:.95,flare:0,limbs:Math.round(12*q)});put(b,MX,-.42,1);
     const u=B(),pencil=(x,y,h)=>{u.path([V(x,y,.08),V(x+(r2()-.5)*.02,my(x,0)+.01,.05)],.013,.012,5,2);u.path([V(x,my(x,0)-.03,-.05),V(x+(r2()-.5)*.03,my(x,0)+h,-.05)],.0135,.005,6,0)};
-    for(const[d,l]of[[-1,2.5],[1,2.15]]){const f=cable(u,MX+d*.10,d,l,.24,.062);for(let t=.10;t<1;t+=(.095+r2()*.05)/l){const p=f(t);pencil(p.x,p.y,.13+r2()*.17);if(r2()<.8)feeder(u,V(p.x,p.y+.10,.08),.055,5)}
+    for(const[d,l]of[[-1,1.7],[1,2.2]]){const f=cable(u,MX+d*.10,d,l,.24,.062);for(let t=.10;t<1;t+=(.095+r2()*.05)/l){const p=f(t);pencil(p.x,p.y,.13+r2()*.17);if(r2()<.8)feeder(u,V(p.x,p.y+.10,.08),.055,5)}
       for(const t of[.22,.42,.62,.84])anchor(u,f(t+r2()*.06),.62+r2()*.45,.024)}
     for(let i=0;i<4;i++)anchor(u,V(MX+(i-1.5)*.11,my(MX,0)-.06,.09),1.15+r2()*.45,.046);flatMesh(u,1);
-    const pb=B();pb.path([V(0,-.03,0),V(.008,.13,0),V(0,.25,0)],.0135,.005,5);const L=[];for(let i=0;i<13;i++){const a=Math.PI+.10+i/12*(Math.PI-.2),l=2.0+r2()*1.1;for(let t=.35;t<l;t+=.11+r2()*.05){const x=MX+Math.cos(a+Math.sin(t*2+i)*.06)*t+(r2()-.5)*.05,z=-.42+Math.sin(a)*t+(r2()-.5)*.05;if(z<-.1)L.push([x,z,.55+r2()*.75,0])}}inst(pb.done(),L,1)}
+    const pb=B();pb.path([V(0,-.03,0),V(.008,.13,0),V(0,.25,0)],.0135,.005,5);const L=[];for(let i=0;i<13;i++){const a=Math.PI+.10+i/12*(Math.PI-.2),l=1.7+r2()*.8;for(let t=.35;t<l;t+=.11+r2()*.05){const x=MX+Math.cos(a+Math.sin(t*2+i)*.06)*t+(r2()-.5)*.05,z=-.42+Math.sin(a)*t+(r2()-.5)*.05;if(z<-.1)L.push([x,z,.55+r2()*.75,0])}}inst(pb.done(),L,1)}
 
   // 2. Sonneratia caseolaris: open crown with hanging twigs, stout conical breathing roots, tall and widely spaced, on thick deep cables
   {const b=B(),l=tree(b,23,6.0,{...big,prop:0,r:.19,flare:1.9,lean:.15,limbs:Math.round(19*q),cards:mobile?28:54,leaf:mobile?.29:.25,lo:.32,hi:.86,spread:.37,up:[.42,.9],droop:.11,hang:1,tape:1.3});
     const r=rng(4);l.tips.forEach((p,i)=>{if(i%2)b.ball(V(p.x+(r()-.5)*.2,p.y+.02,p.z+.22),.085,.3);else if(i%4===0){const f=V(p.x+(r()-.5)*.2,p.y+.05,p.z+.24);b.ball(f,.03,.3);for(let j=0;j<16;j++){const a=j*2.4,e=.35+j%4*.22;b.tube(f,f.clone().add(V(Math.cos(a)*Math.sin(e)*.13,Math.cos(e)*.13,Math.sin(a)*Math.sin(e)*.13)),.005,.004,3,.48)}}});put(b,SX,-.5,2);
     const u=B(),cone=(x,y,h,w)=>{const g=my(x,0),e=(r2()-.5)*.10;u.path([V(x,y,.08),V(x,g+.01,.04)],w*.8,w,7,2);u.path([V(x,g-.05,-.10),V(x+e*.35,g+h*.45,-.10),V(x+e*.8,g+h*.85,-.10),V(x+e,g+h,-.10)],w*1.08,w*.16,9,0)};
-    for(const[d,l]of[[-1,1.85],[1,2.0]]){const f=cable(u,SX+d*.14,d,l,.46,.105);for(let t=.22,i=0;t<1;t+=(.30+r2()*.10)/l,i++){const p=f(t);cone(p.x,p.y,.42+r2()*.36,.040+r2()*.012);feeder(u,V(p.x,p.y+.22,.09),.085,7);if(i%2)feeder(u,V(p.x,p.y+.36,.09),.07,5)}
+    for(const[d,l]of[[-1,1.75],[1,1.7]]){const f=cable(u,SX+d*.14,d,l,.46,.105);for(let t=.22,i=0;t<1;t+=(.30+r2()*.10)/l,i++){const p=f(t);cone(p.x,p.y,.42+r2()*.36,.040+r2()*.012);feeder(u,V(p.x,p.y+.22,.09),.085,7);if(i%2)feeder(u,V(p.x,p.y+.36,.09),.07,5)}
       for(const t of[.30,.58,.86])anchor(u,f(t),1.0+r2()*.6,.042)}
     for(let i=0;i<4;i++)anchor(u,V(SX+(i-1.5)*.15,my(SX,0)-.08,.09),1.65+r2()*.55,.070);flatMesh(u,2);
     const cb=B();cb.path([V(0,-.05,0),V(.01,.25,0),V(.025,.46,0),V(.03,.55,0)],.046,.007,8);const L=[];for(let i=0;i<8;i++){const a=Math.PI+.12+i/7*(Math.PI-.24),l=2.2+r2()*.8;for(let t=.65;t<l;t+=.33+r2()*.14){const x=SX+Math.cos(a+Math.sin(t*2+i)*.08)*t+(r2()-.5)*.08,z=-.5+Math.sin(a)*t;if(z<-.18)L.push([x,z,.65+r2()*.65,r2()*6,(r2()-.5)*.16,(r2()-.5)*.16])}}inst(cb.done(),L,2)}
@@ -164,6 +164,8 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
   /* brackets: biomass above and below ground */
   const bx=X+(mobile?8.95:10.15),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
   seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
+  // dashed level line at the foot of the fence: the bank climbs away from it, inland
+  {const y0=my(WX-.7,0);for(let x=WX-.9;x>RX-2.4;x-=.36)seg(x,y0,x-.2,y0);for(const x of[RX-.95,SX-.95,MX-1.0])seg(x,y0,x,my(x,0))}
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
-  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X-2.55,0,.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-.75,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
+  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X+.75,0,.3),rise:V(X-2.7,my(X-2.7,0),.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-.75,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
     tick(time,still){const a=time*.33-1.2,t=still?-.10:.14+.42*Math.sin(a);for(const b of rotors)b.rotation.z=b.userData[0]-(still?0:time*b.userData[1]);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}
