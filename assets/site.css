@@ -148,3 +148,7 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 .hdr.solid{background:rgba(251,251,244,.985)} /* fully opaque clips the 3D canvas */
 .lg{font-style:normal}@media(max-width:760px){.lg{display:none}}
 .mk.mud::first-letter{text-transform:uppercase}
+.plant-r{max-width:62ch;margin:14px 0 0;font-size:18px}.plant .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);margin:28px 0 0}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;border-top:2px solid var(--pine);padding-top:14px}.nums dd{margin:0;font:700 clamp(24px,2.7vw,38px)/1.1 Archivo,sans-serif;color:var(--pine);white-space:nowrap}.nums dt{color:var(--soft)}
+.alt-row{display:grid!important;grid-template-columns:repeat(3,1fr)}.alt-row .btn,.mbar .btn{padding-inline:8px}.mbar .btn-pri{flex:1.6}
+@media(max-width:760px){.plant .nums{grid-template-columns:1fr 1fr;gap:22px 16px}.plant-r{font-size:17px}}
+.plant .plant-r{margin-top:14px}
