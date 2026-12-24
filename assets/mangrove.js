@@ -162,10 +162,8 @@ export function mangrove(T,{base,GL,V,mix,smooth,rng,mobile,skyMesh}){
     const tg=tw.done(),rg=ro.done();[[13,-112],[23,-108],[33.5,-112],[44,-107],[55,-111],[21,-146],[35,-149],[49,-145],[63,-149],[77,-146]].forEach(([x,z],i)=>{const a=new T.Mesh(tg,tm),b=new T.Mesh(rg,tm);a.position.set(x,0,z);b.position.set(x,11.1,z+.6);b.rotation.z=i*1.7;b.userData=[i*1.7,.75+(i*37%10)*.035];a.frustumCulled=b.frustumCulled=false;S.add(a,b);rotors.push(b)})}
 
   /* brackets: biomass above and below ground */
-  const bx=X+(mobile?8.95:10.15),lp=[],yt=6.5,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
-  seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-2.1);seg(bx-.22,-2.1,bx,-2.1);seg(bx-.22,g0-.06,bx,g0-.06);
-  // dashed level line at the foot of the fence: the bank climbs away from it, inland
-  {const y0=my(WX-.7,0);for(let x=WX-.9;x>RX-2.4;x-=.36)seg(x,y0,x-.2,y0);for(const x of[RX-.95,SX-.95,MX-1.0])seg(x,y0,x,my(x,0))}
+  const bx=MX+2.35,lp=[],yt=4.95,g0=my(bx,0),seg=(a,b,c,d)=>lp.push(a,b,.3,c,d,.3);
+  seg(bx,g0+.06,bx,yt);seg(bx-.22,yt,bx+.0,yt);seg(bx-.22,g0+.06,bx,g0+.06);seg(bx,g0-.06,bx,-1.75);seg(bx-.22,-1.75,bx,-1.75);seg(bx-.22,g0-.06,bx,g0-.06);
   const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:'#ffffff',depthTest:false,transparent:true}));ln.renderOrder=9;ln.frustumCulled=false;S.add(ln);
-  return{scene:S,focus:X,labels:{agb:V(bx,(yt+.0)/2,.3),bgb:V(bx,-1.1,.3),tide:V(X+.75,0,.3),rise:V(X-2.7,my(X-2.7,0),.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-.75,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
-    tick(time,still){const a=time*.33-1.2,t=still?-.10:.14+.42*Math.sin(a);for(const b of rotors)b.rotation.z=b.userData[0]-(still?0:time*b.userData[1]);uTide.value=t;this.labels.tide.y=Math.max(t,.05);return still?1:Math.cos(a)}}}
+  return{scene:S,focus:X,labels:{agb:V(bx,yt-.45,.3),bgb:V(bx,innerWidth<1240?-1.35:-1.0,.3),wall:V(WX-1.1,2.15,.1),sp4:V(WX-.75,-2.0,.3),sp1:V(MX,-2.0,.3),sp2:V(SX,-2.0,.3),sp3:V(RX,-2.0,.3)},
+    tick(time,still){const a=time*.33-1.2,t=still?-.10:.14+.42*Math.sin(a);for(const b of rotors)b.rotation.z=b.userData[0]-(still?0:time*b.userData[1]);uTide.value=t;return still?1:Math.cos(a)}}}

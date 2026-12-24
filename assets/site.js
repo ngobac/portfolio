@@ -210,7 +210,7 @@ const map={};$$('.menu a').forEach(a=>map[a.hash.slice(1)]=a);const spy=new Inte
 Object.keys(map).forEach(i=>{const s=document.getElementById(i);if(s)spy.observe(s)})}
 
 /* the descent: scroll position drives the camera */
-const S=$$('.stage'),links=$$('.rail a'),rail=$('#rail'),end=$('#body'),tag=$('#tag'),mk=$$('.mk:not(.mud)'),mud=$$('.mud'),tideEl=$$('.tide span'),veil=$('#veil'),head=$('#hdr');
+const S=$$('.stage'),links=$$('.rail a'),rail=$('#rail'),end=$('#body'),tag=$('#tag'),mk=$$('.mk:not(.mud)'),mud=$$('.mud'),veil=$('#veil'),head=$('#hdr');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mobile=innerWidth<761;
 let tops=[],vh=1;const measure=()=>{vh=innerHeight;tops=S.map(s=>s.offsetTop);tops.push(end.offsetTop)};
 const ss=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
@@ -221,7 +221,7 @@ function onScroll(){target=where();const n=Math.round(target);document.body.data
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{measure();onScroll()});addEventListener('load',()=>{measure();onScroll()});document.fonts?.ready.then(()=>{measure();onScroll()});measure();onScroll();
 const put=(e,x,y,o)=>{e.style.opacity=o;if(o>.01)e.style.transform=`translate(${x}px,${y}px)`};
 const mudPanel=$('#ground .panel'),clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
-function onFrame(f){const fade=clampN((endTop/vh-.8)/.2,0,1),P=f.mud&&mudPanel.getBoundingClientRect();mud.forEach(e=>{const m=f.mud?.[e.dataset.k];if(!m){e.style.opacity=0;return}const w=e.offsetWidth,k=e.dataset.k,h=e.offsetHeight,x=k==='tide'||k==='rise'||k==='wall'||k[0]==='s'?m.x-w/2:m.x+7,y=k==='tide'?m.y-46:k==='rise'?m.y-78:k==='wall'?m.y-h-4:k[0]==='s'?m.y+4:m.y-h/2,lim=mobile?P.top-6:innerHeight,X=clampN(x,4,innerWidth-w-(mobile&&k[0]==='s'?26:3)),hit=y+h>lim||X<P.right+4&&X+w>P.left&&y<P.bottom&&y+h>P.top;put(e,X,y,hit?0:f.mud.a*fade)});tideEl[0].hidden=!f.tideUp;tideEl[1].hidden=f.tideUp;
+function onFrame(f){const fade=clampN((endTop/vh-.8)/.2,0,1),P=f.mud&&mudPanel.getBoundingClientRect();mud.forEach(e=>{const m=f.mud?.[e.dataset.k];if(!m){e.style.opacity=0;return}const w=e.offsetWidth,k=e.dataset.k,h=e.offsetHeight,x=k==='wall'||k[0]==='s'?m.x-w/2:m.x+7,y=k==='wall'?m.y-h-4:k[0]==='s'?m.y+4:m.y-h/2,lim=mobile?P.top-6:innerHeight,X=clampN(x,4,innerWidth-w-(mobile&&k[0]==='s'?26:3)),hit=y+h>lim||X<P.right+4&&X+w>P.left&&y<P.bottom&&y+h>P.top;put(e,X,y,hit?0:f.mud.a*fade)});
   veil.style.opacity=f.veil;put(tag,f.lossAt?.x||0,f.lossAt?.y||0,f.lossAt?f.loss:0);
   mk.forEach((e,i)=>{const m=f.marks[i];if(!m){e.style.opacity=0;return}const t=m.h.toFixed(1);e.textContent=(document.documentElement.lang==='vi'?t.replace('.',','):t)+' m';put(e,m.x-e.offsetWidth/2,m.y-42,m.x>(mobile?40:540)&&m.y>70?f.markA:0)})}
 const canGL=(()=>{try{return!!document.createElement('canvas').getContext('webgl2')}catch{return false}})();

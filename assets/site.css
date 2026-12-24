@@ -155,7 +155,6 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 @media(min-width:761px){.mk[data-k=wall]{display:none}}@media(max-width:760px){.sp-w{display:none!important}}
 @media(max-height:760px) and (min-width:761px){.sp i{display:none}.sp b{font-size:15px}.sp span{font-size:12px}}
 .sp u{text-decoration:none}
-@media(max-width:760px){.mk[data-k=rise]{display:none}}
 .sm{display:none}@media(max-width:1240px){.sm{display:inline}}
 p,figcaption,li,.lead{text-wrap:pretty}
 .past .hdr{background:#fbfbf4}
@@ -165,3 +164,5 @@ p,figcaption,li,.lead{text-wrap:pretty}
 @media(min-width:761px) and (max-aspect-ratio:4/5){#ground .pin{align-items:flex-end;padding-bottom:104px}#ground .panel{width:100%}#ground .duo img{height:150px}}
 @media(max-width:1100px){.gal{grid-auto-rows:auto}.gal figure{aspect-ratio:3/2}.gal figure:nth-child(1){aspect-ratio:2/1}.geo-legend{bottom:48px!important}.gal figure:nth-child(1) img{object-position:50% 22%}.maplibregl-ctrl-group button{width:40px!important;height:40px!important}}
 @media(max-width:760px){.gal figure{aspect-ratio:1}.gal figure:nth-child(1),.gal figure:nth-child(6){aspect-ratio:3/2}.mk.mud:is([data-k=agb],[data-k=bgb]){font-size:12px}}@media(max-width:380px){.sp b{font-size:12.5px}}
+.mk.mud:is([data-k=agb],[data-k=bgb]){writing-mode:horizontal-tb;padding:7px 11px;border-radius:9px;font-size:13px;line-height:1.3}.mk.mud:is([data-k=agb],[data-k=bgb]) .lg{display:block}
+@media(max-width:1240px){.mk.mud:is([data-k=agb],[data-k=bgb]) .lg{display:none}}@media(max-width:760px){.mk.mud:is([data-k=agb],[data-k=bgb]){font-size:12px;padding:5px 8px}}
