@@ -88,7 +88,7 @@
       </a>
       <div class="text-center">
         <h1 class="text-sm font-bold text-gray-800">Khám Phá Kiến Trúc Cây Thân Gỗ</h1>
-        <p class="text-xs text-gray-400 italic" style="font-family:'EB Garamond',serif">Pinus kesiya Royle ex Gordon — Thông Ba Lá</p>
+        <p class="text-xs text-gray-500 italic" style="font-family:'EB Garamond',serif">Pinus kesiya Royle ex Gordon — Thông Ba Lá</p>
       </div>
       <div class="w-24"></div>
     </div>
@@ -102,7 +102,7 @@
       <div class="lg:col-span-7 flex flex-col gap-3">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 flex-1 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2 px-1">
-            <p id="stage-hint" class="text-xs text-gray-400 font-medium tracking-wide uppercase">Mô hình 3D · kéo để xoay · cuộn để phóng to</p>
+            <p id="stage-hint" class="text-xs text-gray-500 font-medium">Mô hình 3D · kéo để xoay · cuộn để phóng to</p>
             <div class="flex gap-1.5 flex-shrink-0">
               <button id="btn-rotate" class="stage-btn" type="button" aria-pressed="false">Tự xoay</button>
               <button id="btn-reset" class="stage-btn" type="button">Toàn cảnh</button>
@@ -156,11 +156,11 @@
               </svg>
             </div>
             <h3 class="text-base font-semibold text-gray-700 mb-1.5">Chọn bộ phận để khám phá</h3>
-            <p class="text-sm text-gray-400 max-w-xs leading-relaxed">Nhấp vào mô hình 3D hoặc các nút chú giải để xem cấu trúc, đặc điểm và lý do tiến hóa của từng bộ phận cây thông.</p>
+            <p class="text-sm text-gray-500 max-w-xs leading-relaxed">Nhấp vào mô hình 3D hoặc các nút chú giải để xem cấu trúc, đặc điểm và lý do tiến hóa của từng bộ phận cây thông.</p>
             <div class="mt-5 flex flex-wrap gap-2 justify-center">
-              <span class="px-3 py-1 bg-gray-50 text-gray-400 text-xs rounded-full border border-gray-100">5 nhóm bộ phận</span>
-              <span class="px-3 py-1 bg-gray-50 text-gray-400 text-xs rounded-full border border-gray-100">22 thành phần chi tiết</span>
-              <span class="px-3 py-1 bg-gray-50 text-gray-400 text-xs rounded-full border border-gray-100">Mô tả · Đặc điểm · Lý do cấu tạo</span>
+              <span class="px-3 py-1 bg-gray-50 text-gray-500 text-xs rounded-full border border-gray-100">5 nhóm bộ phận</span>
+              <span class="px-3 py-1 bg-gray-50 text-gray-500 text-xs rounded-full border border-gray-100">22 thành phần chi tiết</span>
+              <span class="px-3 py-1 bg-gray-50 text-gray-500 text-xs rounded-full border border-gray-100">Mô tả · Đặc điểm · Lý do cấu tạo</span>
             </div>
           </div>
 
@@ -173,7 +173,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline gap-2 flex-wrap">
                   <h2 id="group-label" class="text-lg font-bold text-gray-800"></h2>
-                  <span id="group-scientific" class="text-xs text-gray-400 italic" style="font-family:'EB Garamond',serif"></span>
+                  <span id="group-scientific" class="text-xs text-gray-500 italic" style="font-family:'EB Garamond',serif"></span>
                 </div>
                 <p id="group-desc" class="text-sm text-gray-500 mt-1 leading-relaxed"></p>
               </div>
@@ -181,13 +181,13 @@
 
             <!-- Sub-part chips -->
             <div class="flex-shrink-0 mb-3">
-              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Thành phần — nhấp để xem chi tiết</p>
+              <p class="text-xs font-semibold text-gray-500  mb-2">Thành phần — nhấp để xem chi tiết</p>
               <div id="subpart-chips" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <!-- Sub-part detail -->
             <div class="flex-1 overflow-y-auto min-h-0">
-              <div id="subpart-default" class="flex flex-col items-center justify-center h-32 text-gray-400 text-sm">
+              <div id="subpart-default" class="flex flex-col items-center justify-center h-32 text-gray-500 text-sm">
                 <span class="text-2xl mb-2">☝️</span>
                 Chọn một thành phần phía trên
               </div>
@@ -248,15 +248,15 @@
 
           <div id="tab-taxonomy" class="info-tab">
             <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-              <span class="text-gray-400">Giới</span><span class="text-gray-700 font-mono text-xs">Plantae</span>
-              <span class="text-gray-400">Ngành</span><span class="text-gray-700 font-mono text-xs">Pinophyta</span>
-              <span class="text-gray-400">Lớp</span><span class="text-gray-700 font-mono text-xs">Pinopsida</span>
-              <span class="text-gray-400">Bộ</span><span class="text-gray-700 font-mono text-xs">Pinales</span>
-              <span class="text-gray-400">Họ</span><span class="text-gray-700 font-mono text-xs">Pinaceae</span>
-              <span class="text-gray-400">Chi</span><span class="text-gray-700 font-mono text-xs italic">Pinus</span>
-              <span class="text-gray-400">Loài</span><span class="text-gray-700 font-mono text-xs italic">P. kesiya</span>
-              <span class="text-gray-400">Tác giả</span><span class="text-gray-700 font-mono text-xs">Royle ex Gordon</span>
-              <span class="text-gray-400">Tên khác</span><span class="text-gray-700 text-xs">Khasi Pine, Benguet Pine</span>
+              <span class="text-gray-500">Giới</span><span class="text-gray-700 font-mono text-xs">Plantae</span>
+              <span class="text-gray-500">Ngành</span><span class="text-gray-700 font-mono text-xs">Pinophyta</span>
+              <span class="text-gray-500">Lớp</span><span class="text-gray-700 font-mono text-xs">Pinopsida</span>
+              <span class="text-gray-500">Bộ</span><span class="text-gray-700 font-mono text-xs">Pinales</span>
+              <span class="text-gray-500">Họ</span><span class="text-gray-700 font-mono text-xs">Pinaceae</span>
+              <span class="text-gray-500">Chi</span><span class="text-gray-700 font-mono text-xs italic">Pinus</span>
+              <span class="text-gray-500">Loài</span><span class="text-gray-700 font-mono text-xs italic">P. kesiya</span>
+              <span class="text-gray-500">Tác giả</span><span class="text-gray-700 font-mono text-xs">Royle ex Gordon</span>
+              <span class="text-gray-500">Tên khác</span><span class="text-gray-700 text-xs">Khasi Pine, Benguet Pine</span>
             </div>
           </div>
         </div>

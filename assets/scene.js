@@ -230,9 +230,9 @@ void main(){
     go('scan',p>.62?1.15:-.1,.42);go('loss',p>1.55&&st.scan>.8?1:0,.9);go('sweep',p>2.62&&p<3.5?(mobile?4:9):-122,p>=3.5?400:26);
     uMist.value=.10*(1-smooth(.1,.9,p));uScan.value=st.scan;uLoss.value=st.loss;uSweep.value=st.sweep;
     const inWood=p>=2.5&&p<3.5,inMud=p>=3.5,fov=pose(inMud?M4:inWood?B:A,p),tall=W/Hh<.8;
-    if(inMud){const f=tall?1.8:Math.max(1,1.62/(W/Hh));ca.sub(ct).multiplyScalar(f).add(ct)}cam.position.copy(ca);const dd=ca.distanceTo(ct)*.05;cam.position.x+=st.mx*dd+(p<1?Math.sin(time*.07)*1.1*(1-p):0);cam.position.y-=st.my*dd*.5;
+    if(inMud){const f=tall?Math.max(1.5,.832/(W/Hh)):Math.max(1,(W<1240?1.85:1.62)/(W/Hh));ca.sub(ct).multiplyScalar(f).add(ct)}cam.position.copy(ca);const dd=ca.distanceTo(ct)*.05;cam.position.x+=st.mx*dd+(p<1?Math.sin(time*.07)*1.1*(1-p):0);cam.position.y-=st.my*dd*.5;
     cam.fov=tall?fov*(inMud?1.12:1.22):fov;cam.lookAt(ct);
-    const side=smooth(.25,.9,p),ox=tall?0:-.17*side*W,oy=tall?mix(-.17,inMud?.205:.19,side)*Hh:0;cam.setViewOffset(W,Hh,ox,oy,W,Hh);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    const side=smooth(.25,.9,p),ox=tall?0:-(inMud&&W<1240?.2:.17)*side*W,oy=tall?mix(-.17,inMud?(mobile?.205:.235):.19,side)*Hh:0;cam.setViewOffset(W,Hh,ox,oy,W,Hh);cam.updateProjectionMatrix();cam.updateMatrixWorld();
     let dir=0;if(inMud){dir=mang.tick(time,snap);R.render(mang.scene,cam)}
     else if(!inWood){const sx=clamp(st.scan,0,1),a=smooth(.35,.85,p)*(1-smooth(1.35,1.8,p));sat.visible=a>.01;
       sat.position.set(LOT.x+(sx-.5)*LOT.s*.42-(tall?4.4:1.2),mix(34,18.5,a),LOT.z+(tall?4.6:3.6)+(1-a)*-12);sat.rotation.set(.25,-.45+Math.sin(time*.3)*.06,.12);sat.scale.setScalar(tall?.62:.74);

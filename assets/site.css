@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
 .alt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.alt-row .btn{border:0;background:#e4ecdc;color:var(--ink)}.alt-row .btn:hover{background:#d3e0cb}.c-note{font-size:15px;color:var(--soft);text-align:center;overflow-wrap:anywhere}
 footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15px;padding:26px 0}.foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.foot a:hover{text-decoration:underline}
 .mbar{display:none}
-@media(max-width:1100px){.burger{display:grid}.geo{grid-template-columns:1fr}.geo-side{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.more{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(1){grid-area:auto/span 2;height:auto}.xp-frame{height:1120px}}
+@media(max-width:1100px){.burger{display:grid}.geo{grid-template-columns:1fr}.geo-side{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.more{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(1){grid-area:auto/span 2;height:auto}.xp-frame{height:986px}}
 @media(max-width:760px){
  .logo span{display:none}.svc-grid,.steps,.case,.about,.contact{grid-template-columns:1fr}.case.flip .case-vis{order:0}.svc-grid{margin-top:32px}.steps{margin-top:36px}
  .more{grid-template-columns:1fr}.mini{padding:15px 0}.xp-head{display:grid;justify-items:start}.xp-head .btn,.xp-frame{display:none}.xp-mobile{display:grid;gap:18px;justify-items:start;margin-top:22px}.xp-mobile .tree{display:none}
@@ -146,7 +146,7 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 @media(max-width:760px) and (max-height:780px){#ground .duo img{height:62px}#ground .duo figcaption{display:none}#ground .panel{gap:7px;padding-block:14px}#ground .panel h2{font-size:21px}#ground .panel p{font-size:15px;line-height:1.4}.sp b{font-size:14px}}
 @media(max-height:560px){.mk.mud:not(.tide){display:none}}
 .hdr.solid{background:rgba(251,251,244,.985)} /* fully opaque clips the 3D canvas */
-.lg{font-style:normal}@media(max-width:760px){.lg{display:none}}
+.lg{font-style:normal}@media(max-width:1240px){.lg{display:none}}
 .mk.mud::first-letter{text-transform:uppercase}
 .plant-r{max-width:62ch;margin:14px 0 0;font-size:18px}.plant .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);margin:28px 0 0}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;border-top:2px solid var(--pine);padding-top:14px}.nums dd{margin:0;font:700 clamp(24px,2.7vw,38px)/1.1 Archivo,sans-serif;color:var(--pine);white-space:nowrap}.nums dt{color:var(--soft)}
 .alt-row{display:grid!important;grid-template-columns:repeat(3,1fr)}.alt-row .btn,.mbar .btn{padding-inline:8px}.mbar .btn-pri{flex:1.6}
@@ -156,3 +156,12 @@ footer{position:relative;z-index:2;background:#071d14;color:#b9cfc0;font-size:15
 @media(max-height:760px) and (min-width:761px){.sp i{display:none}.sp b{font-size:15px}.sp span{font-size:12px}}
 .sp u{text-decoration:none}
 @media(max-width:760px){.mk[data-k=rise]{display:none}}
+.sm{display:none}@media(max-width:1240px){.sm{display:inline}}
+p,figcaption,li,.lead{text-wrap:pretty}
+.past .hdr{background:#fbfbf4}
+.step>b{flex:none}.two>*{min-width:0}@media(max-width:1000px){.two{grid-template-columns:1fr!important}}
+/* tablets: the mangrove panel steps aside so it never sits on the species labels */
+@media(min-width:761px) and (max-width:1240px){.sp i{display:none}#ground .panel{width:350px;padding:24px;gap:13px}#ground .panel h2{font-size:27px}#ground .panel p{font-size:16px}#ground .duo{grid-template-columns:1fr 1fr}#ground .duo img{height:112px}}
+@media(min-width:761px) and (max-aspect-ratio:4/5){#ground .pin{align-items:flex-end;padding-bottom:104px}#ground .panel{width:100%}#ground .duo img{height:150px}}
+@media(max-width:1100px){.gal{grid-auto-rows:auto}.gal figure{aspect-ratio:3/2}.gal figure:nth-child(1){aspect-ratio:2/1}.geo-legend{bottom:48px!important}.gal figure:nth-child(1) img{object-position:50% 22%}.maplibregl-ctrl-group button{width:40px!important;height:40px!important}}
+@media(max-width:760px){.gal figure{aspect-ratio:1}.gal figure:nth-child(1),.gal figure:nth-child(6){aspect-ratio:3/2}.mk.mud:is([data-k=agb],[data-k=bgb]){font-size:12px}}@media(max-width:380px){.sp b{font-size:12.5px}}
