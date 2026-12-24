@@ -31,16 +31,17 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
   if (xpFrame && matchMedia('(min-width: 768px)').matches) xpFrame.src = xpFrame.dataset.src;
 
   /* ── Lead form: posts to a Google Apps Script web app that logs the lead
-        and notifies the owner on Telegram and Zalo. Bot tokens live in that
-        script, never in this page. With no endpoint set, it falls back to email. */
+        and emails the owner. With no endpoint set, or when sending fails, it
+        falls back to email and keeps what the visitor typed. */
   var LEAD_ENDPOINT = '';   // paste the Apps Script web app URL (…/exec) here
   var form = document.getElementById('lead-form'), fmsg = document.getElementById('form-msg');
   var t0 = Date.now();
   function isVi() { return document.documentElement.lang === 'vi'; }
   function say(en, v, err) { fmsg.textContent = isVi() ? v : en; fmsg.classList.toggle('err', !!err); }
   // the mail app may not open (webmail users), so always leave a way to copy the request
-  function viaMail(body) {
-    say('Your email app should open with the request filled in; press Send there. If nothing opened, copy it and email bacngo7877@gmail.com. ', 'Ứng dụng email sẽ mở sẵn nội dung, bạn bấm Gửi ở đó. Nếu không thấy mở, hãy chép nội dung và gửi tới bacngo7877@gmail.com. ');
+  function viaMail(body, failed) {
+    if (failed) say('Could not send right now. Copy your request and email bacngo7877@gmail.com, or message me on Zalo. ', 'Chưa gửi được. Bạn chép nội dung rồi gửi tới bacngo7877@gmail.com, hoặc nhắn Zalo cho tôi. ', true);
+    else say('Your email app should open with the request filled in; press Send there. If nothing opened, copy it and email bacngo7877@gmail.com. ', 'Ứng dụng email sẽ mở sẵn nội dung, bạn bấm Gửi ở đó. Nếu không thấy mở, hãy chép nội dung và gửi tới bacngo7877@gmail.com. ');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'copyreq'; b.textContent = isVi() ? 'Chép nội dung' : 'Copy request';
     b.onclick = function () { navigator.clipboard.writeText(body).then(function () { b.textContent = isVi() ? 'Đã chép' : 'Copied'; }, function () { b.textContent = 'bacngo7877@gmail.com'; }); };
     fmsg.appendChild(b);
@@ -60,14 +61,15 @@ $('.inmsg').append($('#msg').cloneNode(true));$('.inmsg .msg').removeAttribute('
     if (!LEAD_ENDPOINT) { viaMail(body); location.href = mail; return; }
     var btn = form.querySelector('[type=submit]'); btn.disabled = true;
     say('Sending…', 'Đang gửi…');
-    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    fetch(LEAD_ENDPOINT, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw new Error(r.error || 'failed');
         form.reset(); say('Thanks! Your request has reached me. I will reply soon.', 'Cảm ơn bạn! Yêu cầu đã tới tôi, tôi sẽ phản hồi sớm.');
       })
-      .catch(function () { say('Could not send right now. Opening email instead…', 'Chưa gửi được. Đang mở email thay thế…', true); setTimeout(function () { location.href = mail; }, 1200); })
-      .finally(function () { btn.disabled = false; });
+      .catch(function () { viaMail(body, true); })
+      .finally(function () { clearTimeout(timer); btn.disabled = false; });
   });
 
   /* ── Footprint map: MapLibre globe, loaded only when the section approaches ── */
